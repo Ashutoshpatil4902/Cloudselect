@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dss.catalog import load_evidence_alternatives
+from dss.pricing import load_priced_alternatives
 from dss.engine import run_decision
 from dss.workload import DEFAULT_WORKLOAD_FORM
 
@@ -58,7 +58,7 @@ SCENARIOS = {
 
 def run_all_scenarios() -> list[dict]:
     output = []
-    alternatives = load_evidence_alternatives()
+    alternatives = load_priced_alternatives()
     for key, spec in SCENARIOS.items():
         decision = run_decision(spec["form"], alternatives)
         output.append({"key": key, **spec, "decision": decision})
@@ -69,7 +69,7 @@ def sensitivity_table(base_form: dict, alternatives: list[dict] | None = None) -
     """Vary cost weight and renormalise the remaining weights proportionally."""
     other_keys = ["security", "scalability", "performance", "ease"]
     if alternatives is None:
-        alternatives = load_evidence_alternatives()
+        alternatives = load_priced_alternatives()
     base_decision = run_decision(base_form, alternatives)
     base_weights = base_decision["inputs"]["weights"]
     other_total = sum(base_weights[key] for key in other_keys)

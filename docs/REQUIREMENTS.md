@@ -24,7 +24,8 @@ Evidence must be reproducible. Identify illustrative fixtures as such and record
 - **Phase 2 hardening.** Approved and implemented within the existing scope for validation, workload-note privacy, startup configuration, regression coverage, and zero-cost CI. [Independent review](PHASE_02_REVIEW.md)
 - **Phase 3 workload model.** Independently reviewed and integrated into `development-v2`. [Model and boundaries](#phase-3-workload-model) · [Independent review](PHASE_03_REVIEW.md)
 - **Phase 4 evidence-backed catalog.** Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Evidence coverage and comparison](#phase-4-evidence-backed-catalog) · [Independent review](PHASE_04_REVIEW.md)
-- **Phase 5 proposal.** Estimate workload-based monthly costs from scoped component rates. [Proposed acceptance criteria](NEXT_TASK.md)
+- **Phase 5 dynamic costing.** Implemented on the dedicated review branch. [Evidence, formulas, and limits](#phase-5-workload-based-cost-estimation)
+- **Proposed MCDA and eligibility work.** Review normalization, evidence-aware decisions, and ranking semantics. [Proposed acceptance criteria](NEXT_TASK.md)
 - **Later candidates.** Add immutable evaluation exports, catalog snapshots, explicit rank margins and uncertainty analysis, and saved comparisons or authentication if approved. Details and scope remain open. [Phase 1 audit](PHASE_01_REPOSITORY_AUDIT.md)
 
 ## Phase 3 workload model
@@ -129,3 +130,45 @@ certification determination. Its score values are inherited from the fixture and
 
 An evidence-backed catalog is one input to the DSS. The published rankings still use an
 illustrative rubric and cannot establish the cheapest option, sustained performance, or compliance.
+
+## Phase 5 workload-based cost estimation
+
+The [pricing snapshot](../data/pricing.v1.json) uses schema v1 and revision `2026-12-11.1`,
+paired with [capacity catalog `2026-12-11.1`](../data/catalog.v1.json). Each price is scoped
+to provider, region, SKU, shared-tenancy on-demand Linux x86-64, USD, and a documented
+billing unit. Sources were accessed on December 11, 2026. The snapshot records meter/SKU
+identifiers and effective dates where the source exposes them. The estimator loads both
+snapshots offline and refuses to substitute rates across mismatched scope or catalog revisions.
+
+### Regional price coverage
+
+| Alternative | Compute | Persistent data and boot disks | Internet egress to Europe |
+| --- | --- | --- | --- |
+| AWS `t3.medium` · Ireland `eu-west-1` | USD 0.0456/hour, shared Linux On Demand, matched to AWS Price List row `47NTBKB4KMUU98P8`, effective December 1, 2026. [Compute offer file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/eu-west-1/index.csv) | Single-AZ gp3, binary GiB-month capacity pricing. A current Ireland capacity rate could not be confirmed from the regional price list or price page. A historical regional example and prices from other regions are excluded. [EBS pricing](https://aws.amazon.com/ebs/pricing/) | Public internet from Ireland. Assume the entire 100-unit pooled allowance is unused. Paid tier endpoints after the allowance are 10,240, 51,200, 153,600, and 511,900 billing units, with rates USD 0.090, 0.085, 0.070, and 0.050 per unit. The offer labels the unit GB and uses binary tier sizes. The model interprets that GB as GiB. [Ireland transfer offer](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/eu-west-1/index.csv) · [Allowance and contact threshold](https://aws.amazon.com/ec2/pricing/on-demand/) |
+| Azure `Standard_B2s` · West Europe `westeurope` | USD 0.048/hour. Reproduced the B2s non-Windows primary consumption meter. | Reproduced E10 LRS at USD 9.60/disk-month and obtained E1/E2/E3/E4/E6 amounts of USD 0.30/0.60/1.20/2.40/4.80 for 4/8/16/32/64 GiB. Billable operations remain unknown. The observed operations meter is USD 0.002 per 10,000 but the workload does not specify the count or hourly distribution used by the cap. [Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) · [Disk billing](https://learn.microsoft.com/en-us/azure/virtual-machines/disks-understand-billing) | Microsoft Premium Global Network, Europe origin. Assume the first 100 decimal GB are available. Paid tier increments are 10,000, 40,000, 100,000, and up to the 500 TB total contact threshold in GB. Rates are USD 0.087, 0.083, 0.070, and 0.050 per GB. [Azure bandwidth](https://azure.microsoft.com/en-us/pricing/details/bandwidth/) |
+| Google Cloud `e2-medium` · Belgium `europe-west1` | USD 0.03685773/hour from the Belgium E2 shared-core On Demand table. [General-purpose VM pricing](https://cloud.google.com/products/compute/pricing/general-purpose#e2_shared-core_machine_types) | Belgium zonal balanced Persistent Disk at USD 0.10/GiB-month for both disks. [Disk pricing](https://cloud.google.com/compute/disks-image-pricing) | Premium Tier, Belgium origin to Europe. No free North American egress allowance is applied. Cumulative tiers end at 1,024 and 10,240 GiB, then continue at the final rate. Rates are USD 0.12, 0.11, and 0.08 per GiB. [Network pricing](https://cloud.google.com/vpc/network-pricing#internet_data_transfer_rates) · [Free usage scope](https://cloud.google.com/free/docs/free-cloud-features) |
+
+Ten of the twelve core provider/component combinations have matched regional prices. AWS boot
+and data share the missing gp3 rate. Azure has all four core rates, but the additional required
+disk operations quantity is missing. Google Cloud is complete within the documented scope.
+Google's public tables expose the observed rates without a separate effective date. Microsoft
+documents the next-generation `Standard_B2ls_v2` at 2 vCPU and 4 GiB. It is a replacement
+candidate given B-series v1 retirement. Any substitution requires regional availability and
+price verification and separate approval for the SKU and score mapping.
+[Azure Bsv2 specifications](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/bsv2-series)
+
+### Calculation and budget rules
+
+- **Compute.** Billable runtime hours × hourly rate. The default 730 hours describes the estimation workload, independent of actual month length. The model takes total billable hours and does not infer a pattern of starts or per-start minimum charges.
+- **Disks.** Convert GB or GiB using bytes, round requested capacity up to whole GiB, and apply the product minimum or smallest priced tier that fits. The data disk can vary within the catalog's documented 128 GiB comparison configuration. The boot disk is separately provisioned at 32 GiB. Each is retained for one full billing month, including when the VM is stopped. Capacity rates multiply GiB-month, and Azure disk-tier prices multiply disk-month.
+- **Egress.** Convert to the documented billing units, apply the modeled unused allowance, then price the remaining traffic by its marginal tier. Traffic beyond a quote threshold is explicitly unpriced. The scenarios assume an otherwise unused allowance and no account traffic occupying paid tiers.
+- **Scope.** AWS T3 Standard mode is assumed to avoid Unlimited surplus CPU-credit charges. Baseline disk performance and a public IPv6 topology are assumed. Public IPv4, NAT, load balancers, CDN, snapshots, extra replicas, extra disk performance, licenses, taxes, support, discounts, credits and account fees are excluded from this specific estimate. In-scope Azure Standard SSD operations keep Azure incomplete when the quantity is unknown.
+- **Budget.** Amounts are calculated with decimal arithmetic before rounding totals and subtotals once to cents (half up). Complete scoped estimates may evaluate the cap, including equality. A partial subtotal can prove the cap is exceeded under the documented scope. At or below the cap it leaves budget fit unknown. Missing required prices are never zero. A zero-use egress component is explicitly shown as no usage. Certification and capacity are evaluated separately.
+
+For the baseline of 730 hours, 100 GB data storage, a 32 GiB boot disk, and 200 GB of
+internet egress, the model yields an AWS **USD 41.05 partial subtotal**, an Azure
+**USD 55.74 partial subtotal**, and a Google Cloud **USD 61.86 complete scoped estimate**.
+At the default USD 40 cap all three fail the modeled budget gate. These amounts are
+workload estimates. Actual invoices depend on metered use, allocation, account terms,
+deployment topology, and charges outside this scope. The MCDA weights, illustrative scores,
+and provisional selection rules are unchanged.

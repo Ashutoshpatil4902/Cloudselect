@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from dss.catalog import load_evidence_alternatives
+from dss.costing import estimate_monthly_cost
 from dss.data import CERTIFICATION_OPTIONS, CRITERIA, DEFAULT_WEIGHTS
 from dss.eligibility import evaluate_eligibility
 from dss.ranking import rank_results
+from dss.pricing import load_priced_alternatives
 from dss.scoring import normalise_weights, score_alternative
 from dss.validation import parse_number
 from dss.workload import DEFAULT_WORKLOAD_FORM, parse_workload
@@ -40,21 +41,24 @@ def parse_inputs(form: dict) -> dict:
 def run_decision(form: dict, alternatives: list[dict] | None = None) -> dict:
     inputs = parse_inputs(form)
     weight_fractions = normalise_weights(inputs["weights"])
-    rows = alternatives if alternatives is not None else load_evidence_alternatives()
+    rows = alternatives if alternatives is not None else load_priced_alternatives()
 
     results = []
     for alternative in rows:
+        cost = estimate_monthly_cost(inputs["workload"], alternative)
         eligibility = evaluate_eligibility(
             alternative,
             inputs["max_budget"],
             inputs["required_certification"],
             inputs["workload"],
+            cost,
         )
         scored = score_alternative(alternative, weight_fractions)
         results.append(
             {
                 **alternative,
                 "eligible": eligibility["eligible"],
+                "cost_estimate": cost,
                 "failures": eligibility["failures"],
                 "capacity_checks": eligibility["capacity_checks"],
                 "unknown_constraints": eligibility["unknown_constraints"],
@@ -75,7 +79,7 @@ def run_decision(form: dict, alternatives: list[dict] | None = None) -> dict:
             "All 1-5 ratings are suitability scores: higher always means a better fit.",
             "Weights are treated as percentages and converted to fractions (30% = 0.30).",
             "Documented failures are excluded. Missing evidence leaves the relevant requirement unresolved.",
-            "Monthly runtime and outbound traffic are usage assumptions. The catalog does not calculate monthly prices.",
+            "Monthly costs are scoped estimates. Missing inputs stay unknown and known charges cannot confirm affordability.",
             "Scores still use illustrative rubric values. Sourced capacity and component prices are shown separately.",
             "The ranking supports a human decision; it is not a universally best provider.",
         ],

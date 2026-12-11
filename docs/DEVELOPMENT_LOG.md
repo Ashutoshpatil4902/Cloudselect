@@ -78,3 +78,16 @@ integration into `development-v2` only. The fetched reviewed branch was one comm
 no divergence. Integrated by fast-forward and reran both local test suites. Recorded the
 review and refined the proposed Phase 5 price coverage and budget-gate criteria.
 [Independent review](PHASE_04_REVIEW.md) · [Phase 5 proposal](NEXT_TASK.md)
+
+## Phase 5 · Dynamic workload-based cost estimation
+
+The user approved Phase 5 from `development-v2` at
+`c304136f40932c22e3deabbbc61d4b11f429ac96`. Added the offline regional pricing snapshot,
+decimal cost calculator, and Flask breakdown. Reproduced Azure compute and disk meters and
+checked Google Cloud Belgium rates and AWS Ireland compute and transfer in official sources.
+AWS gp3 remains unpriced for Ireland. Azure Standard SSD operations remain unquantified.
+Google Cloud has a complete baseline estimate within the defined scope.
+
+Added price matching, arithmetic, tier, retention, missingness, budget, and Flask regressions.
+The original catalog, illustrative fixture, MCDA scoring and ranking files remain unchanged.
+Independent review is pending. [Evidence](REQUIREMENTS.md#phase-5-workload-based-cost-estimation) · [Tests](TEST_RESULTS.md)

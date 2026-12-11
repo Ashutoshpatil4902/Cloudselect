@@ -8,6 +8,7 @@ from dss.catalog import load_catalog, load_evidence_alternatives
 from dss.data import CERTIFICATION_OPTIONS, CRITERIA, DEFAULT_WEIGHTS
 from dss.engine import run_decision
 from dss.scenarios import SCENARIOS, run_all_scenarios, sensitivity_table
+from dss.pricing import load_priced_alternatives
 from dss.scoring import WEIGHT_TOTAL, WEIGHT_TOTAL_TOLERANCE
 from dss.workload import DEFAULT_WORKLOAD_FORM, ESTIMATION_MONTH_HOURS, UNIT_BYTES, WORKLOAD_FIELDS
 
@@ -69,7 +70,7 @@ def compare():
 @app.route("/results", methods=["GET", "POST"])
 def results():
     form = form_from_request()
-    alternatives = load_evidence_alternatives()
+    alternatives = load_priced_alternatives()
     try:
         decision = run_decision(form, alternatives)
         sensitivity = sensitivity_table(form, alternatives)
@@ -89,7 +90,7 @@ def scenario(key: str):
     spec = SCENARIOS.get(key.upper())
     if not spec:
         return redirect(url_for("evaluation"))
-    alternatives = load_evidence_alternatives()
+    alternatives = load_priced_alternatives()
     return render_template(
         "results.html",
         form=spec["form"],

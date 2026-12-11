@@ -80,3 +80,13 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | Scope and limits | The integration follow-up changes documentation only. Full browser and visual verification remain open. Google Cloud primary source access and the Azure rate reproduction were incomplete during independent review. |
 
 [Independent findings](PHASE_04_REVIEW.md)
+
+## Phase 5 verification
+
+| Check | Observed result |
+| --- | --- |
+| Complete suites | `python -m pytest -q -p no:cacheprovider` passed **175 tests** on Python 3.9.6 (0.51 seconds) and 3.12.16 (0.34 seconds). |
+| Price and budget regressions | Tests cover matching, invalid rates, GB/GiB conversion, disk retention and tiers, runtime, zero traffic, allowances, missing rates, lower-bound failure, complete-cost equality, certification independence, and Flask display. The original catalogs and MCDA score and ranking source matched the base. |
+| Local HTTP | Flask at `127.0.0.1:5085` returned 200 for nine page and asset GETs, 404 for an unknown route, and 400 for a malformed POST. The check verified complete and partial amounts, over-budget outcomes, changed runtime and traffic, and the edit POST. |
+| Browser | The ChatGPT in-app browser displayed partial and complete amounts; expanding the Google Cloud result showed its compute, boot and egress line items with sources. Edit requirements restored the structured form. Full visual and cross-browser verification remain open. |
+| CI workflow | Public-only Phase 5 trigger passed `actionlint`. JavaScript syntax and Git diff whitespace checks passed. Hosted status is tied to the published SHA. |

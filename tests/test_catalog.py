@@ -88,7 +88,7 @@ def test_unsupported_capacity_is_explicitly_unknown(tmp_path):
 
 
 def test_capacity_does_not_verify_budget_or_certification():
-    results = run_decision({**DEFAULT_WORKLOAD_FORM, "max_budget": "40", "required_certification": "PCI DSS"})["results"]
+    results = run_decision({**DEFAULT_WORKLOAD_FORM, "max_budget": "40", "required_certification": "PCI DSS"}, load_evidence_alternatives())["results"]
     assert {row["eligible"] for row in results} == {None}
     assert all(row["provisional"] and row["monthly_cost_usd"] is None for row in results)
     assert all({check["status"] for check in row["capacity_checks"]} == {"met"} for row in results)
@@ -104,7 +104,7 @@ def test_capacity_fit_without_other_constraints_keeps_illustrative_ranking_label
 
 
 def test_confirmed_capacity_failure_overrides_unresolved_constraints():
-    decision = run_decision({**DEFAULT_WORKLOAD_FORM, "min_vcpu": "3", "max_budget": "40"})
+    decision = run_decision({**DEFAULT_WORKLOAD_FORM, "min_vcpu": "3", "max_budget": "40"}, load_evidence_alternatives())
     assert decision["winner"] is None
     assert all(row["eligible"] is False and row["unknown_constraints"] for row in decision["results"])
 
@@ -119,17 +119,18 @@ def test_fixture_budget_equality_keeps_its_original_behavior():
 
 def test_baseline_and_scenarios_compare_evidence_against_fixture():
     fixture = load_illustrative_alternatives()
+    phase4 = load_evidence_alternatives()
     baseline = {**DEFAULT_WORKLOAD_FORM, "max_budget": "40"}
-    assert run_decision(baseline, fixture)["winner"]["id"] == run_decision(baseline)["winner"]["id"]
+    assert run_decision(baseline, fixture)["winner"]["id"] == run_decision(baseline, phase4)["winner"]["id"]
     for key, formerly_excluded in [("A", "azure_b2s"), ("B", "gcp_e2_medium")]:
         form = SCENARIOS[key]["form"]
         old = next(row for row in run_decision(form, fixture)["results"] if row["id"] == formerly_excluded)
-        new = next(row for row in run_decision(form)["results"] if row["id"] == formerly_excluded)
+        new = next(row for row in run_decision(form, phase4)["results"] if row["id"] == formerly_excluded)
         assert old["eligible"] is False
         assert new["eligible"] is None and new["unknown_constraints"]
     security = SCENARIOS["B"]["form"]
     assert sensitivity_table(security, fixture)[-1]["top_id"] == "aws_t3_medium"
-    assert sensitivity_table(security)[-1]["top_id"] == "gcp_e2_medium"
+    assert sensitivity_table(security, phase4)[-1]["top_id"] == "gcp_e2_medium"
 
 
 def test_provider_page_renders_provenance_without_claiming_compliance():

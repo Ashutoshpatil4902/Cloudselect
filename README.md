@@ -15,7 +15,7 @@ This is a student DSS prototype. Rankings are only as trustworthy as the ratings
 - Light and dark mode, responsive down to phone width, keyboard accessible
 - Unit tests for the decision engine and the web routes
 
-The offline [catalog snapshot](data/catalog.v1.json) records sourced capacity and available component rates. Monthly totals and deployment compliance are unresolved. The [illustrative regression fixture](data/cloud_alternatives.csv) preserves the earlier values and supplies the existing 1–5 scores.
+The offline [catalog snapshot](data/catalog.v1.json) records sourced capacity and available component rates. The [pricing snapshot](data/pricing.v1.json) drives scoped monthly estimates. Totals remain unavailable where required rates or quantities are missing. Deployment compliance is unresolved. The [illustrative regression fixture](data/cloud_alternatives.csv) preserves the earlier values and supplies the existing 1–5 scores.
 
 ## Run it from the terminal (macOS)
 
@@ -113,10 +113,13 @@ are carried in form bodies when submitting or editing requirements.
 cloudselect/
   app.py                     Flask routes
   requirements.txt
-  data/catalog.v1.json       Versioned provider evidence snapshot
+  data/catalog.v1.json       Versioned provider capacity snapshot
+  data/pricing.v1.json       Region-matched pricing and billing assumptions
   data/cloud_alternatives.csv  Illustrative regression fixture
   dss/
     catalog.py               offline catalog validation and adapter
+    pricing.py               offline pricing validation and regional matching
+    costing.py               decimal monthly cost components and totals
     data.py                  criteria, default weights, fixture loader
     eligibility.py           hard-rule checks
     scoring.py               weight validation and weighted sum

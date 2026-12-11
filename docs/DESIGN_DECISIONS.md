@@ -90,3 +90,17 @@
 - **Why.** The catalog supports traceable nominal capacity comparisons, while required billing rates, deployment certification, and source reproduction remain incomplete.
 - **Why this approach.** A documentation-only follow-up preserves the reviewed implementation and makes the incomplete-cost boundary explicit. Required rates remain unknown until sourced, and a partial subtotal cannot confirm budget eligibility.
 - **Status.** Conditionally accepted on `development-v2`. Phase 5 requires separate implementation approval. [Independent review](PHASE_04_REVIEW.md)
+
+## D-014 · Pair the capacity catalog with dated regional pricing
+
+- **What.** Store rates and billing rules in a separate offline pricing snapshot matched to catalog revision, provider, SKU, region, OS, and purchasing model.
+- **Why.** Compute, persistent storage, and network prices have different metering scopes. Missing a matching observation cannot justify importing a price from a different region.
+- **Why this approach.** A separate snapshot retains the accepted capacity and certification evidence and permits independent rate revisions. Keeping B2s and its legacy ID preserves the agreed comparison set while a possible successor is reviewed.
+- **Status.** Implemented on the Phase 5 review branch. [Regional evidence](REQUIREMENTS.md#phase-5-workload-based-cost-estimation)
+
+## D-015 · Keep partial subtotals separate from scoped monthly estimates
+
+- **What.** Calculate decimal line items, round sums once to cents, and expose separate complete totals and partial subtotals. Allow a non-negative partial lower bound to disqualify an over-budget option. Require a complete estimate to confirm budget fit.
+- **Why.** Unknown disk rates or missing billable counts can materially change affordability. A known-charge subtotal can still establish a failure when it already exceeds the cap.
+- **Why this approach.** Component-level evidence and assumptions make the calculation reproducible while keeping capacity, cost, and certification findings independent.
+- **Status.** Implemented on the Phase 5 review branch. Estimated amounts retain explicit scope and exclusions.
