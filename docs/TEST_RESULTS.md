@@ -133,3 +133,14 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | Local HTTP and semantic DOM | Flask at `127.0.0.1:5087` returned 200 for twelve page or asset GETs, 400 for invalid weights and 404 for an unknown route. Checked edit POST round trip, notes omitted from URLs, headings, table captions and scoped headers, the five disclosures, provisional PCI DSS and all-excluded states, and the allowance amounts. |
 | Browser and accessibility | In-app browser exposed the scenario, evidence and stability tables in its accessibility tree. Enter opened the security disclosure, Space opened the egress allowance disclosure, and Enter on Edit requirements restored the scenario including 160 hours. Local headless Chrome launch returned code 134. Full visual, cross-browser, continuous keyboard focus-order, and actual screen-reader testing remain open. |
 | CI workflow | Public-only `phase-7/**` trigger, workflow lint, JavaScript syntax check and Git diff whitespace check passed. The [branch workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Aphase-7%2Fsensitivity-explanations) records hosted execution for the published revision. |
+
+## Phase 7 integration verification
+
+| Check | Observed result |
+| --- | --- |
+| Reviewed hosted CI | GitHub reported success at `62a33d5545825fd1b36f4459f5d8cc5da0906702`. [Reviewed run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48888340169) |
+| Full suite after fast-forward | `python -m pytest -q -p no:cacheprovider` passed **213 tests** on Python 3.9.6 (0.78 seconds) and **213 tests** on Python 3.12.16 (0.48 seconds). |
+| Scope and limits | The integration follow-up changes documentation only. Independent external reproduction and full visual, cross-browser, continuous keyboard focus-order, and actual screen-reader verification remain open. |
+| Integrated hosted CI | Match the run's head SHA to the published revision. [Development workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Adevelopment-v2) |
+
+[Independent findings](PHASE_07_REVIEW.md)

@@ -162,3 +162,10 @@
 - **Why this approach.** Independently labeled comparisons preserve the accepted default
   baseline and make evidence limits and cost assumptions traceable.
 - **Status.** Implemented for Phase 7 review. [Comparisons](PHASE_07_SENSITIVITY.md#candidate-set-dependence)
+
+## D-022 · Integrate reviewed Phase 7 and define the reproducibility handoff
+
+- **What.** Preserve the reviewed implementation and record its conditional acceptance and Phase 8 acceptance criteria.
+- **Why.** The one-way sensitivity method and scenario outcomes are supported within their documented scope. Repeatable records, academic traceability and broader usability evidence are open.
+- **Why this approach.** A fast-forward retains the exact reviewed SHA. A documentation-only follow-up makes the review limits and deferred scope traceable without changing model behavior.
+- **Status.** Phase 7 integrated into `development-v2`. Phase 8 remains proposed. [Independent review](PHASE_07_REVIEW.md) · [Proposed criteria](NEXT_TASK.md)

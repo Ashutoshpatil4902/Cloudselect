@@ -11,7 +11,7 @@
 | Phase 4 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_04_REVIEW.md) |
 | Phase 5 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_05_REVIEW.md) |
 | Phase 6 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_06_REVIEW.md) |
-| Phase 7 | Implemented on the dedicated review branch. Independent review is pending. [Sensitivity method](PHASE_07_SENSITIVITY.md) |
+| Phase 7 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_07_REVIEW.md) |
 | Next proposed phase | Evaluation reproducibility and academic evidence handoff. Implementation awaits approval. |
 | Infrastructure | Local development only. No cloud resources provisioned. |
 
