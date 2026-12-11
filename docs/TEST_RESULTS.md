@@ -90,3 +90,13 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | Local HTTP | Flask at `127.0.0.1:5085` returned 200 for nine page and asset GETs, 404 for an unknown route, and 400 for a malformed POST. The check verified complete and partial amounts, over-budget outcomes, changed runtime and traffic, and the edit POST. |
 | Browser | The ChatGPT in-app browser displayed partial and complete amounts; expanding the Google Cloud result showed its compute, boot and egress line items with sources. Edit requirements restored the structured form. Full visual and cross-browser verification remain open. |
 | CI workflow | Public-only Phase 5 trigger passed `actionlint`. JavaScript syntax and Git diff whitespace checks passed. Hosted status is tied to the published SHA. |
+
+## Phase 5 integration verification
+
+| Check | Observed result |
+| --- | --- |
+| Reviewed hosted CI | GitHub reported success for the `pytest` job at `dff328f3abbddcebd5d0e6e106cdecd42d814077`. [Hosted run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48873142129) |
+| Full suite after fast-forward | `python -m pytest -q -p no:cacheprovider` returned 175 passed on Python 3.9.6 (0.56 seconds) and 175 passed on Python 3.12.16 (0.35 seconds). |
+| Scope and limits | The integration follow-up changes documentation only. The independent manual arithmetic review agreed with the recorded amounts, but it did not reproduce provider rates from external sources. Full visual and cross-browser verification remains open. |
+
+[Independent findings](PHASE_05_REVIEW.md)

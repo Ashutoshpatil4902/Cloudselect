@@ -104,3 +104,10 @@
 - **Why.** Unknown disk rates or missing billable counts can materially change affordability. A known-charge subtotal can still establish a failure when it already exceeds the cap.
 - **Why this approach.** Component-level evidence and assumptions make the calculation reproducible while keeping capacity, cost, and certification findings independent.
 - **Status.** Implemented on the Phase 5 review branch. Estimated amounts retain explicit scope and exclusions.
+
+## D-016 · Integrate Phase 5 while preserving evidence and scoring boundaries
+
+- **What.** Fast-forward the reviewed Phase 5 revision unchanged and carry its unresolved evidence and illustrative ratings into the Phase 6 proposal.
+- **Why.** The independent arithmetic review supports the scoped costing implementation. The review did not reproduce numerical provider rates from external sources, and the comparison still has incomplete charges and illustrative scores.
+- **Why this approach.** A documentation-only follow-up preserves the reviewed code and the boundary between a complete estimate, a partial subtotal, and a recommendation. Refining acceptance criteria records the work authorized for planning without changing decision behavior.
+- **Status.** Conditionally accepted on `development-v2`. Phase 6 requires separate implementation approval. [Independent review](PHASE_05_REVIEW.md)
