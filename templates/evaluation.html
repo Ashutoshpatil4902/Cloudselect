@@ -3,7 +3,7 @@
 {% block content %}
 <div class="page-head">
   <h1>Scenario tests</h1>
-  <p class="lede">Three evaluation cases from the discussion guide, each with its own budget, certification and weights. Open one to see the full explanation and sensitivity check.</p>
+  <p class="lede">Three evaluation cases from the discussion guide, each with its own budget, certification and weights. The rankings use the illustrative catalog. Open a scenario to review its workload and sensitivity check.</p>
 </div>
 
 <div class="scenario-grid">
@@ -24,9 +24,9 @@
 
       <ol class="mini-rank">
         {% for result in item.decision.results %}
-          <li class="{% if not result.eligible %}is-out{% endif %}">
+          <li class="{% if result.eligible is sameas false %}is-out{% endif %}">
             <span>{{ result.name }}</span>
-            <span>{% if result.eligible %}{{ "%.2f"|format(result.total) }}{% else %}Excluded{% endif %}</span>
+            <span>{% if result.eligible is not sameas false %}{{ "%.2f"|format(result.total) }}{% if result.eligible is none %} (provisional){% endif %}{% else %}Excluded{% endif %}</span>
           </li>
         {% endfor %}
       </ol>

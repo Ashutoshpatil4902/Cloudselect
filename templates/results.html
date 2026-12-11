@@ -4,6 +4,7 @@
   {%- if item.id.startswith('aws') %}p-aws{% elif item.id.startswith('azure') %}p-azure{% else %}p-gcp{% endif -%}
 {%- endmacro %}
 {% block content %}
+{% set workload = decision.inputs.workload %}
 <form id="edit-requirements" method="post" action="{{ url_for('home') }}">
   {% for name, value in form.items() %}
     <input type="hidden" name="{{ name }}" value="{{ value }}">
@@ -15,16 +16,24 @@
   <dl class="facts">
     <div><dt>Budget</dt><dd>{% if decision.inputs.max_budget %}${{ "%.2f"|format(decision.inputs.max_budget) }} / month{% else %}No cap{% endif %}</dd></div>
     <div><dt>Certification</dt><dd>{{ decision.inputs.required_certification or "Not required" }}</dd></div>
-    {% if decision.inputs.workload_notes %}<div class="wide"><dt>Workload</dt><dd>{{ decision.inputs.workload_notes }}</dd></div>{% endif %}
+    <div><dt>Minimum vCPU</dt><dd>{{ workload.min_vcpu }}</dd></div>
+    <div><dt>Minimum RAM</dt><dd>{{ workload.min_ram_gib }} GiB</dd></div>
+    <div><dt>Storage capacity</dt><dd>{{ workload.storage_capacity }} {{ workload.storage_unit }}</dd></div>
+    <div><dt>Monthly outbound traffic</dt><dd>{{ workload.outbound_traffic }} {{ workload.traffic_unit }}</dd></div>
+    <div><dt>Monthly runtime</dt><dd>{{ workload.monthly_runtime }} hours</dd></div>
+    {% if workload.notes %}<div class="wide"><dt>Workload notes</dt><dd>{{ workload.notes }}</dd></div>{% endif %}
   </dl>
 </div>
 
 {% if decision.winner %}
   <section class="verdict">
     <div>
-      <p class="verdict-label">Best match for these weights</p>
+      <p class="verdict-label">{% if decision.winner.eligible is none %}Provisional ranking{% else %}Best match for these weights{% endif %}</p>
       <h2><span class="dot {{ provider_class(decision.winner) }}"></span>{{ decision.winner.name }}</h2>
-      <p class="hint">${{ "%.2f"|format(decision.winner.monthly_cost_usd) }} / month in {{ decision.winner.region }}. A better fit for the weights and data you chose, not an objective quality guarantee.</p>
+      <p class="hint">${{ "%.2f"|format(decision.winner.monthly_cost_usd) }} / month in {{ decision.winner.region }} using the catalog estimate.</p>
+      {% if decision.winner.eligible is none %}
+      <p class="hint">Capacity eligibility is unverified. This ranking uses illustrative catalog values.</p>
+      {% endif %}
     </div>
     <p class="verdict-score"><strong>{{ "%.2f"|format(decision.winner.total) }}</strong><span>out of 5</span></p>
   </section>
@@ -32,7 +41,7 @@
   <section class="verdict empty">
     <div>
       <h2>No alternative meets your hard rules</h2>
-      <p>Every option breaks the budget or certification requirement. Raise the budget or choose a different certification to get a ranking.</p>
+      <p>The options shown failed at least one hard rule. Review the exclusion reasons before adjusting requirements.</p>
     </div>
     <button class="btn primary" type="submit" form="edit-requirements">Adjust requirements</button>
   </section>
@@ -49,18 +58,18 @@
   </div>
   <ol class="bars">
     {% for item in decision.results %}
-      <li class="bar-row {% if not item.eligible %}is-out{% endif %}">
+      <li class="bar-row {% if item.eligible is sameas false %}is-out{% endif %}">
         <div class="bar-name">
           <span class="rank">{{ item.rank or "–" }}</span>
           <span><span class="dot {{ provider_class(item) }}"></span>{{ item.name }}</span>
         </div>
-        {% if item.eligible %}
+        {% if item.eligible is not sameas false %}
           <div class="bar-track" role="img" aria-label="{{ item.name }} scores {{ '%.2f'|format(item.total) }} out of 5">
             {% for c in item.contributions %}
               <span class="seg c-{{ c.key }}" style="width: {{ c.contribution / 5 * 100 }}%" title="{{ c.label }}: {{ c.rating }}/5 × {{ c.weight_percent }}% = {{ c.contribution }}"></span>
             {% endfor %}
           </div>
-          <span class="bar-value">{{ "%.2f"|format(item.total) }}</span>
+          <span class="bar-value">{{ "%.2f"|format(item.total) }}{% if item.eligible is none %}<br><small>Provisional</small>{% endif %}</span>
         {% else %}
           <div class="bar-out">
             {% for failure in item.failures %}<p>{{ failure }}</p>{% endfor %}
@@ -80,8 +89,21 @@
     <details class="explain" {% if loop.first %}open{% endif %}>
       <summary>
         <span><span class="dot {{ provider_class(item) }}"></span>{{ item.name }}</span>
-        <span class="muted">{% if item.eligible %}{{ "%.2f"|format(item.total) }} / 5{% else %}Excluded{% endif %}</span>
+        <span class="muted">{% if item.eligible is not sameas false %}{{ "%.2f"|format(item.total) }} / 5{% else %}Excluded{% endif %}</span>
       </summary>
+      <ul class="plain" aria-label="Capacity evidence">
+        {% for check in item.capacity_checks %}
+        <li>{{ check.required }} {{ check.unit }} required ·
+          {% if check.status == 'unknown' %}
+            Evidence unavailable
+          {% else %}
+            {% if check.status == 'met' %}Requirement satisfied{% else %}Requirement not satisfied{% endif %}
+            {% if check.evidence == 'illustrative' %}(illustrative evidence only){% endif %}
+            · {{ check.available }} {{ check.unit }} available · {{ check.source }}
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
       {% if item.failures %}
         <ul class="failures">{% for failure in item.failures %}<li>{{ failure }}</li>{% endfor %}</ul>
       {% endif %}
@@ -113,7 +135,7 @@
       {% for row in sensitivity %}
         <li class="{% if row.changed_from_base %}changed{% endif %}">
           <span class="sens-weight">Cost {{ row.cost_weight }}%</span>
-          <strong>{{ row.top_name }}</strong>
+          <strong>{{ row.top_name }}{% if row.provisional %} (provisional){% endif %}</strong>
           <span class="muted">{% if row.top_score is not none %}{{ "%.2f"|format(row.top_score) }}{% else %}–{% endif %}{% if row.changed_from_base %}, different winner{% endif %}</span>
         </li>
       {% endfor %}

@@ -2,6 +2,7 @@ import pytest
 
 from app import app
 from dss.data import DEFAULT_WEIGHTS
+from dss.workload import DEFAULT_WORKLOAD_FORM
 
 
 @pytest.fixture()
@@ -12,6 +13,7 @@ def client():
 
 def valid_form(**overrides):
     form = {f"weight_{key}": str(value) for key, value in DEFAULT_WEIGHTS.items()}
+    form.update(DEFAULT_WORKLOAD_FORM)
     form.update({"max_budget": "40", "required_certification": "", "workload_notes": "test"})
     form.update(overrides)
     return form
@@ -25,7 +27,7 @@ def test_pages_render(client, path):
 def test_results_ranks_with_valid_input(client):
     response = client.post("/results", data=valid_form())
     assert response.status_code == 200
-    assert b"Best match for these weights" in response.data
+    assert b"Provisional ranking" in response.data
 
 
 def test_invalid_weights_keep_user_input(client):

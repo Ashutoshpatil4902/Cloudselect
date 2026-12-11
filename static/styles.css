@@ -111,10 +111,14 @@ main { padding-block: 40px 24px; }
 .field { display: grid; gap: 6px; margin: 20px 0 0; padding: 0; border: 0; min-width: 0; }
 .field > span:first-child, legend { font-weight: 600; font-size: 0.94rem; padding: 0; margin-bottom: 6px; }
 .field small { color: var(--muted); font-size: 0.85rem; }
-textarea, input[type="number"] {
+.workload-field > label { font-weight: 600; }
+.workload-input { display: flex; align-items: center; gap: .6rem; }
+.workload-input input { min-width: 0; }
+textarea, input[type="number"], .workload-input select {
   font: inherit; color: var(--ink); background: var(--sunken);
   border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; width: 100%;
 }
+.workload-input select, .workload-input span { flex-shrink: 0; width: auto; }
 textarea { resize: vertical; }
 textarea:focus, input[type="number"]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
 .input-affix { display: flex; align-items: center; gap: 8px; background: var(--sunken); border: 1px solid var(--line); border-radius: var(--radius-sm); padding-inline: 12px; color: var(--muted); }

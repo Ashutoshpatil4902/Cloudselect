@@ -8,10 +8,8 @@ from dss.data import CERTIFICATION_OPTIONS, CRITERIA, DEFAULT_WEIGHTS, load_alte
 from dss.engine import run_decision
 from dss.scenarios import SCENARIOS, run_all_scenarios, sensitivity_table
 from dss.scoring import WEIGHT_TOTAL, WEIGHT_TOTAL_TOLERANCE
+from dss.workload import DEFAULT_WORKLOAD_FORM, ESTIMATION_MONTH_HOURS, UNIT_BYTES, WORKLOAD_FIELDS
 
-DEFAULT_WORKLOAD = (
-    "Small web application: 2 vCPU, 4 GiB RAM, 100 GB storage, ~200 GB monthly traffic."
-)
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("CLOUDSELECT_SECRET_KEY") or None
@@ -23,9 +21,12 @@ def form_from_request() -> dict:
     form = {
         "max_budget": fields.get("max_budget", "" if is_post else "40"),
         "required_certification": fields.get("required_certification", ""),
-        "workload_notes": fields.get("workload_notes", "") if is_post else DEFAULT_WORKLOAD,
+        "workload_notes": fields.get("workload_notes", "") if is_post else "",
         "scenario": fields.get("scenario", "custom"),
     }
+    has_workload = is_post or any(key in fields for key in DEFAULT_WORKLOAD_FORM)
+    for key, default in DEFAULT_WORKLOAD_FORM.items():
+        form[key] = fields.get(key, "") if has_workload else default
     for key, _ in CRITERIA:
         form[f"weight_{key}"] = fields.get(f"weight_{key}", str(DEFAULT_WEIGHTS[key]))
     return form
@@ -35,6 +36,9 @@ def form_from_request() -> dict:
 def inject_globals():
     return {
         "criteria": CRITERIA,
+        "workload_fields": WORKLOAD_FIELDS,
+        "workload_units": UNIT_BYTES.keys(),
+        "estimation_month_hours": ESTIMATION_MONTH_HOURS,
         "default_weights": DEFAULT_WEIGHTS,
         "certification_options": CERTIFICATION_OPTIONS,
         "weight_total": WEIGHT_TOTAL,

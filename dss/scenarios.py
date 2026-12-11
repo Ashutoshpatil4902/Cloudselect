@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from dss.engine import run_decision
+from dss.workload import DEFAULT_WORKLOAD_FORM
 
 SCENARIOS = {
     "A": {
         "label": "A. Cost-sensitive startup",
         "priority": "Cost and budget fit",
         "form": {
+            **DEFAULT_WORKLOAD_FORM,
             "scenario": "A",
             "max_budget": "32",
             "required_certification": "",
@@ -22,6 +24,7 @@ SCENARIOS = {
         "label": "B. Security-sensitive workload",
         "priority": "Mandatory security needs",
         "form": {
+            **DEFAULT_WORKLOAD_FORM,
             "scenario": "B",
             "max_budget": "50",
             "required_certification": "PCI DSS",
@@ -37,6 +40,7 @@ SCENARIOS = {
         "label": "C. Rapidly growing application",
         "priority": "Scalability and performance",
         "form": {
+            **DEFAULT_WORKLOAD_FORM,
             "scenario": "C",
             "max_budget": "50",
             "required_certification": "",
@@ -89,6 +93,7 @@ def sensitivity_table(base_form: dict) -> list[dict]:
                 "top_id": top_id,
                 "top_name": winner["name"] if winner else "No eligible alternative",
                 "top_score": winner["total"] if winner else None,
+                "provisional": winner is not None and winner["eligible"] is None,
                 "changed_from_base": top_id != base_id,
             }
         )

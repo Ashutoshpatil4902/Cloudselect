@@ -1,26 +1,24 @@
-# Proposed Phase 3 · Structured workload model
+# Proposed Phase 4 · Evidence-backed cloud catalog
 
-**Status: proposed. Implementation requires explicit human approval.** Start from the published
-Phase 2 integration on `development-v2`. Review the [approved requirements](REQUIREMENTS.md)
-and [Phase 2 findings](PHASE_02_REVIEW.md) before setting the final Phase 3 scope.
+**Status: proposed. Implementation requires explicit human approval.** Start from the approved
+Phase 3 revision after independent review and any separately authorized integration. Review
+the [workload model](REQUIREMENTS.md#phase-3-workload-model) and [Phase 2 findings](PHASE_02_REVIEW.md).
 
 ## Objective
 
-Replace the free-text-only workload description with validated inputs that represent a common
-workload across AWS, Azure, and Google Cloud. Keep notes optional. Make units and assumptions
-explicit so the inputs can support reproducible eligibility checks and workload-based cost
-estimation once matching catalog evidence is available.
+Create a traceable catalog of comparable AWS, Azure, and Google Cloud alternatives for the
+structured workload. Record which capacity, regional, pricing, and security claims have
+evidence and which remain unknown.
 
 | Area | Proposed acceptance criteria |
 | --- | --- |
-| Workload definition | Define a reusable Python workload representation with minimum vCPU and RAM (GiB), storage capacity with a documented unit, estimated monthly outbound traffic in a documented unit, and expected monthly runtime in hours. Document which fields are required and which may be unset. |
-| Validation | Reject missing required values, non-finite quantities, invalid units, and out-of-range values. Document when zero is valid, including zero outbound traffic. Align browser and server validation and keep the server authoritative. |
-| Requirements workflow | Render structured fields with units, show the effective inputs in results, and preserve them when editing or reloading a preset. Keep workload notes out of generated URLs. |
-| Scenario compatibility | Give each of the three existing presets explicit, documented workload values. Preserve current Phase 2 outcomes for the equivalent baseline unless a separately approved, documented eligibility rule changes them. |
-| Model integration | Pass the same validated workload to each alternative evaluation. Demonstrate that changing a supported requirement can change workload fit when comparable evidence exists. Surface missing catalog evidence explicitly. |
-| Evidence and cost boundary | Define the inputs and units needed for a later itemized cost model. Identify illustrative catalog values and missing evidence explicitly. Use documented sources for new factual provider inputs. Source-backed cost calculations and changes to MCDA normalization require approved scope. |
-| Verification | Add workload parsing, boundary, preset, and route tests. Run the full suite and local browser or HTTP checks and record their limits. Keep infrastructure cost at zero. |
+| Comparable alternatives | Identify a specific SKU and service scope for each provider, with region, OS or purchase assumptions where applicable, and a documented comparison basis. |
+| Evidence and provenance | Cite primary sources with URLs, observation dates, region and SKU scope, units, and assumptions. Record unavailable evidence explicitly. Retain the illustrative catalog as a labeled fixture. |
+| Capacity fields | Populate vCPU, RAM, and usable storage evidence only when comparable for the option and its declared configuration. Exercise satisfied, unmet, and unavailable states through the Phase 3 workflow. |
+| Pricing and controls | Record sourced price components and the scope of named controls where available. Keep estimates, quotes, and missing values distinguishable. Verify any security claim at the service and region scope supported by the source. |
+| Validation and repeatability | Validate catalog schema, unique IDs, statuses, units, and required provenance without network calls at evaluation time. Add tests for malformed and missing evidence. Record a reproducible catalog revision. |
+| Review and verification | Compare equivalent workloads across the three alternatives and explain changes from illustrative rankings. Run the full suite and document limitations. Use public documentation and free local resources. |
 
-Keep Phase 2 follow-ups visible during planning. Full browser verification and CI trigger coverage
-remain open. Exact weight normalization belongs in a separately approved MCDA phase. Terraform
-deployment, authentication, and cloud provisioning are outside this proposed phase.
+A complete dynamic estimator, MCDA normalization changes, authentication, and Terraform
+deployment require separately approved scope. Keep independent review findings on browser
+verification, workload-note confidentiality, and future CI coverage visible in planning.

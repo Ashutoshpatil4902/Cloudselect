@@ -40,3 +40,13 @@ Base commit `630fd4a6796e5a10fdf2e9508bc45d429a7cc509` on `development-v2`.
 | Verification limits | The independent review kept full browser verification open and recommended reviewing CI coverage for future branch patterns. |
 
 See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
+
+## Phase 3 verification
+
+| Check | Observed result |
+| --- | --- |
+| Complete suite | `python -m pytest -q -p no:cacheprovider` passed all **113 tests** on Python 3.9.6 (0.33 seconds) and Python 3.12.16 (0.21 seconds). |
+| Archived Phase 2 comparison | Default and A/B/C ranks, scores, exclusions, score contributions, and sensitivity outcomes all matched at the verified base. Catalog and MCDA scoring source were unchanged. |
+| Local HTTP | Flask on `127.0.0.1:5083` returned 200 for nine page and asset GETs, 404 for an unknown route, and 400 for four malformed submissions. A valid structured submission and edit POST round trip passed. Generated URLs excluded the synthetic notes. |
+| Browser | The ChatGPT in-app browser blocked zero vCPU, restored the cost-sensitive preset, and rendered a custom submission with zero outbound traffic and GiB storage as a provisional result. The browser tab closed before the edit step. Editing was verified over live HTTP and with automated regression tests. Cross-browser and full visual reviews remain open. |
+| CI workflow | The public-only Phase 3 trigger passed `actionlint` v1.7.12. JavaScript syntax and Git diff whitespace checks passed. Hosted status is tied to the published SHA. |

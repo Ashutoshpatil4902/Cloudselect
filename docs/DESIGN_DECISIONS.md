@@ -48,3 +48,17 @@
 - **Why.** The user approved the reviewed revision for `development-v2` only. The fetched branch history supported a fast-forward.
 - **Why this approach.** A fast-forward preserves the reviewed commits and keeps the accepted application and test content identical to the reviewed SHA.
 - **Status.** Accepted. Exact normalization by the actual weight total belongs in a future MCDA review. POST bodies reduce URL exposure but can still be recorded by the browser or infrastructure. Review future CI triggers as branch conventions evolve. [Independent findings](PHASE_02_REVIEW.md)
+
+## D-008 · Share a typed workload and explicit estimation units
+
+- **What.** Use an immutable `Workload` with common form bounds, GB or GiB storage and outbound traffic, optional notes, and a 730-hour planning default within a 744-hour maximum.
+- **Why.** Workload descriptions could not previously drive capacity checks. Explicit units and runtime avoid conflating the planning month with actual calendar duration.
+- **Why this approach.** A typed parser feeds all alternatives and renders the same bounds in the UI. POST editing reuses the established privacy behavior without introducing persistent state.
+- **Status.** Implemented on the Phase 3 review branch. [Full workload rules](REQUIREMENTS.md#phase-3-workload-model)
+
+## D-009 · Keep unknown capacity provisional
+
+- **What.** Compare required vCPU, RAM, and usable storage against comparable sourced values. Exclude known failures. Rank confirmed-fit candidates before provisional candidates, then use the existing weighted scores within each group.
+- **Why.** Unsourced catalog descriptions cannot prove capacity eligibility. The original illustrative comparisons still serve as regression cases.
+- **Why this approach.** A three-state capacity result retains the baseline rankings while separating modeled and verified evidence. No new provider specifications were added to the catalog.
+- **Status.** Implemented on the Phase 3 review branch. Evidence-backed data is proposed for Phase 4.

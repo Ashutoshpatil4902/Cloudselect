@@ -9,6 +9,7 @@ from dss.data import DEFAULT_WEIGHTS
 from dss.engine import run_decision
 from dss.scenarios import SCENARIOS, sensitivity_table
 from dss.scoring import normalise_weights
+from dss.workload import DEFAULT_WORKLOAD_FORM
 
 
 @pytest.fixture
@@ -21,7 +22,7 @@ def client():
 @pytest.mark.parametrize("value", ["nan", "inf", "-Infinity", "1e999"])
 def test_non_finite_request_numbers_are_rejected(client, route_method, field, value):
     submit = getattr(client, route_method)
-    params = {"query_string" if route_method == "get" else "data": {field: value}}
+    params = {"query_string" if route_method == "get" else "data": {**DEFAULT_WORKLOAD_FORM, field: value}}
     response = submit("/results", **params)
     assert response.status_code == 400
     assert b"must be a finite number" in response.data
@@ -41,20 +42,21 @@ def test_non_finite_request_numbers_are_rejected(client, route_method, field, va
     ],
 )
 def test_invalid_ranges_and_certification(client, fields, message):
-    response = client.post("/results", data=fields)
+    response = client.post("/results", data={**DEFAULT_WORKLOAD_FORM, **fields})
     assert response.status_code == 400
     assert message in response.data
 
 
 @pytest.mark.parametrize("weight", ["29.99", "30.01"])
 def test_weight_tolerance_endpoints_are_accepted(client, weight):
-    response = client.post("/results", data={"weight_cost": weight, "max_budget": ""})
+    response = client.post("/results", data={**DEFAULT_WORKLOAD_FORM, "weight_cost": weight, "max_budget": ""})
     assert response.status_code == 200
     assert b"No cap" in response.data
 
 
 def test_weight_bounds_and_budget_equality_are_accepted(client):
     form = {f"weight_{key}": 0 for key in DEFAULT_WEIGHTS}
+    form.update(DEFAULT_WORKLOAD_FORM)
     form.update(weight_cost=100, max_budget="27.10", required_certification="SOC 2")
     response = client.post("/results", data=form)
     assert response.status_code == 200
@@ -116,7 +118,7 @@ class EditFormParser(HTMLParser):
 @pytest.mark.parametrize(("budget", "button_count"), [("40", 1), ("5", 2)])
 def test_edit_requirements_preserves_inputs_without_notes_in_urls(client, budget, button_count):
     notes = 'private-note-marker & "quoted"\nline two'
-    response = client.post("/results", data={"workload_notes": notes, "max_budget": budget})
+    response = client.post("/results", data={**DEFAULT_WORKLOAD_FORM, "workload_notes": notes, "max_budget": budget})
     assert response.status_code == 200
     parsed = EditFormParser()
     parsed.feed(response.get_data(as_text=True))
@@ -126,6 +128,7 @@ def test_edit_requirements_preserves_inputs_without_notes_in_urls(client, budget
     assert len(parsed.edit_buttons) == button_count
     assert parsed.fields["workload_notes"] == notes
     assert parsed.fields["max_budget"] == budget
+    assert all(parsed.fields[name] == value for name, value in DEFAULT_WORKLOAD_FORM.items())
     edited = client.post(parsed.form_attributes["action"], data=parsed.fields)
     assert edited.status_code == 200
     assert b'private-note-marker &amp; &#34;quoted&#34;\nline two' in edited.data
