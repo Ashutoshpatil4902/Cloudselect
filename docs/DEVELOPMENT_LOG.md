@@ -131,3 +131,13 @@ allowance study, and three workload scenarios while preserving the original pres
 The accepted scoring formulas, rubrics, catalog records, pricing observations and
 SKU set remain the baseline. Independent review is pending.
 [Method](PHASE_07_SENSITIVITY.md) · [Scenarios](PHASE_07_SCENARIOS.md) · [Verification](TEST_RESULTS.md)
+
+### Phase 7 integration
+
+The user approved integrating the independently reviewed
+`62a33d5545825fd1b36f4459f5d8cc5da0906702` into `development-v2`. The branch advanced
+by fast-forward from `0add5593625718a2df34bd75fd8d3267a85b588a`, preserving the reviewed
+implementation. Both local Python environments passed all 213 tests. The follow-up
+commit records the conditional acceptance, remaining verification and evidence gaps,
+and proposed Phase 8 criteria.
+[Independent review](PHASE_07_REVIEW.md) · [Verification](TEST_RESULTS.md#phase-7-integration-verification)
