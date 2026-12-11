@@ -41,3 +41,10 @@
 - **Why.** CloudSelect was verified as public. GitHub lists standard hosted runners as free for public repositories. A private-repository guard prevents using a private compute allowance if visibility changes. [GitHub billing and usage](https://docs.github.com/en/actions/concepts/billing-and-usage)
 - **Why this approach.** Test development pushes and pull requests with existing infrastructure and no deployment or paid services.
 - **Status.** Implemented and linted locally. GitHub returned 403 when checking Actions policy, so repository-level execution policy is unverified.
+
+## D-007 · Integrate the reviewed Phase 2 commits by fast-forward
+
+- **What.** Advance `development-v2` to the independently reviewed Phase 2 commit and record the review in a documentation commit.
+- **Why.** The user approved the reviewed revision for `development-v2` only. The fetched branch history supported a fast-forward.
+- **Why this approach.** A fast-forward preserves the reviewed commits and keeps the accepted application and test content identical to the reviewed SHA.
+- **Status.** Accepted. Exact normalization by the actual weight total belongs in a future MCDA review. POST bodies reduce URL exposure but can still be recorded by the browser or infrastructure. Review future CI triggers as branch conventions evolve. [Independent findings](PHASE_02_REVIEW.md)

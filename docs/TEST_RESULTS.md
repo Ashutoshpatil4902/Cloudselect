@@ -30,3 +30,13 @@ Base commit `630fd4a6796e5a10fdf2e9508bc45d429a7cc509` on `development-v2`.
 - Archived-base comparison: the complete default and A/B/C decision and sensitivity outputs matched. Partial submissions keep the same base decision and now resolve omitted weights consistently in the sweep.
 - Flask HTTP smoke, jsdom checks, JavaScript syntax, workflow lint, diff whitespace, and a credential-pattern scan passed. Synthetic workload notes remained out of generated edit URLs.
 - Full browser verification remains open after the earlier headless Chrome launch failure. Repository Actions policy access previously returned 403. Hosted execution was unavailable before publication.
+
+## Phase 2 integration verification
+
+| Check | Observed result |
+| --- | --- |
+| Reviewed hosted CI | GitHub reported success for the `pytest` job at `09c3efc5f2bc9f733cc473304bc181beaee7e3c9`. [Hosted run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48841058686) |
+| Full suite after fast-forward | `python -m pytest -q -p no:cacheprovider` returned 60 passed on Python 3.9.6 (0.31 seconds) and 60 passed on Python 3.12.16 (0.17 seconds). |
+| Verification limits | The independent review kept full browser verification open and recommended reviewing CI coverage for future branch patterns. |
+
+See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
