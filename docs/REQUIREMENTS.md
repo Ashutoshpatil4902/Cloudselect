@@ -23,7 +23,7 @@ Evidence must be reproducible. Identify illustrative fixtures as such and record
 
 - **Phase 2 hardening.** Approved and implemented within the existing scope for validation, workload-note privacy, startup configuration, regression coverage, and zero-cost CI. [Independent review](PHASE_02_REVIEW.md)
 - **Phase 3 workload model.** Independently reviewed and integrated into `development-v2`. [Model and boundaries](#phase-3-workload-model) · [Independent review](PHASE_03_REVIEW.md)
-- **Phase 4 evidence-backed catalog.** Implemented on the dedicated review branch. [Evidence coverage and comparison](#phase-4-evidence-backed-catalog)
+- **Phase 4 evidence-backed catalog.** Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Evidence coverage and comparison](#phase-4-evidence-backed-catalog) · [Independent review](PHASE_04_REVIEW.md)
 - **Phase 5 proposal.** Estimate workload-based monthly costs from scoped component rates. [Proposed acceptance criteria](NEXT_TASK.md)
 - **Later candidates.** Add immutable evaluation exports, catalog snapshots, explicit rank margins and uncertainty analysis, and saved comparisons or authentication if approved. Details and scope remain open. [Phase 1 audit](PHASE_01_REPOSITORY_AUDIT.md)
 
