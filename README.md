@@ -74,8 +74,8 @@ Stop the server with `Ctrl+C`. Leave the virtual environment with `deactivate`.
 | --- | --- | --- |
 | `PORT` | `5000` | Port for `python app.py` |
 | `HOST` | `127.0.0.1` | Interface to bind |
-| `FLASK_DEBUG` | `1` | Set to `0` to turn off the debugger |
-| `CLOUDSELECT_SECRET_KEY` | dev value | Set a real secret anywhere other than your own machine |
+| `FLASK_DEBUG` | `0` | Set to `1` only for local debugging |
+| `CLOUDSELECT_SECRET_KEY` | unset | Optional Flask signing key. The current routes do not use sessions. |
 
 For a production-style server:
 
@@ -91,6 +91,11 @@ gunicorn -w 2 -b 127.0.0.1:8000 app:app
 - **Results** (`/results`, `/scenario/<A|B|C>`): ranking, explanations, sensitivity, assumptions
 
 ## Decision model
+
+Enter a positive finite budget or leave it blank for no cap. Each weight must be
+finite and between 0% and 100%. Weight totals within 0.01 percentage points of
+100% are accepted. Pick one of the listed certifications or None. Workload notes
+are carried in form bodies when submitting or editing requirements.
 
 1. The user sets weights that total 100% and optional hard rules.
 2. Alternatives that exceed the budget or lack the required certification are marked ineligible and are never recommended.

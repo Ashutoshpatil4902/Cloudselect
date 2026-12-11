@@ -194,6 +194,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 /* Page heads */
 .page-head { display: grid; gap: 14px; margin-bottom: 28px; }
 .back { color: var(--muted); text-decoration: none; font-weight: 500; width: fit-content; }
+button.back { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
 .back::before { content: "‹ "; }
 .back:hover { color: var(--ink); }
 .facts { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 4px 0 0; }

@@ -4,8 +4,13 @@
   {%- if item.id.startswith('aws') %}p-aws{% elif item.id.startswith('azure') %}p-azure{% else %}p-gcp{% endif -%}
 {%- endmacro %}
 {% block content %}
+<form id="edit-requirements" method="post" action="{{ url_for('home') }}">
+  {% for name, value in form.items() %}
+    <input type="hidden" name="{{ name }}" value="{{ value }}">
+  {% endfor %}
+</form>
 <div class="page-head">
-  <a class="back" href="{{ url_for('home', **form) }}">Edit requirements</a>
+  <button class="back" type="submit" form="edit-requirements">Edit requirements</button>
   <h1>{% if scenario_meta %}{{ scenario_meta.label.split('. ', 1)[1] }}{% else %}Your ranking{% endif %}</h1>
   <dl class="facts">
     <div><dt>Budget</dt><dd>{% if decision.inputs.max_budget %}${{ "%.2f"|format(decision.inputs.max_budget) }} / month{% else %}No cap{% endif %}</dd></div>
@@ -29,7 +34,7 @@
       <h2>No alternative meets your hard rules</h2>
       <p>Every option breaks the budget or certification requirement. Raise the budget or choose a different certification to get a ranking.</p>
     </div>
-    <a class="btn primary" href="{{ url_for('home', **form) }}">Adjust requirements</a>
+    <button class="btn primary" type="submit" form="edit-requirements">Adjust requirements</button>
   </section>
 {% endif %}
 

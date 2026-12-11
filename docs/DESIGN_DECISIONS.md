@@ -20,3 +20,24 @@
 - **Why.** Invalid numeric inputs and workload notes in URLs are already verified on the baseline. Additional catalog and costing features would build on the same entry points.
 - **Why this approach.** A bounded hardening phase addresses verified defects and adds safeguards before broader model changes.
 - **Status.** Proposed. [Acceptance criteria](NEXT_TASK.md)
+
+## D-004 · Share input rules and retain weighted scoring
+
+- **What.** Require finite numbers, positive budgets when provided, weights in 0–100, and a 100% total within an inclusive 0.01 percentage-point tolerance. Validate certifications against the choices rendered by the form. Use the resolved base weights in sensitivity analysis.
+- **Why.** Invalid inputs previously produced recommendations or bypassed the budget comparison. Browser and server checks disagreed near the weight total boundary.
+- **Why this approach.** Export the total and tolerance from Python to the form, keep Flask authoritative, and retain decimal inputs and the existing weighted-sum formula. Blank budgets still mean no cap.
+- **Status.** Implemented and verified locally in Phase 2.
+
+## D-005 · Carry editable workload notes in request bodies
+
+- **What.** Submit the known fields back to the requirements route with a POST edit form. Ignore workload notes in GET query strings. Default debug off and leave the signing key unset unless configured.
+- **Why.** Edit URLs put workload text in history and potentially in access logs. The prototype has no session-dependent feature that needs a default signing key.
+- **Why this approach.** Preserve editing, including when all alternatives are excluded, with the existing rendered form and no new server-side state or session dependency.
+- **Status.** Implemented and verified locally in Phase 2.
+
+## D-006 · Restrict CI to free standard public runners
+
+- **What.** Add a single read-only, time-limited test job on `ubuntu-24.04`, guarded by a public-repository check. The job uses neither artifacts nor caches.
+- **Why.** CloudSelect was verified as public. GitHub lists standard hosted runners as free for public repositories. A private-repository guard prevents using a private compute allowance if visibility changes. [GitHub billing and usage](https://docs.github.com/en/actions/concepts/billing-and-usage)
+- **Why this approach.** Test development pushes and pull requests with existing infrastructure and no deployment or paid services.
+- **Status.** Implemented and linted locally. GitHub returned 403 when checking Actions policy, so repository-level execution policy is unverified.

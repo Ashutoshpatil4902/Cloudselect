@@ -62,8 +62,9 @@ def run_all_scenarios() -> list[dict]:
 def sensitivity_table(base_form: dict) -> list[dict]:
     """Vary cost weight and renormalise the remaining weights proportionally."""
     other_keys = ["security", "scalability", "performance", "ease"]
-    other_total = sum(float(base_form.get(f"weight_{key}", 0)) for key in other_keys)
     base_decision = run_decision(base_form)
+    base_weights = base_decision["inputs"]["weights"]
+    other_total = sum(base_weights[key] for key in other_keys)
     base_id = base_decision["winner"]["id"] if base_decision["winner"] else None
 
     rows = []
@@ -77,7 +78,7 @@ def sensitivity_table(base_form: dict) -> list[dict]:
                 form[f"weight_{key}"] = str(share)
         else:
             for key in other_keys:
-                original = float(base_form.get(f"weight_{key}", 0))
+                original = base_weights[key]
                 form[f"weight_{key}"] = str(remaining * original / other_total)
         decision = run_decision(form)
         winner = decision["winner"]
