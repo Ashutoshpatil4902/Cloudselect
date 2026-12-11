@@ -21,3 +21,11 @@ individual fields are omitted. The decision formulas, catalog, and preset outcom
 Added regression coverage and a public-only standard GitHub Actions test job. All 60 tests,
 loopback HTTP checks, DOM checks, and workflow linting passed. GitHub Actions execution was
 outside local verification. Publication and merging await review. [Test results](TEST_RESULTS.md)
+
+### Phase 2 publication review
+
+The user approved publishing only the dedicated Phase 2 branch after verification. The complete
+suite and all 41 Phase 2 regression cases passed. A comparison against the archived base commit
+matched the complete default and preset decision and sensitivity outputs. The reviewed diff
+is limited to hardening, tests, guarded CI, and documentation. Independent ChatGPT GEUE review
+and separate merge approval are pending.
