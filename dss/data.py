@@ -14,6 +14,8 @@ CRITERIA = (
     ("ease", "Ease of management"),
 )
 
+CERTIFICATION_OPTIONS = ("", "ISO 27001", "SOC 2", "PCI DSS")
+
 DEFAULT_WEIGHTS = {
     "cost": 30,
     "security": 25,

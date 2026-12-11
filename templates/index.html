@@ -17,7 +17,7 @@
   </div>
 {% endif %}
 
-<form method="post" action="{{ url_for('results') }}" id="requirements-form" class="planner" novalidate>
+<form method="post" action="{{ url_for('results') }}" id="requirements-form" class="planner" data-weight-total="{{ weight_total }}" data-weight-tolerance="{{ weight_total_tolerance }}">
   <section class="panel constraints">
     <h2>Workload and hard rules</h2>
     <p class="hint">An option that breaks one of these is excluded, however well it scores.</p>
@@ -31,10 +31,10 @@
       <span>Maximum monthly budget</span>
       <span class="input-affix">
         <span aria-hidden="true">$</span>
-        <input type="number" name="max_budget" min="1" step="0.01" value="{{ form.max_budget }}" placeholder="No limit" inputmode="decimal">
+        <input type="number" name="max_budget" min="0" step="any" value="{{ form.max_budget }}" placeholder="No limit" inputmode="decimal">
         <span aria-hidden="true">/ month</span>
       </span>
-      <small>Leave blank for no budget cap.</small>
+      <small>Enter a positive amount or leave blank for no budget cap.</small>
     </label>
 
     <fieldset class="field">
@@ -79,16 +79,16 @@
       {% for key, label in criteria %}
         <div class="weight-row">
           <label for="w-{{ key }}" class="weight-label"><span class="swatch c-{{ key }}"></span>{{ label }}</label>
-          <input type="range" class="weight-range c-{{ key }}" min="0" max="100" step="1" value="{{ form['weight_' ~ key] }}" data-key="{{ key }}" aria-label="{{ label }} weight slider">
+          <input type="range" class="weight-range c-{{ key }}" min="0" max="{{ weight_total }}" step="1" value="{{ form['weight_' ~ key] }}" data-key="{{ key }}" aria-label="{{ label }} weight slider">
           <span class="weight-num">
-            <input id="w-{{ key }}" class="weight-input" type="number" name="weight_{{ key }}" min="0" max="100" step="1" value="{{ form['weight_' ~ key] }}" data-key="{{ key }}" required>
+            <input id="w-{{ key }}" class="weight-input" type="number" name="weight_{{ key }}" min="0" max="{{ weight_total }}" step="any" value="{{ form['weight_' ~ key] }}" data-key="{{ key }}" required>
             <span aria-hidden="true">%</span>
           </span>
         </div>
       {% endfor %}
     </div>
 
-    <p class="weight-status" id="weight-status" aria-live="polite"></p>
+    <p class="weight-status" id="weight-status" tabindex="-1" aria-live="polite"></p>
 
     <div class="actions">
       <button type="button" class="btn ghost" id="balance">Scale to 100%</button>

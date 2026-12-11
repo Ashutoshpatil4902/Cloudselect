@@ -4,32 +4,30 @@ import os
 
 from flask import Flask, redirect, render_template, request, url_for
 
-from dss.data import CRITERIA, DEFAULT_WEIGHTS, load_alternatives
+from dss.data import CERTIFICATION_OPTIONS, CRITERIA, DEFAULT_WEIGHTS, load_alternatives
 from dss.engine import run_decision
 from dss.scenarios import SCENARIOS, run_all_scenarios, sensitivity_table
+from dss.scoring import WEIGHT_TOTAL, WEIGHT_TOTAL_TOLERANCE
 
 DEFAULT_WORKLOAD = (
     "Small web application: 2 vCPU, 4 GiB RAM, 100 GB storage, ~200 GB monthly traffic."
 )
-CERTIFICATION_OPTIONS = ["", "ISO 27001", "SOC 2", "PCI DSS"]
 
 app = Flask(__name__)
-# Set CLOUDSELECT_SECRET_KEY in any shared or deployed environment.
-app.secret_key = os.environ.get("CLOUDSELECT_SECRET_KEY", "cloudselect-local-dev")
+app.secret_key = os.environ.get("CLOUDSELECT_SECRET_KEY") or None
 
 
 def form_from_request() -> dict:
-    if request.method == "POST":
-        return request.form.to_dict()
-    args = request.args
+    is_post = request.method == "POST"
+    fields = request.form if is_post else request.args
     form = {
-        "max_budget": args.get("max_budget", "40"),
-        "required_certification": args.get("required_certification", ""),
-        "workload_notes": args.get("workload_notes", DEFAULT_WORKLOAD),
-        "scenario": args.get("scenario", "custom"),
+        "max_budget": fields.get("max_budget", "" if is_post else "40"),
+        "required_certification": fields.get("required_certification", ""),
+        "workload_notes": fields.get("workload_notes", "") if is_post else DEFAULT_WORKLOAD,
+        "scenario": fields.get("scenario", "custom"),
     }
     for key, _ in CRITERIA:
-        form[f"weight_{key}"] = args.get(f"weight_{key}", str(DEFAULT_WEIGHTS[key]))
+        form[f"weight_{key}"] = fields.get(f"weight_{key}", str(DEFAULT_WEIGHTS[key]))
     return form
 
 
@@ -39,6 +37,8 @@ def inject_globals():
         "criteria": CRITERIA,
         "default_weights": DEFAULT_WEIGHTS,
         "certification_options": CERTIFICATION_OPTIONS,
+        "weight_total": WEIGHT_TOTAL,
+        "weight_total_tolerance": WEIGHT_TOTAL_TOLERANCE,
         "active_page": request.endpoint,
     }
 
@@ -50,7 +50,7 @@ def render_requirements(form: dict, error: str | None = None, status: int = 200)
     )
 
 
-@app.route("/")
+@app.route("/", methods=["GET", "POST"])
 def home():
     return render_requirements(form_from_request())
 
@@ -105,5 +105,5 @@ if __name__ == "__main__":
     app.run(
         host=os.environ.get("HOST", "127.0.0.1"),
         port=int(os.environ.get("PORT", "5000")),
-        debug=os.environ.get("FLASK_DEBUG", "1") == "1",
+        debug=os.environ.get("FLASK_DEBUG", "0") == "1",
     )

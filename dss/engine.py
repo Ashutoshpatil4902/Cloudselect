@@ -1,9 +1,15 @@
 from __future__ import annotations
 
-from dss.data import CRITERIA, DEFAULT_WEIGHTS, load_alternatives
+import re
+from math import isfinite
+
+from dss.data import CERTIFICATION_OPTIONS, CRITERIA, DEFAULT_WEIGHTS, load_alternatives
 from dss.eligibility import evaluate_eligibility
 from dss.ranking import rank_results
 from dss.scoring import normalise_weights, score_alternative
+
+
+DECIMAL_INPUT = re.compile(r"-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
 
 
 def _to_number(raw, field_label: str) -> float:
@@ -11,9 +17,14 @@ def _to_number(raw, field_label: str) -> float:
     if not text:
         raise ValueError(f"{field_label} is empty. Enter a number.")
     try:
-        return float(text)
+        value = float(text)
     except ValueError:
         raise ValueError(f"{field_label} must be a number, not '{text}'.") from None
+    if not isfinite(value):
+        raise ValueError(f"{field_label} must be a finite number.")
+    if not DECIMAL_INPUT.fullmatch(text):
+        raise ValueError(f"{field_label} must be a number, not '{text}'.")
+    return value
 
 
 def parse_inputs(form: dict) -> dict:
@@ -27,12 +38,14 @@ def parse_inputs(form: dict) -> dict:
     if max_budget is not None and max_budget <= 0:
         raise ValueError("Maximum budget must be greater than 0, or left blank.")
 
-    required = str(form.get("required_certification", "")).strip() or None
+    required = str(form.get("required_certification", "")).strip()
+    if required not in CERTIFICATION_OPTIONS:
+        raise ValueError("Choose a supported certification or select None.")
     scenario = str(form.get("scenario", "custom")).strip() or "custom"
     return {
         "weights": weights,
         "max_budget": max_budget,
-        "required_certification": required,
+        "required_certification": required or None,
         "scenario": scenario,
         "workload_notes": str(form.get("workload_notes", "")).strip(),
     }

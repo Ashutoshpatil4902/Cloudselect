@@ -1,6 +1,9 @@
-# Next proposed task · Phase 2 baseline hardening
+# Next task · Review Phase 2 baseline hardening
 
-**Status: proposed. Human approval is required before implementation.** Start from the approved Phase 1 baseline plus the Phase 1.5 documentation commit after publication is authorized.
+**Status: implemented locally and ready for review.** Review the Phase 2 diff against
+`development-v2` at `630fd4a6796e5a10fdf2e9508bc45d429a7cc509`, the acceptance criteria
+below, and the [verification results](TEST_RESULTS.md). Approve publication or provide changes
+before the branch is pushed or merged.
 
 | Work item | Proposed acceptance criteria |
 | --- | --- |
@@ -13,4 +16,6 @@
 | Regression tests | Cover the audit findings and preserve preset results and valid evaluation behavior. Run the full test suite and a local HTTP smoke test. |
 | Proposed CI | Review repository settings and applicable free allowances before enabling GitHub Actions. If zero-cost execution is confirmed and approved, use a small Linux job to install dependencies and run pytest on relevant development pushes and pull requests. Avoid paid runners and services. Keep local verification if zero-cost execution cannot be confirmed. |
 
-Workload-based costing, catalog replacements, authentication, Terraform generation, and cloud deployment belong to separately approved scope. Phase 2 ends with an evidence-backed handoff for human review.
+The next proposed development phase is structured workloads and evidence-backed catalog data,
+including a repeatable, itemized cost model. That phase requires separate approval. Authentication,
+Terraform generation, and cloud deployment remain outside the approved Phase 2 scope.
