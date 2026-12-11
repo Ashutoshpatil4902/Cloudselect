@@ -2,11 +2,11 @@ from __future__ import annotations
 
 
 def rank_results(results: list[dict]) -> list[dict]:
-    eligible = [item for item in results if item["eligible"]]
-    ineligible = [item for item in results if not item["eligible"]]
-    eligible.sort(key=lambda item: (-item["total"], item["name"]))
-    for index, item in enumerate(eligible, start=1):
+    candidates = [item for item in results if item["eligible"] is not False]
+    ineligible = [item for item in results if item["eligible"] is False]
+    candidates.sort(key=lambda item: (item["eligible"] is None, -item["total"], item["name"]))
+    for index, item in enumerate(candidates, start=1):
         item["rank"] = index
     for item in ineligible:
         item["rank"] = None
-    return eligible + ineligible
+    return candidates + ineligible

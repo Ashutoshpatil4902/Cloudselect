@@ -37,3 +37,15 @@ commit. The user approved integrating it into `development-v2` only. The fetched
 the reviewed SHA and was two commits ahead with no divergence. Integrated by fast-forward and
 reran the full suite on Python 3.9.6 and 3.12. The next task is the proposed structured workload
 model, pending approval. [Independent review](PHASE_02_REVIEW.md) · [Phase 3 proposal](NEXT_TASK.md)
+
+## Phase 3 · Structured workload model
+
+The user approved Phase 3 from `development-v2` at
+`024f38594a9a12842c52db8fdccf3318a6438d2d`. The branch adds typed workload input, shared
+validation, POST editing, and capacity evidence checks. Presets now carry explicit baseline
+workloads. Their prior exclusions, ranks, scores, and sensitivity results are preserved.
+The bundled catalog remains illustrative and its capacity is unavailable to the model.
+Synthetic fixtures exercise confirmed and disproved capacity fit.
+
+Extended the public-only CI workflow to the Phase 3 branch. The handoff awaits independent review.
+[Workload rules](REQUIREMENTS.md#phase-3-workload-model) · [Verification](TEST_RESULTS.md) · [Phase 4 proposal](NEXT_TASK.md)

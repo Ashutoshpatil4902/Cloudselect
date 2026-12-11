@@ -1,40 +1,21 @@
 from __future__ import annotations
 
-import re
-from math import isfinite
-
 from dss.data import CERTIFICATION_OPTIONS, CRITERIA, DEFAULT_WEIGHTS, load_alternatives
 from dss.eligibility import evaluate_eligibility
 from dss.ranking import rank_results
 from dss.scoring import normalise_weights, score_alternative
-
-
-DECIMAL_INPUT = re.compile(r"-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
-
-
-def _to_number(raw, field_label: str) -> float:
-    text = str(raw).strip()
-    if not text:
-        raise ValueError(f"{field_label} is empty. Enter a number.")
-    try:
-        value = float(text)
-    except ValueError:
-        raise ValueError(f"{field_label} must be a number, not '{text}'.") from None
-    if not isfinite(value):
-        raise ValueError(f"{field_label} must be a finite number.")
-    if not DECIMAL_INPUT.fullmatch(text):
-        raise ValueError(f"{field_label} must be a number, not '{text}'.")
-    return value
+from dss.validation import parse_number
+from dss.workload import DEFAULT_WORKLOAD_FORM, parse_workload
 
 
 def parse_inputs(form: dict) -> dict:
     weights = {}
     for key, label in CRITERIA:
         raw = form.get(f"weight_{key}", DEFAULT_WEIGHTS[key])
-        weights[key] = _to_number(raw, f"{label} weight")
+        weights[key] = parse_number(raw, f"{label} weight")
 
     budget_raw = str(form.get("max_budget", "")).strip()
-    max_budget = _to_number(budget_raw, "Maximum budget") if budget_raw else None
+    max_budget = parse_number(budget_raw, "Maximum budget") if budget_raw else None
     if max_budget is not None and max_budget <= 0:
         raise ValueError("Maximum budget must be greater than 0, or left blank.")
 
@@ -42,12 +23,16 @@ def parse_inputs(form: dict) -> dict:
     if required not in CERTIFICATION_OPTIONS:
         raise ValueError("Choose a supported certification or select None.")
     scenario = str(form.get("scenario", "custom")).strip() or "custom"
+    # Legacy engine callers can omit the entire structured workload.
+    workload_fields = form
+    if not DEFAULT_WORKLOAD_FORM.keys() & form.keys():
+        workload_fields = {**DEFAULT_WORKLOAD_FORM, **form}
     return {
         "weights": weights,
         "max_budget": max_budget,
         "required_certification": required or None,
         "scenario": scenario,
-        "workload_notes": str(form.get("workload_notes", "")).strip(),
+        "workload": parse_workload(workload_fields),
     }
 
 
@@ -62,6 +47,7 @@ def run_decision(form: dict, alternatives: list[dict] | None = None) -> dict:
             alternative,
             inputs["max_budget"],
             inputs["required_certification"],
+            inputs["workload"],
         )
         scored = score_alternative(alternative, weight_fractions)
         results.append(
@@ -69,13 +55,14 @@ def run_decision(form: dict, alternatives: list[dict] | None = None) -> dict:
                 **alternative,
                 "eligible": eligibility["eligible"],
                 "failures": eligibility["failures"],
-                "total": scored["total"] if eligibility["eligible"] else None,
+                "capacity_checks": eligibility["capacity_checks"],
+                "total": scored["total"] if eligibility["eligible"] is not False else None,
                 "contributions": scored["contributions"],
             }
         )
 
     ranked = rank_results(results)
-    winner = next((item for item in ranked if item["eligible"]), None)
+    winner = next((item for item in ranked if item["eligible"] is not False), None)
     return {
         "inputs": inputs,
         "weight_fractions": weight_fractions,
@@ -84,7 +71,8 @@ def run_decision(form: dict, alternatives: list[dict] | None = None) -> dict:
         "assumptions": [
             "All 1-5 ratings are suitability scores: higher always means a better fit.",
             "Weights are treated as percentages and converted to fractions (30% = 0.30).",
-            "Ineligible alternatives are explained but not recommended.",
+            "Known failures are excluded. Alternatives with unverified capacity can appear only in provisional rankings.",
+            "Monthly runtime and outbound traffic are usage assumptions. Prices remain the fixed catalog estimates.",
             "Dataset values are labelled illustrative until replaced with dated source quotes.",
             "The ranking supports a human decision; it is not a universally best provider.",
         ],

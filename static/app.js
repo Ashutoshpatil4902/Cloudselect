@@ -11,6 +11,7 @@
   const statusEl = document.getElementById("weight-status");
   const submit = document.getElementById("submit");
   const balance = document.getElementById("balance");
+  const workloadFields = Array.from(form.querySelectorAll("[data-workload-field]"));
   const budget = form.elements.max_budget;
   const target = Number(form.dataset.weightTotal);
   const tolerance = Number(form.dataset.weightTolerance);
@@ -68,6 +69,7 @@
   }
 
   budget.addEventListener("input", validateBudget);
+  workloadFields.forEach((input) => input.addEventListener("input", markCustom));
   numbers.forEach((input) => {
     input.addEventListener("input", () => {
       byKey(ranges, input.dataset.key).value = value(input);
@@ -108,7 +110,7 @@
       const f = spec.form;
       budget.value = f.max_budget;
       validateBudget();
-      form.elements.workload_notes.value = f.workload_notes;
+      workloadFields.forEach((input) => { input.value = f[input.name]; });
       form.querySelectorAll('input[name="required_certification"]').forEach((radio) => {
         radio.checked = radio.value === (f.required_certification || "");
       });
