@@ -6,8 +6,8 @@ from dss.data import CRITERIA
 from dss.rubrics import evaluate_rubric
 
 
-def cost_ratings(results: list[dict]) -> dict[str, dict]:
-    """Anchor a relative cost score using complete, capacity-matched comparisons."""
+def comparable_costs(results: list[dict]) -> dict:
+    """Find complete, capacity-matched costs in one shared scope."""
     groups = {}
     for item in results:
         estimate = item["cost_estimate"]
@@ -21,9 +21,12 @@ def cost_ratings(results: list[dict]) -> dict[str, dict]:
                  billing.get("boot_gib"), billing.get("retention_months"))
         groups.setdefault(scope, {})[item["id"]] = estimate.total
 
-    if len(groups) != 1:
-        return {}
-    group = next(iter(groups.values()))
+    return next(iter(groups.values())) if len(groups) == 1 else {}
+
+
+def cost_ratings(results: list[dict]) -> dict[str, dict]:
+    """Anchor a relative cost score using complete, capacity-matched comparisons."""
+    group = comparable_costs(results)
     if len(group) < 2:
         return {}
     low, high = min(group.values()), max(group.values())

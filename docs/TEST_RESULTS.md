@@ -122,3 +122,14 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | Integrated hosted CI | The [development-v2 workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Adevelopment-v2) records the integrated run. Match the run's head SHA to the published revision. |
 
 [Independent findings](PHASE_06_REVIEW.md)
+
+## Phase 7 verification
+
+| Check | Observed result |
+| --- | --- |
+| Complete suites | `python -m pytest -q -p no:cacheprovider` passed **213 tests** on Python 3.9.6 (0.96 seconds) and **213 tests** on Python 3.12.16 (0.57 seconds). |
+| Phase 1–6 regressions | Historical tests passed. Compared the default budget and A/B/C against an archive of accepted `0add559`. Outcomes, exact normalized weights, prices or partial subtotals, eligibility reasons, ratings, scores and ranks matched. |
+| New coverage | Five dimensions, exact redistribution and zero remainder, interior ties and open/closed intervals, stable and changing lower ranks, positive-weight evidence activation, displayed near-ties, candidate-set comparisons, allowance-driven budget and recommendation changes, distinct workloads, and Flask explanations. |
+| Local HTTP and semantic DOM | Flask at `127.0.0.1:5087` returned 200 for twelve page or asset GETs, 400 for invalid weights and 404 for an unknown route. Checked edit POST round trip, notes omitted from URLs, headings, table captions and scoped headers, the five disclosures, provisional PCI DSS and all-excluded states, and the allowance amounts. |
+| Browser and accessibility | In-app browser exposed the scenario, evidence and stability tables in its accessibility tree. Enter opened the security disclosure, Space opened the egress allowance disclosure, and Enter on Edit requirements restored the scenario including 160 hours. Local headless Chrome launch returned code 134. Full visual, cross-browser, continuous keyboard focus-order, and actual screen-reader testing remain open. |
+| CI workflow | Public-only `phase-7/**` trigger, workflow lint, JavaScript syntax check and Git diff whitespace check passed. The [branch workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Aphase-7%2Fsensitivity-explanations) records hosted execution for the published revision. |

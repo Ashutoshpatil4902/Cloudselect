@@ -325,3 +325,9 @@ td.note { color: var(--muted); min-width: 280px; max-width: 60ch; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+.exact-score {
+  display: block;
+  font: normal 0.8rem var(--font-body);
+  overflow-wrap: anywhere;
+}

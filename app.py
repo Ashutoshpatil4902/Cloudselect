@@ -7,7 +7,9 @@ from flask import Flask, redirect, render_template, request, url_for
 from dss.catalog import load_catalog, load_evidence_alternatives
 from dss.data import CERTIFICATION_OPTIONS, CRITERIA, DEFAULT_WEIGHTS
 from dss.engine import run_decision
-from dss.scenarios import SCENARIOS, run_all_scenarios, sensitivity_table
+from dss.scenarios import ALL_SCENARIOS, SCENARIOS, WORKLOAD_SCENARIOS, run_all_scenarios
+from dss.sensitivity import analyze_weights
+from dss.cost_sensitivity import allowance_study, candidate_set_study
 from dss.pricing import load_priced_alternatives
 from dss.scoring import WEIGHT_TOTAL, WEIGHT_TOTAL_TOLERANCE
 from dss.workload import DEFAULT_WORKLOAD_FORM, ESTIMATION_MONTH_HOURS, UNIT_BYTES, WORKLOAD_FIELDS
@@ -51,7 +53,7 @@ def inject_globals():
 
 def render_requirements(form: dict, error: str | None = None, status: int = 200):
     return (
-        render_template("index.html", form=form, scenarios=SCENARIOS, error=error),
+        render_template("index.html", form=form, scenarios=ALL_SCENARIOS, error=error),
         status,
     )
 
@@ -73,36 +75,35 @@ def results():
     alternatives = load_priced_alternatives()
     try:
         decision = run_decision(form, alternatives)
-        sensitivity = sensitivity_table(form, alternatives)
     except ValueError as error:
         # Re-render the form with the user's input intact instead of losing it.
         return render_requirements(form, error=str(error), status=400)
-    return render_template(
-        "results.html",
-        form=form,
-        decision=decision,
-        sensitivity=sensitivity,
-    )
+    return render_results(form, alternatives, decision)
 
 
 @app.route("/scenario/<key>")
 def scenario(key: str):
-    spec = SCENARIOS.get(key.upper())
+    spec = ALL_SCENARIOS.get(key.upper())
     if not spec:
         return redirect(url_for("evaluation"))
     alternatives = load_priced_alternatives()
+    form = spec["form"]
+    return render_results(form, alternatives, run_decision(form, alternatives), spec)
+
+
+def render_results(form, alternatives, decision, scenario_meta=None):
     return render_template(
-        "results.html",
-        form=spec["form"],
-        decision=run_decision(spec["form"], alternatives),
-        sensitivity=sensitivity_table(spec["form"], alternatives),
-        scenario_meta=spec,
+        "results.html", form=form, decision=decision, scenario_meta=scenario_meta,
+        sensitivity=analyze_weights(decision),
+        candidate_sets=candidate_set_study(decision),
+        allowances=allowance_study(form, alternatives, decision),
     )
 
 
 @app.route("/evaluation")
 def evaluation():
-    return render_template("evaluation.html", scenarios=run_all_scenarios())
+    return render_template("evaluation.html", scenarios=run_all_scenarios(WORKLOAD_SCENARIOS),
+                           historical=run_all_scenarios(SCENARIOS))
 
 
 @app.errorhandler(404)
