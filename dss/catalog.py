@@ -10,7 +10,8 @@ from pathlib import Path
 from typing import AbstractSet
 from urllib.parse import urlsplit
 
-from dss.data import CERTIFICATION_OPTIONS, NOTE_FIELDS, ROOT, SCORE_FIELDS, load_illustrative_alternatives
+from dss.data import CERTIFICATION_OPTIONS, ROOT
+from dss.rubrics import RUBRICS
 from dss.workload import UNIT_BYTES
 
 CATALOG_FILE = ROOT / "data" / "catalog.v1.json"
@@ -89,7 +90,7 @@ def check_measurement(value, provider: str, path: str, units: set[str], known_st
 def check_alternative(value, path: str) -> None:
     identity = {"id", "provider", "name", "sku", "region", "limitations"}
     check_fields(value, path, identity | {"region_source", "capacity", "pricing", "certification"},
-                 {"lifecycle_source", "memory_unit_source"})
+                 {"lifecycle_source", "memory_unit_source", "criterion_evidence"})
     for field in sorted(identity):
         check_text(value[field], f"{path}.{field}")
     require(bool(re.fullmatch(r"[a-z0-9][a-z0-9_-]*", value["id"])), f"{path}.id", "invalid identifier")
@@ -98,6 +99,24 @@ def check_alternative(value, path: str) -> None:
     for field in ("region_source", "lifecycle_source", "memory_unit_source"):
         if field in value:
             check_source(value[field], provider, f"{path}.{field}")
+
+    if "criterion_evidence" in value:
+        rubric = value["criterion_evidence"]
+        check_fields(rubric, f"{path}.criterion_evidence", set(), set(RUBRICS))
+        for criterion, evidence in rubric.items():
+            check_fields(evidence, f"{path}.criterion_evidence.{criterion}", set(), set(RUBRICS[criterion]))
+            for name, observations in evidence.items():
+                observation_path = f"{path}.criterion_evidence.{criterion}.{name}"
+                require(isinstance(observations, list) and bool(observations), observation_path, "expected observations")
+                for index, observation in enumerate(observations):
+                    slot = f"{observation_path}[{index}]"
+                    check_fields(observation, slot, {"met", "scope", "source"})
+                    require(type(observation["met"]) is bool, f"{slot}.met", "expected a boolean")
+                    scope = observation["scope"]
+                    check_fields(scope, f"{slot}.scope", {"sku", "region", "workload"})
+                    for key in ("sku", "region", "workload"):
+                        check_text(scope[key], f"{slot}.scope.{key}")
+                    check_source(observation["source"], provider, f"{slot}.source")
 
     capacity = value["capacity"]
     check_fields(capacity, f"{path}.capacity", set(CAPACITY_UNITS))
@@ -165,14 +184,11 @@ def load_catalog(path: Path = CATALOG_FILE) -> dict:
 
 
 def load_evidence_alternatives(catalog: dict | None = None) -> list[dict]:
-    """Adapt sourced facts and the separately identified legacy scoring fixture."""
+    """Adapt sourced configuration evidence for decision evaluation."""
     if catalog is None:
         catalog = load_catalog()
-    fixtures = {row["id"]: row for row in load_illustrative_alternatives()}
     alternatives = []
     for row in catalog["alternatives"]:
-        fixture = fixtures.get(row["id"])
-        require(fixture is not None, row["id"], "missing illustrative scoring rubric")
         capacity = row["capacity"]
         normalized_capacity = {}
         for name, spec in capacity.items():
@@ -186,7 +202,5 @@ def load_evidence_alternatives(catalog: dict | None = None) -> list[dict]:
             "normalized_capacity": normalized_capacity,
             "monthly_cost_usd": None,
             "certifications": [],
-            **{field: fixture[field] for field in SCORE_FIELDS.values()},
-            **{field: "Illustrative score retained from the regression fixture." for field in NOTE_FIELDS.values()},
         })
     return alternatives

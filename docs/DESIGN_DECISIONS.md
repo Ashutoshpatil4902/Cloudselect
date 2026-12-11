@@ -111,3 +111,26 @@
 - **Why.** The independent arithmetic review supports the scoped costing implementation. The review did not reproduce numerical provider rates from external sources, and the comparison still has incomplete charges and illustrative scores.
 - **Why this approach.** A documentation-only follow-up preserves the reviewed code and the boundary between a complete estimate, a partial subtotal, and a recommendation. Refining acceptance criteria records the work authorized for planning without changing decision behavior.
 - **Status.** Conditionally accepted on `development-v2`. Phase 6 requires separate implementation approval. [Independent review](PHASE_05_REVIEW.md)
+
+## D-017 · Use exact weighted evidence and explicit outcome states
+
+- **What.** Normalize the actual accepted weight total, evaluate evidence for each criterion,
+  and rank only supported eligible candidates. Exact ties share a rank. The historical CSV is
+  read only when illustrative mode is selected.
+- **Why.** A provisional candidate or a difference caused solely by display rounding cannot
+  support a unique recommendation.
+- **Why this approach.** Fractions retain the accepted input values through scoring.
+  Whole-rubric completeness avoids imputing unknown ratings, and the contribution display
+  reconciles with the total.
+- **Status.** Implemented for independent review. [Decision method](PHASE_06_MCDA_METHOD.md)
+
+## D-018 · Price Ireland gp3 using the reviewed direct EC2 scope
+
+- **What.** Apply the current Ireland single-AZ gp3 price to retained boot and data
+  storage. Keep the Azure and AWS egress caveats visible.
+- **Why.** The current regional row resolves both AWS capacity rates. Azure's unknown
+  billable operations still prevent a complete scoped estimate.
+- **Why this approach.** The source row identifies the exact rate and region. The volume API
+  and direct EBS worked examples support the GiB conversion without extrapolating from a
+  different region. No comparison SKU was substituted.
+- **Status.** Implemented in pricing revision `2026-12-11.2`. [Pricing evidence](PHASE_06_PRICING_EVIDENCE.md)

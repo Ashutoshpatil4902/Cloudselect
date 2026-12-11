@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dss.pricing import load_priced_alternatives
+from dss.data import load_illustrative_alternatives
 from dss.engine import run_decision
 from dss.workload import DEFAULT_WORKLOAD_FORM
 
@@ -65,15 +66,15 @@ def run_all_scenarios() -> list[dict]:
     return output
 
 
-def sensitivity_table(base_form: dict, alternatives: list[dict] | None = None) -> list[dict]:
+def sensitivity_table(base_form: dict, alternatives: list[dict] | None = None, *, mode: str = "evidence") -> list[dict]:
     """Vary cost weight and renormalise the remaining weights proportionally."""
     other_keys = ["security", "scalability", "performance", "ease"]
     if alternatives is None:
-        alternatives = load_priced_alternatives()
-    base_decision = run_decision(base_form, alternatives)
+        alternatives = load_illustrative_alternatives() if mode == "illustrative" else load_priced_alternatives()
+    base_decision = run_decision(base_form, alternatives, mode=mode)
     base_weights = base_decision["inputs"]["weights"]
     other_total = sum(base_weights[key] for key in other_keys)
-    base_id = base_decision["winner"]["id"] if base_decision["winner"] else None
+    base_key = outcome_key(base_decision)
 
     rows = []
     for cost_weight in (20, 30, 40, 50):
@@ -88,17 +89,34 @@ def sensitivity_table(base_form: dict, alternatives: list[dict] | None = None) -
             for key in other_keys:
                 original = base_weights[key]
                 form[f"weight_{key}"] = str(remaining * original / other_total)
-        decision = run_decision(form, alternatives)
+        decision = run_decision(form, alternatives, mode=mode)
         winner = decision["winner"]
         top_id = winner["id"] if winner else None
         rows.append(
             {
                 "cost_weight": cost_weight,
                 "top_id": top_id,
-                "top_name": winner["name"] if winner else "No eligible alternative",
+                "top_name": winner["name"] if winner else outcome_label(decision),
+                "top_display": winner.get("total_display") if winner else None,
+                "outcome": decision["outcome"],
                 "top_score": winner["total"] if winner else None,
-                "provisional": winner is not None and winner["provisional"],
-                "changed_from_base": top_id != base_id,
+                "changed_from_base": outcome_key(decision) != base_key,
             }
         )
     return rows
+
+
+def outcome_key(decision: dict) -> tuple:
+    if decision["mode"] == "illustrative":
+        names = (decision["winner"]["id"],) if decision["winner"] else ()
+    else:
+        names = tuple(item["id"] for item in decision["recommendations"])
+    return decision["outcome"], names
+
+
+def outcome_label(decision: dict) -> str:
+    if decision["outcome"] == "tie":
+        return "Exact tie: " + ", ".join(item["name"] for item in decision["recommendations"])
+    if decision["outcome"] == "provisional":
+        return "No defensible recommendation"
+    return "No eligible alternative"

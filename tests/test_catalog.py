@@ -4,7 +4,7 @@ import pytest
 
 from app import app
 from dss.catalog import load_catalog, load_evidence_alternatives
-from dss.data import load_illustrative_alternatives
+from dss.data import NOTE_FIELDS, SCORE_FIELDS, load_illustrative_alternatives
 from dss.engine import run_decision
 from dss.scenarios import SCENARIOS, sensitivity_table
 from dss.workload import DEFAULT_WORKLOAD_FORM
@@ -74,7 +74,7 @@ def test_catalog_normalizes_decimal_capacity_for_binary_comparison(tmp_path):
     rows = load_evidence_alternatives(load_catalog(write_catalog(tmp_path, catalog)))
     assert rows[0]["normalized_capacity"]["storage"]["value"] == pytest.approx(100)
     form = {**DEFAULT_WORKLOAD_FORM, "storage_capacity": "100", "storage_unit": "GiB"}
-    assert run_decision(form, rows[:1])["winner"]["capacity_checks"][2]["status"] == "met"
+    assert run_decision(form, rows[:1])["results"][0]["capacity_checks"][2]["status"] == "met"
 
 
 def test_unsupported_capacity_is_explicitly_unknown(tmp_path):
@@ -83,24 +83,26 @@ def test_unsupported_capacity_is_explicitly_unknown(tmp_path):
     entry.update(status="unavailable", value=None, source=None)
     rows = load_evidence_alternatives(load_catalog(write_catalog(tmp_path, catalog)))
     result = run_decision(DEFAULT_WORKLOAD_FORM, rows[:1])
-    assert result["winner"]["eligible"] is None
-    assert result["winner"]["capacity_checks"][1]["status"] == "unknown"
+    assert result["winner"] is None
+    assert result["results"][0]["eligible"] is None
+    assert result["results"][0]["capacity_checks"][1]["status"] == "unknown"
 
 
 def test_capacity_does_not_verify_budget_or_certification():
     results = run_decision({**DEFAULT_WORKLOAD_FORM, "max_budget": "40", "required_certification": "PCI DSS"}, load_evidence_alternatives())["results"]
     assert {row["eligible"] for row in results} == {None}
-    assert all(row["provisional"] and row["monthly_cost_usd"] is None for row in results)
+    assert all(row["status"] == "provisional" and row["monthly_cost_usd"] is None for row in results)
     assert all({check["status"] for check in row["capacity_checks"]} == {"met"} for row in results)
     assert all(len(row["unknown_constraints"]) == 2 for row in results)
     assert not any(row["certifications"] for row in results)
 
 
-def test_capacity_fit_without_other_constraints_keeps_illustrative_ranking_label():
+def test_capacity_fit_alone_does_not_confirm_a_recommendation():
     result = run_decision(DEFAULT_WORKLOAD_FORM)
-    assert result["winner"]["eligible"] is True
-    assert result["winner"]["provisional"] is True
-    assert result["winner"]["monthly_cost_usd"] is None
+    assert result["winner"] is None
+    assert result["outcome"] == "provisional"
+    assert all(row["eligible"] is True and row["total"] is None for row in result["results"])
+    assert all("cost_score" not in row for row in result["results"])
 
 
 def test_confirmed_capacity_failure_overrides_unresolved_constraints():
@@ -111,7 +113,7 @@ def test_confirmed_capacity_failure_overrides_unresolved_constraints():
 
 def test_fixture_budget_equality_keeps_its_original_behavior():
     form = {**DEFAULT_WORKLOAD_FORM, "max_budget": "27.10", "required_certification": "SOC 2"}
-    result = run_decision(form, load_illustrative_alternatives())
+    result = run_decision(form, load_illustrative_alternatives(), mode="illustrative")
     assert result["winner"]["id"] == "gcp_e2_medium"
     assert result["winner"]["monthly_cost_usd"] == 27.1
     assert result["winner"]["unknown_constraints"] == []
@@ -119,18 +121,23 @@ def test_fixture_budget_equality_keeps_its_original_behavior():
 
 def test_baseline_and_scenarios_compare_evidence_against_fixture():
     fixture = load_illustrative_alternatives()
-    phase4 = load_evidence_alternatives()
+    fixture_by_id = {row["id"]: row for row in fixture}
+    # Reconstruct the accepted Phase 4 illustrative scoring overlay only in this test.
+    phase4 = [
+        {**row, **{key: fixture_by_id[row["id"]][key] for key in (*SCORE_FIELDS.values(), *NOTE_FIELDS.values())}}
+        for row in load_evidence_alternatives()
+    ]
     baseline = {**DEFAULT_WORKLOAD_FORM, "max_budget": "40"}
-    assert run_decision(baseline, fixture)["winner"]["id"] == run_decision(baseline, phase4)["winner"]["id"]
+    assert run_decision(baseline, fixture, mode="illustrative")["winner"]["id"] == run_decision(baseline, phase4, mode="illustrative")["winner"]["id"]
     for key, formerly_excluded in [("A", "azure_b2s"), ("B", "gcp_e2_medium")]:
         form = SCENARIOS[key]["form"]
-        old = next(row for row in run_decision(form, fixture)["results"] if row["id"] == formerly_excluded)
-        new = next(row for row in run_decision(form, phase4)["results"] if row["id"] == formerly_excluded)
+        old = next(row for row in run_decision(form, fixture, mode="illustrative")["results"] if row["id"] == formerly_excluded)
+        new = next(row for row in run_decision(form, phase4, mode="illustrative")["results"] if row["id"] == formerly_excluded)
         assert old["eligible"] is False
         assert new["eligible"] is None and new["unknown_constraints"]
     security = SCENARIOS["B"]["form"]
-    assert sensitivity_table(security, fixture)[-1]["top_id"] == "aws_t3_medium"
-    assert sensitivity_table(security, phase4)[-1]["top_id"] == "gcp_e2_medium"
+    assert sensitivity_table(security, fixture, mode="illustrative")[-1]["top_id"] == "aws_t3_medium"
+    assert sensitivity_table(security, phase4, mode="illustrative")[-1]["top_id"] == "gcp_e2_medium"
 
 
 def test_provider_page_renders_provenance_without_claiming_compliance():

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "pricing_version": "2026-12-11.1",
+  "pricing_version": "2026-12-11.2",
   "capacity_catalog_version": "2026-12-11.1",
   "operating_system": "Linux x86-64, no separately licensed OS image",
   "purchase_model": "On-demand pay-as-you-go, shared tenancy, one VM",
@@ -35,14 +35,14 @@
         "product": "Single-AZ EBS gp3",
         "minimum_gib": 1,
         "capacity_rate": {
-          "rate": null,
+          "rate": "0.088",
           "unit": "USD/GiB-month",
           "source": {
-            "url": "https://aws.amazon.com/ebs/pricing/",
+            "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/eu-west-1/index.csv",
             "accessed_on": "2026-12-11",
-            "scope": "gp3 provisioned capacity and binary GB billing."
+            "scope": "Ireland single-AZ gp3, EU-EBS:VolumeUsage.gp3, SKU TXACT7E3PV6ZX2NM, rate TXACT7E3PV6ZX2NM.JRTCKXETXF.6YS6EN2CT7, effective 2026-12-01."
           },
-          "limitations": "A current Ireland gp3 capacity rate was not confirmed. No example rate is carried over."
+          "limitations": "The offer labels the unit GB-Mo. The model applies it per provisioned GiB based on the EC2 volume API and AWS's direct EBS worked examples. Baseline provisioned performance only."
         },
         "tiers": []
       },

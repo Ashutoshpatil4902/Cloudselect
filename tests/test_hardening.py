@@ -82,9 +82,9 @@ def test_direct_scoring_validation_rejects_non_finite_weights(value):
 def test_preset_recommendations_and_sensitivity_are_preserved(key, winner, score, sweep):
     form = SCENARIOS[key]["form"]
     alternatives = load_illustrative_alternatives()
-    result = run_decision(form, alternatives)["winner"]
+    result = run_decision(form, alternatives, mode="illustrative")["winner"]
     assert (result["id"], result["total"]) == (winner, score)
-    assert [row["top_id"] for row in sensitivity_table(form, alternatives)] == sweep
+    assert [row["top_id"] for row in sensitivity_table(form, alternatives, mode="illustrative")] == sweep
 
 
 def test_sensitivity_uses_default_weights_for_partial_submissions():

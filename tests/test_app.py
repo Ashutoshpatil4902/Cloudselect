@@ -27,7 +27,7 @@ def test_pages_render(client, path):
 def test_results_ranks_with_valid_input(client):
     response = client.post("/results", data=valid_form(max_budget="80"))
     assert response.status_code == 200
-    assert b"Provisional ranking" in response.data
+    assert b"No defensible recommendation" in response.data
 
 
 def test_invalid_weights_keep_user_input(client):

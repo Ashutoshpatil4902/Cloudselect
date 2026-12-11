@@ -100,3 +100,14 @@ integration into `development-v2` only. The fetched reviewed branch was one comm
 with no divergence. Integrated by fast-forward and reran both local test suites. Recorded
 the evidence limits and refined the proposed MCDA and eligibility acceptance criteria.
 [Independent review](PHASE_05_REVIEW.md) · [Phase 6 proposal](NEXT_TASK.md)
+
+## Phase 6 · Evidence-aware MCDA and eligibility
+
+The user approved Phase 6 on `phase-6/evidence-aware-mcda` from integrated revision
+`598f9a4a8bd975108c88fe83afb2c64d59fc52d7`. The branch uses exact weight and score
+arithmetic, comparative cost utility, workload-scoped evidence rubrics, and independent
+eligibility and recommendation decisions. The original fixture remains in the historical
+regression mode. The Ireland gp3 evidence completes the AWS estimate within scope. The three
+preset budgets exclude all alternatives when the new rate is applied. Local automated,
+HTTP and DOM accessibility evidence was recorded for independent review.
+[Method and comparison](PHASE_06_MCDA_METHOD.md) · [Verification](TEST_RESULTS.md)
