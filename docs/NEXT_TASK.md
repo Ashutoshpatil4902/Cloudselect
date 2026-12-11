@@ -1,9 +1,9 @@
 # Next task · Review Phase 2 baseline hardening
 
-**Status: implemented locally and ready for review.** Review the Phase 2 diff against
+**Status: publication approved. Independent ChatGPT GEUE review is next.** Review the Phase 2 diff against
 `development-v2` at `630fd4a6796e5a10fdf2e9508bc45d429a7cc509`, the acceptance criteria
-below, and the [verification results](TEST_RESULTS.md). Approve publication or provide changes
-before the branch is pushed or merged.
+below, and the [verification results](TEST_RESULTS.md). Record independent findings and obtain
+separate approval before merging into `development-v2` or `main`.
 
 | Work item | Proposed acceptance criteria |
 | --- | --- |

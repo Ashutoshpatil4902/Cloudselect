@@ -22,3 +22,11 @@ Base commit `630fd4a6796e5a10fdf2e9508bc45d429a7cc509` on `development-v2`.
 | Client logic | `node --check static/app.js` passed. A jsdom smoke test of the served form checked weight boundaries, budget validity, and preset controls. A headless Chrome launch aborted in the local sandbox, so visual and full browser verification remain open. |
 | Decision regressions | Presets A, B, and C retained their winning alternatives, scores, and four-point sensitivity winners. The catalog, eligibility module, and ranking module matched the base commit. |
 | CI workflow | `actionlint` v1.7.12 passed. The repository is public. The Actions policy endpoint returned 403 and the workflow has no hosted run because this branch is local. |
+
+### Pre-publication recheck
+
+- Complete suite: 60 passed on Python 3.9.6 (0.30 seconds) and 3.12 (0.18 seconds).
+- Focused Phase 2 suite: all 41 cases passed on Python 3.9.6 (0.24 seconds).
+- Archived-base comparison: the complete default and A/B/C decision and sensitivity outputs matched. Partial submissions keep the same base decision and now resolve omitted weights consistently in the sweep.
+- Flask HTTP smoke, jsdom checks, JavaScript syntax, workflow lint, diff whitespace, and a credential-pattern scan passed. Synthetic workload notes remained out of generated edit URLs.
+- Full browser verification remains open after the earlier headless Chrome launch failure. Repository Actions policy access previously returned 403. Hosted execution was unavailable before publication.

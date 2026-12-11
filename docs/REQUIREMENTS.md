@@ -21,5 +21,5 @@ Evidence must be reproducible. Identify illustrative fixtures as such and record
 
 ## Proposed enhancements
 
-- **Phase 2 candidate.** Improve validation, workload note privacy, startup configuration, regression coverage, and zero-cost CI. [Proposed scope](NEXT_TASK.md)
+- **Phase 2 hardening.** Approved and implemented within the existing scope for validation, workload-note privacy, startup configuration, regression coverage, and zero-cost CI. [Acceptance criteria and independent review](NEXT_TASK.md)
 - **Later candidates.** Add immutable evaluation exports, catalog snapshots, explicit rank margins and uncertainty analysis, and saved comparisons or authentication if approved. Details and scope remain open. [Phase 1 audit](PHASE_01_REPOSITORY_AUDIT.md)
