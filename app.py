@@ -4,7 +4,8 @@ import os
 
 from flask import Flask, redirect, render_template, request, url_for
 
-from dss.data import CERTIFICATION_OPTIONS, CRITERIA, DEFAULT_WEIGHTS, load_alternatives
+from dss.catalog import load_catalog, load_evidence_alternatives
+from dss.data import CERTIFICATION_OPTIONS, CRITERIA, DEFAULT_WEIGHTS
 from dss.engine import run_decision
 from dss.scenarios import SCENARIOS, run_all_scenarios, sensitivity_table
 from dss.scoring import WEIGHT_TOTAL, WEIGHT_TOTAL_TOLERANCE
@@ -61,15 +62,17 @@ def home():
 
 @app.route("/compare")
 def compare():
-    return render_template("compare.html", alternatives=load_alternatives())
+    catalog = load_catalog()
+    return render_template("compare.html", catalog=catalog, alternatives=load_evidence_alternatives(catalog))
 
 
 @app.route("/results", methods=["GET", "POST"])
 def results():
     form = form_from_request()
+    alternatives = load_evidence_alternatives()
     try:
-        decision = run_decision(form)
-        sensitivity = sensitivity_table(form)
+        decision = run_decision(form, alternatives)
+        sensitivity = sensitivity_table(form, alternatives)
     except ValueError as error:
         # Re-render the form with the user's input intact instead of losing it.
         return render_requirements(form, error=str(error), status=400)
@@ -86,11 +89,12 @@ def scenario(key: str):
     spec = SCENARIOS.get(key.upper())
     if not spec:
         return redirect(url_for("evaluation"))
+    alternatives = load_evidence_alternatives()
     return render_template(
         "results.html",
         form=spec["form"],
-        decision=run_decision(spec["form"]),
-        sensitivity=sensitivity_table(spec["form"]),
+        decision=run_decision(spec["form"], alternatives),
+        sensitivity=sensitivity_table(spec["form"], alternatives),
         scenario_meta=spec,
     )
 

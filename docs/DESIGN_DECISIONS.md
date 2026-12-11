@@ -69,3 +69,17 @@
 - **Why.** Capacity fit alone cannot establish that an option satisfies a real-world budget or compliance requirement. The existing catalog remains illustrative.
 - **Why this approach.** A fast-forward retains the reviewed code and avoids changing pricing, preset workloads, or provisional ranking behavior during integration.
 - **Status.** Accepted on `development-v2`. Review provisional winner semantics during future MCDA work. [Independent review](PHASE_03_REVIEW.md)
+
+## D-011 · Store and validate separate evidence categories offline
+
+- **What.** Use a versioned JSON snapshot with provider-scoped provenance for configuration, capacity, pricing components, and certification references. Preserve the illustrative CSV independently.
+- **Why.** A stable snapshot makes evaluations reproducible. Nominal capacity evidence cannot establish a full price or deployment compliance.
+- **Why this approach.** A standard-library validator rejects ambiguous or invalid records without adding a network dependency. Unknown budget or certification evidence makes an otherwise viable candidate provisional. The ranking continues to use the documented fixture scores until an approved rubric change.
+- **Status.** Implemented on the Phase 4 review branch. Schema v1 stores observed component prices and an explicitly unavailable monthly total.
+
+## D-012 · Preserve baseline SKUs and document configuration limits
+
+- **What.** Compare all three existing VM SKUs against the Phase 3 baseline in Western Europe using 128 GiB persistent data disks.
+- **Why.** Retaining the SKUs exposes differences due to evidence handling without also replacing the alternatives. The Azure E10 128 GiB tier supplies a common nominal disk capacity.
+- **Why this approach.** Document burst and shared-core behavior, unverified live availability, the Azure v1 lifecycle, and excluded price components. Use only scoped public rates actually observed.
+- **Status.** Implemented on the Phase 4 review branch. [Evidence coverage](REQUIREMENTS.md#phase-4-evidence-backed-catalog)

@@ -58,3 +58,14 @@ The ChatGPT GEUE Decision Support System project recommended accepting
 with no divergence. The integration used a fast-forward followed by documentation updates.
 Both local suites passed, and the reviewed hosted run was confirmed.
 [Independent review](PHASE_03_REVIEW.md) · [Phase 4 proposal](NEXT_TASK.md)
+
+## Phase 4 · Evidence-backed catalog
+
+The user approved Phase 4 from `development-v2` at
+`6f107f73bab024c589848c7cd16ff3b9c9be0f7c`. Official provider sources were accessed
+December 11, 2026. Added the offline versioned snapshot and schema validation, checked the
+public Azure retail meter responses, and kept the illustrative CSV intact for regression and
+score inputs. The app now uses the sourced catalog, with explicit unknown budget and
+certification gates and source links on the provider page. No dynamic estimator or MCDA
+formula change was introduced. Independent review is pending.
+[Comparison](REQUIREMENTS.md#phase-4-evidence-backed-catalog) · [Tests](TEST_RESULTS.md)

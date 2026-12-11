@@ -6,6 +6,7 @@ on:
       - development-v2
       - 'phase-2/**'
       - 'phase-3/**'
+      - 'phase-4/**'
   pull_request:
     branches:
       - development-v2

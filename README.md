@@ -1,6 +1,6 @@
 # CloudSelect
 
-A model-driven decision support system (DSS) that compares three cloud virtual machines for a small web application. It checks hard budget and security rules, scores the eligible alternatives with weights you choose, ranks them, and explains every number.
+A model-driven decision support system (DSS) that compares three cloud virtual machines for a small web application. It checks workload capacity and available budget and certification evidence, then explains the provisional weighted rankings.
 
 This is a student DSS prototype. Rankings are only as trustworthy as the ratings, weights, and assumptions shown in the interface.
 
@@ -15,7 +15,7 @@ This is a student DSS prototype. Rankings are only as trustworthy as the ratings
 - Light and dark mode, responsive down to phone width, keyboard accessible
 - Unit tests for the decision engine and the web routes
 
-Dataset values are labelled **illustrative**. Replace them with dated provider quotes in `data/cloud_alternatives.csv` before a final report.
+The offline [catalog snapshot](data/catalog.v1.json) records sourced capacity and available component rates. Monthly totals and deployment compliance are unresolved. The [illustrative regression fixture](data/cloud_alternatives.csv) preserves the earlier values and supplies the existing 1–5 scores.
 
 ## Run it from the terminal (macOS)
 
@@ -86,7 +86,7 @@ gunicorn -w 2 -b 127.0.0.1:8000 app:app
 ## Pages
 
 - **Requirements** (`/`): workload, budget, certification, weights, scenario presets
-- **Providers** (`/compare`): 1–5 ratings and evidence notes for each alternative
+- **Providers** (`/compare`): sourced capacity, pricing components, certification scope, and evidence dates
 - **Scenarios** (`/evaluation`): scenarios A (cost), B (security), C (growth)
 - **Results** (`/results`, `/scenario/<A|B|C>`): ranking, explanations, sensitivity, assumptions
 
@@ -98,8 +98,8 @@ finite and between 0% and 100%. Weight totals within 0.01 percentage points of
 are carried in form bodies when submitting or editing requirements.
 
 1. The user sets weights that total 100% and optional hard rules.
-2. Alternatives that exceed the budget or lack the required certification are marked ineligible and are never recommended.
-3. Eligible alternatives receive
+2. Documented hard-rule failures exclude an alternative. Missing evidence leaves the relevant requirement unresolved.
+3. Remaining alternatives receive an illustrative score
 
    `S(j) = Σ weight(i) × rating(i, j)`
 
@@ -113,9 +113,11 @@ are carried in form bodies when submitting or editing requirements.
 cloudselect/
   app.py                     Flask routes
   requirements.txt
-  data/cloud_alternatives.csv
+  data/catalog.v1.json       Versioned provider evidence snapshot
+  data/cloud_alternatives.csv  Illustrative regression fixture
   dss/
-    data.py                  criteria, default weights, CSV loader
+    catalog.py               offline catalog validation and adapter
+    data.py                  criteria, default weights, fixture loader
     eligibility.py           hard-rule checks
     scoring.py               weight validation and weighted sum
     ranking.py               ordering of eligible / ineligible results

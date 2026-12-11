@@ -28,11 +28,14 @@
 {% if decision.winner %}
   <section class="verdict">
     <div>
-      <p class="verdict-label">{% if decision.winner.eligible is none %}Provisional ranking{% else %}Best match for these weights{% endif %}</p>
+      <p class="verdict-label">{% if decision.winner.provisional %}Provisional ranking{% else %}Best match for these weights{% endif %}</p>
       <h2><span class="dot {{ provider_class(decision.winner) }}"></span>{{ decision.winner.name }}</h2>
-      <p class="hint">${{ "%.2f"|format(decision.winner.monthly_cost_usd) }} / month in {{ decision.winner.region }} using the catalog estimate.</p>
-      {% if decision.winner.eligible is none %}
-      <p class="hint">Capacity eligibility is unverified. This ranking uses illustrative catalog values.</p>
+      <p class="hint">{{ decision.winner.region }} ·
+        {% if decision.winner.monthly_cost_usd is none %}Monthly price unavailable
+        {% else %}${{ "%.2f"|format(decision.winner.monthly_cost_usd) }} / month (illustrative estimate){% endif %}
+      </p>
+      {% if decision.winner.provisional %}
+      <p class="hint">The ranking uses illustrative scores. Capacity, budget, and certification evidence are assessed separately.</p>
       {% endif %}
     </div>
     <p class="verdict-score"><strong>{{ "%.2f"|format(decision.winner.total) }}</strong><span>out of 5</span></p>
@@ -69,7 +72,7 @@
               <span class="seg c-{{ c.key }}" style="width: {{ c.contribution / 5 * 100 }}%" title="{{ c.label }}: {{ c.rating }}/5 × {{ c.weight_percent }}% = {{ c.contribution }}"></span>
             {% endfor %}
           </div>
-          <span class="bar-value">{{ "%.2f"|format(item.total) }}{% if item.eligible is none %}<br><small>Provisional</small>{% endif %}</span>
+          <span class="bar-value">{{ "%.2f"|format(item.total) }}{% if item.provisional %}<br><small>Provisional</small>{% endif %}</span>
         {% else %}
           <div class="bar-out">
             {% for failure in item.failures %}<p>{{ failure }}</p>{% endfor %}
@@ -99,11 +102,19 @@
           {% else %}
             {% if check.status == 'met' %}Requirement satisfied{% else %}Requirement not satisfied{% endif %}
             {% if check.evidence == 'illustrative' %}(illustrative evidence only){% endif %}
-            · {{ check.available }} {{ check.unit }} available · {{ check.source }}
+            · {{ check.available }} {{ check.unit }} available
+            {% if check.source is mapping %}
+              · <a href="{{ check.source.url }}">{{ check.source.scope }}</a> ({{ check.source.accessed_on }})
+            {% elif check.source %}· {{ check.source }}{% endif %}
           {% endif %}
         </li>
         {% endfor %}
       </ul>
+      {% if item.unknown_constraints %}
+        <ul class="plain" aria-label="Unresolved requirements">
+          {% for unknown in item.unknown_constraints %}<li>{{ unknown }}</li>{% endfor %}
+        </ul>
+      {% endif %}
       {% if item.failures %}
         <ul class="failures">{% for failure in item.failures %}<li>{{ failure }}</li>{% endfor %}</ul>
       {% endif %}

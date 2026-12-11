@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dss.catalog import load_evidence_alternatives
 from dss.engine import run_decision
 from dss.workload import DEFAULT_WORKLOAD_FORM
 
@@ -57,16 +58,19 @@ SCENARIOS = {
 
 def run_all_scenarios() -> list[dict]:
     output = []
+    alternatives = load_evidence_alternatives()
     for key, spec in SCENARIOS.items():
-        decision = run_decision(spec["form"])
+        decision = run_decision(spec["form"], alternatives)
         output.append({"key": key, **spec, "decision": decision})
     return output
 
 
-def sensitivity_table(base_form: dict) -> list[dict]:
+def sensitivity_table(base_form: dict, alternatives: list[dict] | None = None) -> list[dict]:
     """Vary cost weight and renormalise the remaining weights proportionally."""
     other_keys = ["security", "scalability", "performance", "ease"]
-    base_decision = run_decision(base_form)
+    if alternatives is None:
+        alternatives = load_evidence_alternatives()
+    base_decision = run_decision(base_form, alternatives)
     base_weights = base_decision["inputs"]["weights"]
     other_total = sum(base_weights[key] for key in other_keys)
     base_id = base_decision["winner"]["id"] if base_decision["winner"] else None
@@ -84,7 +88,7 @@ def sensitivity_table(base_form: dict) -> list[dict]:
             for key in other_keys:
                 original = base_weights[key]
                 form[f"weight_{key}"] = str(remaining * original / other_total)
-        decision = run_decision(form)
+        decision = run_decision(form, alternatives)
         winner = decision["winner"]
         top_id = winner["id"] if winner else None
         rows.append(
@@ -93,7 +97,7 @@ def sensitivity_table(base_form: dict) -> list[dict]:
                 "top_id": top_id,
                 "top_name": winner["name"] if winner else "No eligible alternative",
                 "top_score": winner["total"] if winner else None,
-                "provisional": winner is not None and winner["eligible"] is None,
+                "provisional": winner is not None and winner["provisional"],
                 "changed_from_base": top_id != base_id,
             }
         )

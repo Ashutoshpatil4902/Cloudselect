@@ -1,57 +1,66 @@
 {% extends "base.html" %}
 {% block title %}Providers | CloudSelect{% endblock %}
-{% macro provider_class(item) -%}
-  {%- if item.id.startswith('aws') %}p-aws{% elif item.id.startswith('azure') %}p-azure{% else %}p-gcp{% endif -%}
-{%- endmacro %}
+{% macro source_link(source) %}
+  {% if source %}
+    <a href="{{ source.url }}">{{ source.scope }}</a> · accessed {{ source.accessed_on }}
+  {% else %}
+    No source recorded
+  {% endif %}
+{% endmacro %}
 {% block content %}
 <div class="page-head">
-  <h1>The three alternatives</h1>
-  <p class="lede">General-purpose 2 vCPU / 4 GiB virtual machines for a small web app in Western Europe. Each criterion is rated 1–5, where higher always means a better fit.</p>
+  <h1>Provider evidence</h1>
+  <p class="lede">Catalog {{ catalog.catalog_version }}. Compare configured capacity, observed component rates, and compliance evidence separately.</p>
+  <dl class="facts">
+    <div><dt>Operating system</dt><dd>{{ catalog.comparison.operating_system }}</dd></div>
+    <div><dt>Purchase model</dt><dd>{{ catalog.comparison.purchase_model }}</dd></div>
+    <div class="wide"><dt>Baseline workload</dt><dd>{{ catalog.comparison.workload }}</dd></div>
+    <div class="wide"><dt>Regional scope</dt><dd>{{ catalog.comparison.regional_basis }}</dd></div>
+    <div class="wide"><dt>Storage configuration</dt><dd>{{ catalog.comparison.storage }}</dd></div>
+  </dl>
 </div>
 
+{% for item in alternatives %}
 <section class="panel">
-  <div class="table-wrap">
-    <table class="matrix">
-      <thead>
-        <tr>
-          <th>Alternative</th>
-          <th class="num">Monthly cost</th>
-          {% for key, label in criteria %}<th><span class="swatch c-{{ key }}"></span>{{ label }}</th>{% endfor %}
-          <th>Certifications</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for item in alternatives %}
-        <tr>
-          <th scope="row"><span class="dot {{ provider_class(item) }}"></span>{{ item.name }}<small>{{ item.region }}, {{ item.data_status }}</small></th>
-          <td class="num">${{ "%.2f"|format(item.monthly_cost_usd) }}</td>
-          {% for key, label in criteria %}
-            {% set rating = item[key ~ '_score'] %}
-            <td><span class="pips" aria-label="{{ rating }} out of 5">{% for i in range(5) %}<i class="{% if i < rating %}on{% endif %}"></i>{% endfor %}</span></td>
-          {% endfor %}
-          <td><span class="tags">{% for cert in item.certifications %}<span class="tag">{{ cert }}</span>{% endfor %}</span></td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-</section>
+  <h2>{{ item.name }}</h2>
+  <p class="hint">{{ item.provider }} · {{ item.sku }} · {{ item.region }}</p>
+  <p>{{ item.limitations }}</p>
+  <p class="source">{{ source_link(item.region_source) }}
+    {% if item.lifecycle_source %}<br>{{ source_link(item.lifecycle_source) }}{% endif %}
+  </p>
 
-<div class="provider-grid">
-  {% for item in alternatives %}
-    <article class="panel provider {{ provider_class(item) }}">
-      <h2><span class="dot {{ provider_class(item) }}"></span>{{ item.name }}</h2>
-      <p class="muted">{{ item.provider }}, {{ item.service | lower }}</p>
-      <dl class="evidence">
-        {% for key, label in criteria %}
-          <div>
-            <dt><span class="swatch c-{{ key }}"></span>{{ label }} <span class="muted">{{ item[key ~ '_score'] }}/5</span></dt>
-            <dd>{{ item[key ~ '_notes'] }}</dd>
-          </div>
-        {% endfor %}
-      </dl>
-      <p class="source">{{ item.source_notes }}</p>
-    </article>
+  <h3>Capacity</h3>
+  <ul class="plain">
+    {% for key, entry in item.capacity.items() %}
+    <li><strong>{{ key|capitalize }}.</strong>
+      {% if entry.status == 'verified' %}{{ entry.value }} {{ entry.unit }} · documented
+      {% else %}Unavailable{% endif %}
+      <br>{{ entry.limitations }}<br>{{ source_link(entry.source) }}
+    </li>
+    {% endfor %}
+    {% if item.memory_unit_source %}<li>{{ source_link(item.memory_unit_source) }}</li>{% endif %}
+  </ul>
+
+  <h3>Pricing</h3>
+  <ul class="plain">
+    {% for key, entry in item.pricing.components.items() %}
+    <li><strong>{{ entry.product }}.</strong>
+      {% if entry.status == 'observed' %}{{ entry.value }} {{ entry.unit }} · public retail observation
+      {% else %}Rate unavailable ({{ entry.unit }}){% endif %}
+      <br>{{ entry.limitations }}<br>{{ source_link(entry.source) }}
+    </li>
+    {% endfor %}
+    <li><strong>Monthly total unavailable.</strong> {{ item.pricing.monthly_total.limitations }}</li>
+  </ul>
+
+  <h3>Certification evidence</h3>
+  <p>{{ item.certification.programs | join(', ') }} · deployment evidence unavailable.</p>
+  <p class="hint">{{ item.certification.limitations }}</p>
+  {% for reference in item.certification.references %}
+    <p>{{ source_link(reference) }}</p>
   {% endfor %}
-</div>
+</section>
+{% endfor %}
+
+<p class="source">{{ catalog.comparison.pricing }} Weighted scores still use the illustrative fixture.</p>
 {% endblock %}

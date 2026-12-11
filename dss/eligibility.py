@@ -6,24 +6,30 @@ from dss.workload import Workload
 
 def evaluate_capacity(alternative: dict, workload: Workload) -> list[dict]:
     """Use only capacity fields accompanied by a source and evidence status."""
-    source = str(alternative.get("capacity_source") or "").strip()
-    evidence = alternative.get("capacity_evidence_status")
-    comparable = bool(source) and evidence in {"verified", "illustrative"}
+    sourced = alternative.get("normalized_capacity")
     checks = []
-    for field, required, unit in (
-        ("capacity_vcpu", workload.min_vcpu, "vCPU"),
-        ("capacity_ram_gib", workload.min_ram_gib, "GiB RAM"),
-        ("capacity_storage_gib", workload.storage_gib, "GiB storage"),
+    for name, field, required, unit in (
+        ("vcpu", "capacity_vcpu", workload.min_vcpu, "vCPU"),
+        ("ram", "capacity_ram_gib", workload.min_ram_gib, "GiB RAM"),
+        ("storage", "capacity_storage_gib", workload.storage_gib, "GiB storage"),
     ):
-        available = None
-        if comparable:
-            try:
-                value = parse_number(alternative.get(field, ""), unit)
-            except ValueError:
-                pass
-            else:
-                if value > 0 and (field != "capacity_vcpu" or value.is_integer()):
-                    available = value
+        if sourced is not None:
+            measurement = sourced[name]
+            available = measurement["value"]
+            evidence = measurement["status"]
+            source = measurement["source"]
+        else:
+            available = None
+            source = str(alternative.get("capacity_source") or "").strip()
+            evidence = alternative.get("capacity_evidence_status")
+            if source and evidence in {"verified", "illustrative"}:
+                try:
+                    value = parse_number(alternative.get(field, ""), unit)
+                except ValueError:
+                    pass
+                else:
+                    if value > 0 and (name != "vcpu" or value.is_integer()):
+                        available = value
 
         status = "unknown" if available is None else "met" if available >= required else "unmet"
         checks.append({
@@ -32,7 +38,7 @@ def evaluate_capacity(alternative: dict, workload: Workload) -> list[dict]:
             "available": available,
             "unit": unit,
             "evidence": evidence if available is not None else None,
-            "source": source if available is not None else None,
+            "source": source,
         })
     return checks
 
@@ -44,15 +50,21 @@ def evaluate_eligibility(
     workload: Workload | None = None,
 ) -> dict:
     failures = []
+    unknowns = []
+    monthly_cost = alternative["monthly_cost_usd"]
 
-    if max_budget is not None and alternative["monthly_cost_usd"] > max_budget:
+    if max_budget is not None and monthly_cost is None:
+        unknowns.append("Budget fit is unknown because no comparable monthly price is available.")
+    elif max_budget is not None and monthly_cost > max_budget:
         failures.append(
             f"Monthly estimate ${alternative['monthly_cost_usd']:.2f} exceeds the "
             f"maximum budget of ${max_budget:.2f}."
         )
 
     required = (required_certification or "").strip()
-    if required and required not in alternative["certifications"]:
+    if required and alternative.get("certification", {}).get("status") == "unavailable":
+        unknowns.append(f"Evidence of deployment compliance with {required} is unavailable.")
+    elif required and required not in alternative["certifications"]:
         listed = ", ".join(alternative["certifications"]) or "none recorded"
         failures.append(
             f"Required security condition '{required}' is not in the documented "
@@ -68,9 +80,12 @@ def evaluate_eligibility(
                 f" but evidence lists {check['available']:g}{context}."
             )
 
-    confirmed = all(check["status"] == "met" and check["evidence"] == "verified" for check in checks)
+    confirmed = not unknowns and all(
+        check["status"] == "met" and check["evidence"] == "verified" for check in checks
+    )
     return {
         "eligible": False if failures else True if confirmed else None,
         "capacity_checks": checks,
         "failures": failures,
+        "unknown_constraints": unknowns,
     }
