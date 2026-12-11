@@ -134,3 +134,10 @@
   and direct EBS worked examples support the GiB conversion without extrapolating from a
   different region. No comparison SKU was substituted.
 - **Status.** Implemented in pricing revision `2026-12-11.2`. [Pricing evidence](PHASE_06_PRICING_EVIDENCE.md)
+
+## D-019 · Integrate reviewed Phase 6 and retain the accepted scoring model
+
+- **What.** Preserve the reviewed implementation and document the independent review and Phase 7 proposal.
+- **Why.** The review supported conditional acceptance. Candidate-set effects, non-cost rubric evidence, and several forms of verification remain open.
+- **Why this approach.** A fast-forward preserves the reviewed SHA. Phase 7 can compare cost utilities against the accepted min-max baseline and document which alternatives are unranked, subject to approval.
+- **Status.** Phase 6 integrated into `development-v2`. Phase 7 remains proposed. [Independent review](PHASE_06_REVIEW.md) · [Proposed criteria](NEXT_TASK.md)

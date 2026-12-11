@@ -111,3 +111,14 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | Local HTTP | Flask on `127.0.0.1:5086` returned 200 for nine pages and assets, 400 for malformed weight submission and 404 for an unknown route. Confirmed excluded and provisional responses, budget amounts, certification unknown, edit POST round trip and absence of synthetic notes from generated links and actions. |
 | DOM and accessibility | Parsed the live response with jsdom and checked document language, headings, list and unranked labels, table header scopes, disclosure elements and sensitivity outcomes. The in-app browser session expired and the local Chrome headless process exited with status 134. Visual layout, keyboard focus, assistive-technology behavior and cross-browser checks remain unverified. |
 | CI configuration | Existing standard public-only GitHub Actions workflow covers `phase-6/**`. Workflow lint, JavaScript syntax and Git diff whitespace checks passed. The [branch workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Aphase-6%2Fevidence-aware-mcda) records hosted execution for the published revision. |
+
+## Phase 6 integration verification
+
+| Check | Observed result |
+| --- | --- |
+| Reviewed hosted CI | GitHub reported success at `a72a20a13f46812509337f669705ba27d9b475a1`. [Reviewed run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48885482288) |
+| Full suite after fast-forward | `python -m pytest -q -p no:cacheprovider` passed **196 tests** on Python 3.9.6 (0.80 seconds) and **196 tests** on Python 3.12.16 (0.57 seconds). |
+| Scope and limits | The integration follow-up changes documentation only. External rate reproduction by the independent reviewer and full browser, visual, keyboard and assistive-technology verification remain open. |
+| Integrated hosted CI | The [development-v2 workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Adevelopment-v2) records the integrated run. Match the run's head SHA to the published revision. |
+
+[Independent findings](PHASE_06_REVIEW.md)

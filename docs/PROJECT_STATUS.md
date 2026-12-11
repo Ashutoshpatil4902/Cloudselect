@@ -10,7 +10,7 @@
 | Phase 3 | Independently reviewed, accepted, and integrated into `development-v2`. [Review](PHASE_03_REVIEW.md) |
 | Phase 4 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_04_REVIEW.md) |
 | Phase 5 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_05_REVIEW.md) |
-| Phase 6 | Implemented on `phase-6/evidence-aware-mcda`. Awaiting independent review. [Decision model](PHASE_06_MCDA_METHOD.md) |
+| Phase 6 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_06_REVIEW.md) |
 | Next proposed phase | Sensitivity analysis and explanations. Implementation awaits approval. |
 | Infrastructure | Local development only. No cloud resources provisioned. |
 
@@ -44,4 +44,4 @@ none of the available records supports an overall ranking for the default weight
 
 ## Codex and ChatGPT handoff
 
-For Phase 6 independent review, use the [dedicated branch](https://github.com/Ashutoshpatil4902/Cloudselect/tree/phase-6/evidence-aware-mcda) and the published commit from the handoff. For integrated phases, use the [development branch](https://github.com/Ashutoshpatil4902/Cloudselect/tree/development-v2) and its published commit SHA to open the same revision in Codex and the ChatGPT GEUE Decision Support System project. Review [requirements](REQUIREMENTS.md), [design decisions](DESIGN_DECISIONS.md), [test results](TEST_RESULTS.md), and [the proposed next task](NEXT_TASK.md). Use [the development log](DEVELOPMENT_LOG.md) and [AI usage log](AI_USAGE_LOG.md) to trace how the revision was prepared. Repository documents are the shared record. Chats and private Pages can supply context for authorized readers.
+Use the [development branch](https://github.com/Ashutoshpatil4902/Cloudselect/tree/development-v2) and its published commit SHA to open the same revision in Codex and the ChatGPT GEUE Decision Support System project. Review [requirements](REQUIREMENTS.md), [design decisions](DESIGN_DECISIONS.md), [test results](TEST_RESULTS.md), and [the proposed next task](NEXT_TASK.md). Use [the development log](DEVELOPMENT_LOG.md) and [AI usage log](AI_USAGE_LOG.md) to trace how the revision was prepared. Repository documents are the shared record. Chats and private Pages can supply context for authorized readers.
