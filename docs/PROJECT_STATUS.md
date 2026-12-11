@@ -8,7 +8,7 @@
 | Phase 1.5 | Completed and published on `development-v2` at `630fd4a6796e5a10fdf2e9508bc45d429a7cc509`. |
 | Phase 2 | Independently reviewed, accepted, and integrated into `development-v2`. [Review](PHASE_02_REVIEW.md) |
 | Phase 3 | Independently reviewed, accepted, and integrated into `development-v2`. [Review](PHASE_03_REVIEW.md) |
-| Phase 4 | Evidence-backed catalog verified on `phase-4/evidence-backed-catalog`. Independent review and merge approval pending. |
+| Phase 4 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_04_REVIEW.md) |
 | Phase 5 | Dynamic workload-based cost estimation proposed. Implementation awaits approval. |
 | Infrastructure | Local development only. No cloud resources provisioned. |
 

@@ -83,3 +83,10 @@
 - **Why.** Retaining the SKUs exposes differences due to evidence handling without also replacing the alternatives. The Azure E10 128 GiB tier supplies a common nominal disk capacity.
 - **Why this approach.** Document burst and shared-core behavior, unverified live availability, the Azure v1 lifecycle, and excluded price components. Use only scoped public rates actually observed.
 - **Status.** Implemented on the Phase 4 review branch. [Evidence coverage](REQUIREMENTS.md#phase-4-evidence-backed-catalog)
+
+## D-013 · Integrate Phase 4 as an intermediate evidence milestone
+
+- **What.** Fast-forward the reviewed Phase 4 revision unchanged and carry evidence limits into the Phase 5 criteria.
+- **Why.** The catalog supports traceable nominal capacity comparisons, while required billing rates, deployment certification, and source reproduction remain incomplete.
+- **Why this approach.** A documentation-only follow-up preserves the reviewed implementation and makes the incomplete-cost boundary explicit. Required rates remain unknown until sourced, and a partial subtotal cannot confirm budget eligibility.
+- **Status.** Conditionally accepted on `development-v2`. Phase 5 requires separate implementation approval. [Independent review](PHASE_04_REVIEW.md)

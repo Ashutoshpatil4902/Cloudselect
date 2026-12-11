@@ -70,3 +70,13 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | Local HTTP | Flask on `127.0.0.1:5084` returned 200 for nine page and asset GETs, 404 for an unknown route, and 400 for a malformed POST. The smoke check verified source links and Azure rates, provisional results for unknown gates, and exclusion at three required vCPU. |
 | Browser | The in-app browser rendered all three provider evidence panels, their sources, the Azure rates, and the unavailable monthly and certification labels. Navigation to the evaluation form timed out and the tab closed. The results flow passed over live HTTP and in automated tests. Full visual and cross-browser checks remain open. |
 | CI workflow | The public-only Phase 4 trigger passed `actionlint`. JavaScript syntax and Git diff whitespace checks passed. Hosted status is tied to the published SHA. |
+
+## Phase 4 integration verification
+
+| Check | Observed result |
+| --- | --- |
+| Reviewed hosted CI | GitHub reported success for the `pytest` job at `8cfd8b329d4a330cd0f1f755d4e5bcbd08ce0608`. [Hosted run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48864450492) |
+| Full suite after fast-forward | `python -m pytest -q -p no:cacheprovider` returned 144 passed on Python 3.9.6 (0.48 seconds) and 144 passed on Python 3.12.16 (0.30 seconds). |
+| Scope and limits | The integration follow-up changes documentation only. Full browser and visual verification remain open. Google Cloud primary source access and the Azure rate reproduction were incomplete during independent review. |
+
+[Independent findings](PHASE_04_REVIEW.md)

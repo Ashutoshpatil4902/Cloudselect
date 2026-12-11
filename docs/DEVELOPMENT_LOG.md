@@ -69,3 +69,12 @@ score inputs. The app now uses the sourced catalog, with explicit unknown budget
 certification gates and source links on the provider page. No dynamic estimator or MCDA
 formula change was introduced. Independent review is pending.
 [Comparison](REQUIREMENTS.md#phase-4-evidence-backed-catalog) · [Tests](TEST_RESULTS.md)
+
+### Phase 4 integration
+
+The ChatGPT GEUE Decision Support System project recommended conditional acceptance of
+`8cfd8b329d4a330cd0f1f755d4e5bcbd08ce0608` as an intermediate milestone. The user authorized
+integration into `development-v2` only. The fetched reviewed branch was one commit ahead with
+no divergence. Integrated by fast-forward and reran both local test suites. Recorded the
+review and refined the proposed Phase 5 price coverage and budget-gate criteria.
+[Independent review](PHASE_04_REVIEW.md) · [Phase 5 proposal](NEXT_TASK.md)
