@@ -22,7 +22,7 @@ Evidence must be reproducible. Identify illustrative fixtures as such and record
 ## Proposed enhancements
 
 - **Phase 2 hardening.** Approved and implemented within the existing scope for validation, workload-note privacy, startup configuration, regression coverage, and zero-cost CI. [Independent review](PHASE_02_REVIEW.md)
-- **Phase 3 workload model.** Implemented on the dedicated review branch. [Model and boundaries](#phase-3-workload-model)
+- **Phase 3 workload model.** Independently reviewed and integrated into `development-v2`. [Model and boundaries](#phase-3-workload-model) · [Independent review](PHASE_03_REVIEW.md)
 - **Phase 4 proposal.** Establish evidence-backed catalog data for comparable alternatives. [Proposed acceptance criteria](NEXT_TASK.md)
 - **Later candidates.** Add immutable evaluation exports, catalog snapshots, explicit rank margins and uncertainty analysis, and saved comparisons or authentication if approved. Details and scope remain open. [Phase 1 audit](PHASE_01_REPOSITORY_AUDIT.md)
 
@@ -68,7 +68,8 @@ alternative. Missing, malformed, or unsourced values produce **Evidence unavaila
 Comparable values can satisfy or fail a requirement. Sample-only evidence is labeled
 illustrative and cannot confirm eligibility. Known failures exclude the row in the model.
 Candidates that pass the existing gates and all three verified capacity checks rank ahead
-of provisional candidates. Scores within each group use the existing weighted formula.
+of provisional candidates. Verified capacity applies only to workload fit. Budget and certification
+claims require separate evidence. Scores within each group use the existing weighted formula.
 
 The bundled CSV contains no structured, sourced capacity evidence. Its descriptions and
 illustrative values are preserved. Its rankings are provisional and unsuitable as verified

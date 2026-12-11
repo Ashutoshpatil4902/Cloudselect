@@ -62,3 +62,10 @@
 - **Why.** Unsourced catalog descriptions cannot prove capacity eligibility. The original illustrative comparisons still serve as regression cases.
 - **Why this approach.** A three-state capacity result retains the baseline rankings while separating modeled and verified evidence. No new provider specifications were added to the catalog.
 - **Status.** Implemented on the Phase 3 review branch. Evidence-backed data is proposed for Phase 4.
+
+## D-010 · Preserve Phase 3 evidence boundaries during integration
+
+- **What.** Integrate the reviewed workload commit unchanged and keep capacity, budget, and certification evidence separate in the Phase 4 acceptance criteria.
+- **Why.** Capacity fit alone cannot establish that an option satisfies a real-world budget or compliance requirement. The existing catalog remains illustrative.
+- **Why this approach.** A fast-forward retains the reviewed code and avoids changing pricing, preset workloads, or provisional ranking behavior during integration.
+- **Status.** Accepted on `development-v2`. Review provisional winner semantics during future MCDA work. [Independent review](PHASE_03_REVIEW.md)

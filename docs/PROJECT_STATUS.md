@@ -7,7 +7,7 @@
 | Phase 1 | Approved. Flask started successfully and all 19 upstream tests passed. |
 | Phase 1.5 | Completed and published on `development-v2` at `630fd4a6796e5a10fdf2e9508bc45d429a7cc509`. |
 | Phase 2 | Independently reviewed, accepted, and integrated into `development-v2`. [Review](PHASE_02_REVIEW.md) |
-| Phase 3 | Structured workloads verified on `phase-3/structured-workload`. Independent review and merge approval pending. |
+| Phase 3 | Independently reviewed, accepted, and integrated into `development-v2`. [Review](PHASE_03_REVIEW.md) |
 | Phase 4 | Evidence-backed cloud catalog proposed. Implementation awaits approval. |
 | Infrastructure | Local development only. No cloud resources provisioned. |
 
@@ -26,4 +26,4 @@ scores, exclusions, and sensitivity outcomes match Phase 2.
 
 ## Codex and ChatGPT handoff
 
-Use the [Phase 3 review branch](https://github.com/Ashutoshpatil4902/Cloudselect/tree/phase-3/structured-workload) and its published commit SHA to open the same revision in Codex and the ChatGPT GEUE Decision Support System project. Review [requirements](REQUIREMENTS.md), [design decisions](DESIGN_DECISIONS.md), [test results](TEST_RESULTS.md), and [the proposed next task](NEXT_TASK.md). Use [the development log](DEVELOPMENT_LOG.md) and [AI usage log](AI_USAGE_LOG.md) to trace how the revision was prepared. Repository documents are the shared record. Chats and private Pages can supply context for authorized readers.
+Use the [integrated development branch](https://github.com/Ashutoshpatil4902/Cloudselect/tree/development-v2) and its published commit SHA to open the same revision in Codex and the ChatGPT GEUE Decision Support System project. Review [requirements](REQUIREMENTS.md), [design decisions](DESIGN_DECISIONS.md), [test results](TEST_RESULTS.md), and [the proposed next task](NEXT_TASK.md). Use [the development log](DEVELOPMENT_LOG.md) and [AI usage log](AI_USAGE_LOG.md) to trace how the revision was prepared. Repository documents are the shared record. Chats and private Pages can supply context for authorized readers.
