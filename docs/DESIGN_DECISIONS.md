@@ -141,3 +141,24 @@
 - **Why.** The review supported conditional acceptance. Candidate-set effects, non-cost rubric evidence, and several forms of verification remain open.
 - **Why this approach.** A fast-forward preserves the reviewed SHA. Phase 7 can compare cost utilities against the accepted min-max baseline and document which alternatives are unranked, subject to approval.
 - **Status.** Phase 6 integrated into `development-v2`. Phase 7 remains proposed. [Independent review](PHASE_06_REVIEW.md) · [Proposed criteria](NEXT_TASK.md)
+
+## D-020 · Solve exact one-way stability intervals
+
+- **What.** Rescale the remaining weights proportionally, solve affine intersections,
+  and evaluate 0% and 100% as separate points where evidence requirements may change.
+- **Why.** A coarse sweep can miss rank changes, exact ties and discontinuities when
+  evidence becomes required.
+- **Why this approach.** Exact rational intervals cover every feasible value in one
+  dimension and use the accepted eligibility and evidence rules. Inspecting all rank changes
+  also captures disagreements among lower-ranked candidates.
+- **Status.** Implemented for Phase 7 review. [Sensitivity method](PHASE_07_SENSITIVITY.md)
+
+## D-021 · Isolate candidate-set, utility and allowance effects
+
+- **What.** Evaluate leaving out comparable candidates, compare a fixed-anchor utility,
+  and vary only the documented remaining egress allowance.
+- **Why.** Changing a comparison set and changing a bill are distinct causes of a rating
+  shift. Both can occur while evidence in another criterion remains unavailable.
+- **Why this approach.** Independently labeled comparisons preserve the accepted default
+  baseline and make evidence limits and cost assumptions traceable.
+- **Status.** Implemented for Phase 7 review. [Comparisons](PHASE_07_SENSITIVITY.md#candidate-set-dependence)

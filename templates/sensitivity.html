@@ -1,0 +1,98 @@
+{% macro weight_range(row) -%}
+  {% if row.lower == row.upper %}
+    {{ row.lower * 100 }}%
+  {% else %}
+    {{ "[" if row.closed_start else "(" }}{{ row.lower * 100 }}%, {{ row.upper * 100 }}%{{ "]" if row.closed_end else ")" }}
+  {% endif %}
+{%- endmacro %}
+<section class="panel" aria-labelledby="weight-stability">
+  <h2 id="weight-stability">Weight sensitivity and ranking stability</h2>
+  <p>Choose a criterion to see its exact ranges from 0% to 100%. The other weights keep their proportions, or split the remainder evenly if they all start at zero. Brackets include the boundary. Parentheses leave it out.</p>
+  {% for dimension in sensitivity %}
+    <details class="explain" {% if loop.first %}open{% endif %}>
+      <summary>{{ dimension.label }} · current weight {{ dimension.baseline * 100 }}%</summary>
+      <div class="table-wrap">
+        <table>
+          <caption>{{ dimension.label }} stability ranges</caption>
+          <thead><tr><th scope="col">Weight</th><th scope="col">Recommendation</th><th scope="col">Ranks and evidence</th></tr></thead>
+          <tbody>
+            {% for row in dimension.ranges %}
+              <tr>
+                <th scope="row">{{ weight_range(row) }}</th>
+                <td>{{ row.label }}</td>
+                <td>
+                  <ul class="plain">
+                    {% for item in row.results %}
+                      <li>{{ item.name }} ·
+                        {% if item.rank %}rank {{ item.rank }}
+                        {% else %}{{ item.status | capitalize }}{% endif %}
+                        {% if item.status == "provisional" and item.missing %}
+                          (missing or conflicting: {% for key, label in criteria if key in item.missing %}{{ label }}{% if not loop.last %}, {% endif %}{% endfor %})
+                        {% endif %}
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  {% endfor %}
+</section>
+<section class="panel">
+  <h2>Cost sensitivity</h2>
+  <details class="explain">
+    <summary>Change the comparison set</summary>
+    {% if candidate_sets %}
+      <p>Estimates and hard requirements stay fixed. Min-max uses the cheapest and most expensive comparable estimates. The comparison-only utility uses fixed anchors of USD 0 and USD 100. Both policies require two comparable costs.</p>
+      {% for study in candidate_sets %}
+        <h3>{% if study.removed %}Without {{ study.removed }}{% else %}Original comparison set{% endif %}</h3>
+        <p>{% if study.anchors %}Min-max anchors USD {{ study.anchors[0] }} and USD {{ study.anchors[1] }}.{% else %}Insufficient comparable estimates for cost ratings.{% endif %}</p>
+        <ul class="plain">
+          {% for item in study.ratings %}
+            <li>{{ item.name }} · USD {{ item.amount }} · min-max {{ item.relative if item.relative is not none else "unknown" }} · fixed anchor {{ item.fixed if item.fixed is not none else "unknown" }}{% if item.changed %} · min-max rating changed with the comparison set{% endif %}</li>
+          {% endfor %}
+        </ul>
+        <p>Min-max result: {{ study.relative_outcome }}. Fixed-anchor result: {{ study.fixed_outcome }}.</p>
+      {% endfor %}
+    {% else %}
+      <p>At least two complete scoped estimates with verified capacity are needed to compare cost utilities.</p>
+    {% endif %}
+  </details>
+  <details class="explain">
+    <summary>Vary available internet egress allowances</summary>
+    {% if allowances %}
+      <p>These endpoints vary only how much of each documented allowance remains. Paid tiers and other charges are held fixed. Unknown charges remain unresolved and partial amounts cannot establish affordability.</p>
+      {% for study in allowances %}
+        <h3>{{ study.label }}</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Alternative</th><th scope="col">Monthly amount</th><th scope="col">Budget</th><th scope="col">Cost utility</th><th scope="col">Decision</th></tr></thead>
+            <tbody>
+              {% for item in study.decision.results %}
+                {% set cost = item.cost_estimate %}
+                {% set utility = item.contributions | selectattr("key", "equalto", "cost") | first %}
+                <tr>
+                  <th scope="row">{{ item.name }}
+                    {% if item.id in study.sources %}· <a href="{{ study.sources[item.id].url }}">Allowance source</a>{% endif %}
+                  </th>
+                  <td>{% if cost and cost.complete %}USD {{ cost.total }} scoped
+                      {% elif cost and cost.partial_subtotal is not none %}USD {{ cost.partial_subtotal }} partial
+                      {% else %}Unknown{% endif %}</td>
+                  <td>{{ item.budget_status }}</td>
+                  <td>{{ utility.rating_display or "Unknown" }}</td>
+                  <td>{% if item.rank == 1 %}{{ "Tied for first" if study.decision.outcome == "tie" else "Best ranked" }}
+                      {% elif item.rank %}Rank {{ item.rank }}{% else %}{{ item.status | capitalize }}{% endif %}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No applicable positive allowance to vary for this workload.</p>
+    {% endif %}
+  </details>
+</section>

@@ -57,24 +57,31 @@ def evaluate_eligibility(
 ) -> dict:
     failures = []
     unknowns = []
+    budget_status = "Not required"
     if max_budget is not None:
+        budget_status = "Within cap"
         cap = Decimal(str(max_budget))
         if cost is not None:
             if cost.total is not None:
                 if cost.total > cap:
+                    budget_status = "Exceeds cap"
                     failures.append(f"Scoped monthly estimate ${cost.total:.2f} exceeds the maximum budget of ${cap:.2f}.")
             elif cost.partial_subtotal is not None and cost.partial_subtotal > cap:
+                budget_status = "Exceeds cap"
                 failures.append(
                     f"Known monthly charges alone exceed the budget under this scope "
                     f"(${cost.partial_subtotal:.2f} against ${cap:.2f}). The estimate is incomplete."
                 )
             else:
+                budget_status = "Unknown"
                 unknowns.append("Budget fit is unknown because required monthly charges remain unavailable.")
         else:
             monthly_cost = alternative.get("monthly_cost_usd") if allow_illustrative else None
             if monthly_cost is None:
+                budget_status = "Unknown"
                 unknowns.append("Budget fit is unknown because no comparable monthly price is available.")
             elif Decimal(str(monthly_cost)) > cap:
+                budget_status = "Exceeds cap"
                 failures.append(
                     f"Monthly estimate ${monthly_cost:.2f} exceeds the maximum budget of ${cap:.2f}."
                 )
@@ -104,6 +111,7 @@ def evaluate_eligibility(
     return {
         "eligible": False if failures else True if confirmed else None,
         "capacity_checks": checks,
+        "budget_status": budget_status,
         "failures": failures,
         "unknown_constraints": unknowns,
     }

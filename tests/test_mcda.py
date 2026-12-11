@@ -198,3 +198,20 @@ def test_flask_renders_synthetic_supported_outcomes(monkeypatch, rates, heading)
     assert response.status_code == 200 and heading in response.data
     assert b"Criterion evidence" in response.data
     assert b"Synthetic test observation" in response.data
+
+
+def test_flask_near_tie_shows_exact_order_and_comparison_scope(monkeypatch):
+    form = {**FORM, "weight_cost": "25.01", "weight_security": "0.01", "weight_scalability": "24.99",
+            "weight_performance": "25", "weight_ease": "25"}
+    high, low = synthetic("z", "0.01"), synthetic("a", "0.01")
+    low["criterion_evidence"]["security"]["disk_encryption"][0]["met"] = False
+    monkeypatch.setattr("app.load_priced_alternatives", lambda: [low, high])
+    with app.test_client() as client:
+        response = client.post("/results", data=form)
+    assert response.status_code == 200
+    assert b"Best-ranked supported candidate" in response.data
+    rows = run_decision(form, [low, high])["results"]
+    assert rows[0]["total_display"] == rows[1]["total_display"]
+    exact_high, exact_low = (f"Exact {item['total']}".encode() for item in rows)
+    assert response.data.find(exact_high) < response.data.find(exact_low)
+    assert exact_high in response.data and exact_low in response.data

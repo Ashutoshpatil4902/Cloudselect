@@ -26,7 +26,7 @@ Evidence must be reproducible. Identify illustrative fixtures as such and record
 - **Phase 4 evidence-backed catalog.** Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Evidence coverage and comparison](#phase-4-evidence-backed-catalog) · [Independent review](PHASE_04_REVIEW.md)
 - **Phase 5 dynamic costing.** Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Evidence, formulas, and limits](#phase-5-workload-based-cost-estimation) · [Independent review](PHASE_05_REVIEW.md)
 - **Phase 6 evidence-aware scoring.** Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Method](#phase-6-evidence-aware-scoring) · [Independent review](PHASE_06_REVIEW.md)
-- **Proposed Phase 7.** Sensitivity across all five criteria, explanation improvements, reference-workload evidence and scenario proposals. [Proposed acceptance criteria](NEXT_TASK.md)
+- **Phase 7 sensitivity and explanations.** Implemented for independent review. Exact one-way intervals cover five criteria. Candidate-set and allowance effects are identified separately from the accepted result. Three new scenarios use documented workload and budget assumptions. [Sensitivity](PHASE_07_SENSITIVITY.md) · [Scenarios](PHASE_07_SCENARIOS.md) · [Evidence methodology](PHASE_07_EVIDENCE_METHOD.md)
 - **Later candidates.** Add immutable evaluation exports, catalog snapshots, explicit rank margins and uncertainty analysis, and saved comparisons or authentication if approved. Details and scope remain open. [Phase 1 audit](PHASE_01_REPOSITORY_AUDIT.md)
 
 ## Phase 3 workload model

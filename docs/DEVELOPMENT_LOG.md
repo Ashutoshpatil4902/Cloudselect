@@ -121,3 +121,13 @@ implementation. Both local Python environments passed all 196 tests. The follow-
 commit records the conditional acceptance, open evidence and verification gaps, and
 proposed Phase 7 criteria.
 [Independent review](PHASE_06_REVIEW.md) · [Verification](TEST_RESULTS.md#phase-6-integration-verification)
+
+## Phase 7 · Sensitivity analysis and explanations
+
+Implemented on `phase-7/sensitivity-explanations` from integrated Phase 6 revision
+`0add5593625718a2df34bd75fd8d3267a85b588a`. The branch adds exact sensitivity and
+explanations, fixed-anchor and candidate-set comparisons, a source-bounded egress
+allowance study, and three workload scenarios while preserving the original presets.
+The accepted scoring formulas, rubrics, catalog records, pricing observations and
+SKU set remain the baseline. Independent review is pending.
+[Method](PHASE_07_SENSITIVITY.md) · [Scenarios](PHASE_07_SCENARIOS.md) · [Verification](TEST_RESULTS.md)

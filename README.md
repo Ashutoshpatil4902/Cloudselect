@@ -10,7 +10,7 @@ This is a student DSS prototype. Rankings are only as trustworthy as the ratings
 - **Five criteria:** estimated cost, security fit, scalability, performance, ease of management
 - **Hard rules:** maximum monthly budget and an optional required certification (ISO 27001, SOC 2, PCI DSS)
 - **Weight allocator:** sliders and a live stacked bar that must total 100%, with a one-click “Scale to 100%”
-- **Results:** recommended option, stacked score bars showing each criterion’s contribution, per-criterion evidence, a cost-weight sensitivity check, and the model’s assumptions
+- **Results:** recommended option, stacked score bars showing each criterion’s contribution, per-criterion evidence, exact one-way sensitivity across five criteria, and the model’s assumptions
 - **Scenarios:** three preset evaluation cases (cost-sensitive, security-sensitive, fast-growing) that can also pre-fill the form
 - Light and dark mode, responsive down to phone width, keyboard accessible
 - Unit tests for the decision engine and the web routes
@@ -88,7 +88,7 @@ gunicorn -w 2 -b 127.0.0.1:8000 app:app
 - **Requirements** (`/`): workload, budget, certification, weights, scenario presets
 - **Providers** (`/compare`): sourced capacity, pricing components, certification scope, and evidence dates
 - **Scenarios** (`/evaluation`): scenarios A (cost), B (security), C (growth)
-- **Results** (`/results`, `/scenario/<A|B|C>`): ranking, explanations, sensitivity, assumptions
+- **Results** (`/results`, `/scenario/<A–F>`): ranking, explanations, sensitivity, assumptions
 
 ## Decision model
 
@@ -105,9 +105,9 @@ are carried in form bodies when submitting or editing requirements.
 
    where weights are fractions (30% = 0.30) and ratings are 1–5, so scores range from 1 to 5.
 4. The results page shows confirmed ranks, unranked provisional candidates, exclusions, and the evidence for each. Exact ties share a rank.
-5. The 20/30/40/50% cost-weight sweep flags a changed recommendation or outcome.
+5. The sensitivity view gives exact ranking and recommendation intervals for each criterion weight from 0% to 100%. Separate cost comparisons vary the candidate set, utility formula, and available egress allowance.
 
-[Decision method and evidence requirements](docs/PHASE_06_MCDA_METHOD.md) · [Pricing evidence](docs/PHASE_06_PRICING_EVIDENCE.md)
+[Decision method](docs/PHASE_06_MCDA_METHOD.md) · [Sensitivity analysis](docs/PHASE_07_SENSITIVITY.md) · [Workload scenarios](docs/PHASE_07_SCENARIOS.md)
 
 ## Project layout
 
@@ -127,7 +127,9 @@ cloudselect/
     scoring.py               weight validation and weighted sum
     ranking.py               ordering of eligible / ineligible results
     engine.py                input parsing and the full decision run
-    scenarios.py             preset scenarios and sensitivity table
+    scenarios.py             historical presets and current workload scenarios
+    sensitivity.py           exact one-way ranking and recommendation intervals
+    cost_sensitivity.py      comparative utility and allowance analysis
   templates/                 Jinja pages
   static/                    styles.css, app.js (weight allocator)
   tests/
