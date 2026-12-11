@@ -50,3 +50,13 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | Local HTTP | Flask on `127.0.0.1:5083` returned 200 for nine page and asset GETs, 404 for an unknown route, and 400 for four malformed submissions. A valid structured submission and edit POST round trip passed. Generated URLs excluded the synthetic notes. |
 | Browser | The ChatGPT in-app browser blocked zero vCPU, restored the cost-sensitive preset, and rendered a custom submission with zero outbound traffic and GiB storage as a provisional result. The browser tab closed before the edit step. Editing was verified over live HTTP and with automated regression tests. Cross-browser and full visual reviews remain open. |
 | CI workflow | The public-only Phase 3 trigger passed `actionlint` v1.7.12. JavaScript syntax and Git diff whitespace checks passed. Hosted status is tied to the published SHA. |
+
+## Phase 3 integration verification
+
+| Check | Observed result |
+| --- | --- |
+| Reviewed hosted CI | GitHub reported success for the `pytest` job at `d11e35dc7eea9f052b0ae74b5c638435d107614d`. [Hosted run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48858215909) |
+| Full suite after fast-forward | `python -m pytest -q -p no:cacheprovider` returned 113 passed on Python 3.9.6 (0.38 seconds) and 113 passed on Python 3.12.16 (0.24 seconds). |
+| Verification limits | The independent review kept full browser and visual verification open. The integration did not change application or test code relative to the reviewed SHA. |
+
+[Independent findings](PHASE_03_REVIEW.md)
