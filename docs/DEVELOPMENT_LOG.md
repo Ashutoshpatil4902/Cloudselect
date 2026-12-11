@@ -111,3 +111,13 @@ regression mode. The Ireland gp3 evidence completes the AWS estimate within scop
 preset budgets exclude all alternatives when the new rate is applied. Local automated,
 HTTP and DOM accessibility evidence was recorded for independent review.
 [Method and comparison](PHASE_06_MCDA_METHOD.md) · [Verification](TEST_RESULTS.md)
+
+### Phase 6 integration
+
+The user approved integrating the independently reviewed
+`a72a20a13f46812509337f669705ba27d9b475a1` into `development-v2`. The branch advanced
+by fast-forward from `598f9a4a8bd975108c88fe83afb2c64d59fc52d7`, preserving the reviewed
+implementation. Both local Python environments passed all 196 tests. The follow-up
+commit records the conditional acceptance, open evidence and verification gaps, and
+proposed Phase 7 criteria.
+[Independent review](PHASE_06_REVIEW.md) · [Verification](TEST_RESULTS.md#phase-6-integration-verification)
