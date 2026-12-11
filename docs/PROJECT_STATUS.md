@@ -9,7 +9,8 @@
 | Phase 2 | Independently reviewed, accepted, and integrated into `development-v2`. [Review](PHASE_02_REVIEW.md) |
 | Phase 3 | Independently reviewed, accepted, and integrated into `development-v2`. [Review](PHASE_03_REVIEW.md) |
 | Phase 4 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_04_REVIEW.md) |
-| Phase 5 | Dynamic workload-based cost estimation proposed. Implementation awaits approval. |
+| Phase 5 | Scoped cost estimates implemented and verified on `phase-5/dynamic-cost-estimation`. Independent review and merge approval pending. |
+| Next proposed phase | MCDA and eligibility improvements. Implementation awaits approval. |
 | Infrastructure | Local development only. No cloud resources provisioned. |
 
 The approved baseline is a Flask/Jinja prototype with an independent Python decision engine and three illustrative VM alternatives. It already supports weighted scoring, budget and certification gates, preset scenarios, and explanations. The audit identified non-finite numeric inputs, workload notes in an edit URL, and an illustrative catalog without workload-based pricing. The earlier authentication patch is separate from this branch.
@@ -30,6 +31,11 @@ observed Azure retail component rates. Comparable monthly prices and deployment 
 remain unresolved, and the 1–5 scores remain illustrative.
 [Evidence coverage and comparison](REQUIREMENTS.md#phase-4-evidence-backed-catalog) · [Verification](TEST_RESULTS.md)
 
+Phase 5 separates complete scoped estimates from partial subtotals. The baseline yields
+USD 61.86 for Google Cloud under the documented scope. AWS and Azure remain incomplete.
+Azure B2s stays in the comparison set pending a separate SKU decision.
+[Priced scope](REQUIREMENTS.md#phase-5-workload-based-cost-estimation) · [Verification](TEST_RESULTS.md)
+
 ## Codex and ChatGPT handoff
 
-Use the [integrated development branch](https://github.com/Ashutoshpatil4902/Cloudselect/tree/development-v2) and its published commit SHA to open the same revision in Codex and the ChatGPT GEUE Decision Support System project. Review [requirements](REQUIREMENTS.md), [design decisions](DESIGN_DECISIONS.md), [test results](TEST_RESULTS.md), and [the proposed next task](NEXT_TASK.md). Use [the development log](DEVELOPMENT_LOG.md) and [AI usage log](AI_USAGE_LOG.md) to trace how the revision was prepared. Repository documents are the shared record. Chats and private Pages can supply context for authorized readers.
+Use the [Phase 5 review branch](https://github.com/Ashutoshpatil4902/Cloudselect/tree/phase-5/dynamic-cost-estimation) and its published commit SHA to open the same revision in Codex and the ChatGPT GEUE Decision Support System project. Review [requirements](REQUIREMENTS.md), [design decisions](DESIGN_DECISIONS.md), [test results](TEST_RESULTS.md), and [the proposed next task](NEXT_TASK.md). Use [the development log](DEVELOPMENT_LOG.md) and [AI usage log](AI_USAGE_LOG.md) to trace how the revision was prepared. Repository documents are the shared record. Chats and private Pages can supply context for authorized readers.

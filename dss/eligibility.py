@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from decimal import Decimal
+
+from dss.costing import CostEstimate
 from dss.validation import parse_number
 from dss.workload import Workload
 
@@ -48,18 +51,31 @@ def evaluate_eligibility(
     max_budget: float | None,
     required_certification: str | None,
     workload: Workload | None = None,
+    cost: CostEstimate | None = None,
 ) -> dict:
     failures = []
     unknowns = []
-    monthly_cost = alternative["monthly_cost_usd"]
-
-    if max_budget is not None and monthly_cost is None:
-        unknowns.append("Budget fit is unknown because no comparable monthly price is available.")
-    elif max_budget is not None and monthly_cost > max_budget:
-        failures.append(
-            f"Monthly estimate ${alternative['monthly_cost_usd']:.2f} exceeds the "
-            f"maximum budget of ${max_budget:.2f}."
-        )
+    if max_budget is not None:
+        cap = Decimal(str(max_budget))
+        if cost is not None:
+            if cost.total is not None:
+                if cost.total > cap:
+                    failures.append(f"Scoped monthly estimate ${cost.total:.2f} exceeds the maximum budget of ${cap:.2f}.")
+            elif cost.partial_subtotal is not None and cost.partial_subtotal > cap:
+                failures.append(
+                    f"Known monthly charges alone exceed the budget under this scope "
+                    f"(${cost.partial_subtotal:.2f} against ${cap:.2f}). The estimate is incomplete."
+                )
+            else:
+                unknowns.append("Budget fit is unknown because required monthly charges remain unavailable.")
+        else:
+            monthly_cost = alternative["monthly_cost_usd"]
+            if monthly_cost is None:
+                unknowns.append("Budget fit is unknown because no comparable monthly price is available.")
+            elif Decimal(str(monthly_cost)) > cap:
+                failures.append(
+                    f"Monthly estimate ${monthly_cost:.2f} exceeds the maximum budget of ${cap:.2f}."
+                )
 
     required = (required_certification or "").strip()
     if required and alternative.get("certification", {}).get("status") == "unavailable":

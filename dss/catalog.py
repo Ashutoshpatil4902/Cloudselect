@@ -15,7 +15,7 @@ from dss.workload import UNIT_BYTES
 
 CATALOG_FILE = ROOT / "data" / "catalog.v1.json"
 SOURCE_DOMAINS = {
-    "Amazon Web Services": ("aws.amazon.com",),
+    "Amazon Web Services": ("aws.amazon.com", "pricing.us-east-1.amazonaws.com"),
     "Microsoft Azure": ("learn.microsoft.com", "azure.microsoft.com", "prices.azure.com"),
     "Google Cloud": ("cloud.google.com",),
 }

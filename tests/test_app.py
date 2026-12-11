@@ -25,7 +25,7 @@ def test_pages_render(client, path):
 
 
 def test_results_ranks_with_valid_input(client):
-    response = client.post("/results", data=valid_form())
+    response = client.post("/results", data=valid_form(max_budget="80"))
     assert response.status_code == 200
     assert b"Provisional ranking" in response.data
 

@@ -57,7 +57,7 @@ def test_weight_tolerance_endpoints_are_accepted(client, weight):
 def test_weight_bounds_are_accepted_with_unavailable_budget_evidence(client):
     form = {f"weight_{key}": 0 for key in DEFAULT_WEIGHTS}
     form.update(DEFAULT_WORKLOAD_FORM)
-    form.update(weight_cost=100, max_budget="27.10", required_certification="SOC 2")
+    form.update(weight_cost=100, max_budget="80", required_certification="SOC 2")
     response = client.post("/results", data=form)
     assert response.status_code == 200
     assert b"Google Compute Engine e2-medium" in response.data
@@ -117,7 +117,7 @@ class EditFormParser(HTMLParser):
             self.in_edit_form = False
 
 
-@pytest.mark.parametrize(("budget", "button_count"), [("40", 1), ("5", 2)])
+@pytest.mark.parametrize(("budget", "button_count"), [("80", 1), ("5", 2)])
 def test_edit_requirements_preserves_inputs_without_notes_in_urls(client, budget, button_count):
     notes = 'private-note-marker & "quoted"\nline two'
     response = client.post("/results", data={**DEFAULT_WORKLOAD_FORM, "min_vcpu": "3" if button_count == 2 else "2",

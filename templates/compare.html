@@ -41,7 +41,8 @@
     {% if item.memory_unit_source %}<li>{{ source_link(item.memory_unit_source) }}</li>{% endif %}
   </ul>
 
-  <h3>Pricing</h3>
+  <h3>Phase 4 pricing observations</h3>
+  <p class="hint">Historical evidence snapshot. <a href="{{ url_for('results') }}">See the Phase 5 baseline cost estimates.</a></p>
   <ul class="plain">
     {% for key, entry in item.pricing.components.items() %}
     <li><strong>{{ entry.product }}.</strong>
