@@ -1,7 +1,7 @@
 import pytest
 
 from app import app
-from dss.data import load_alternatives
+from dss.data import load_illustrative_alternatives
 from dss.engine import run_decision
 from dss.scenarios import SCENARIOS
 from dss.workload import DEFAULT_WORKLOAD_FORM, WORKLOAD_FIELDS, Workload, parse_workload
@@ -62,7 +62,7 @@ def test_zero_traffic_and_actual_calendar_month_runtime():
 def capacity_fixture():
     # Synthetic test alternative exercises the verified evidence path without asserting any provider specs.
     return {
-        **load_alternatives()[0],
+        **load_illustrative_alternatives()[0],
         "id": "test_only_capacity",
         "name": "Synthetic capacity fixture",
         "capacity_evidence_status": "verified",
@@ -108,7 +108,7 @@ def test_missing_evidence_is_provisional(missing):
 def test_confirmed_fit_ranks_ahead_of_provisional_options():
     fixture = capacity_fixture()
     fixture["cost_score"] = 1
-    provisional = load_alternatives()[-1]
+    provisional = load_illustrative_alternatives()[-1]
     result = run_decision(DEFAULT_WORKLOAD_FORM, [provisional, fixture])
     assert [row["eligible"] for row in result["results"]] == [True, None]
     assert result["winner"]["total"] < result["results"][1]["total"]
@@ -125,7 +125,7 @@ def test_illustrative_evidence_cannot_confirm_eligibility():
 def test_presets_explicitly_supply_the_baseline_workload(key):
     form = SCENARIOS[key]["form"]
     assert all(form[name] == value for name, value in DEFAULT_WORKLOAD_FORM.items())
-    result = run_decision(form)
+    result = run_decision(form, load_illustrative_alternatives())
     assert result["inputs"]["workload"].monthly_runtime == 730
     assert result["winner"]["eligible"] is None
     assert {check["status"] for check in result["winner"]["capacity_checks"]} == {"unknown"}
@@ -145,8 +145,8 @@ def test_missing_fields_fail_server_validation():
 def test_results_show_workload_and_edit_repopulates_custom_values():
     fields = {
         **DEFAULT_WORKLOAD_FORM,
-        "min_vcpu": "6",
-        "min_ram_gib": "12.5",
+        "min_vcpu": "2",
+        "min_ram_gib": "4",
         "storage_capacity": "50",
         "storage_unit": "GiB",
         "outbound_traffic": "0",
@@ -156,12 +156,12 @@ def test_results_show_workload_and_edit_repopulates_custom_values():
     with app.test_client() as client:
         result = client.post("/results", data=fields)
         assert result.status_code == 200
-        assert b"<dt>Minimum vCPU</dt><dd>6</dd>" in result.data
+        assert b"<dt>Minimum vCPU</dt><dd>2</dd>" in result.data
         assert b"50.0 GiB" in result.data
         assert b"0.0 GB" in result.data
         assert b"744.0 hours" in result.data
         assert b"Provisional ranking" in result.data
-        assert b"Evidence unavailable" in result.data
+        assert b"Requirement satisfied" in result.data
         assert b"Best match for these weights" not in result.data
         assert b'name="storage_unit" value="GiB"' in result.data
 

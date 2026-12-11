@@ -60,3 +60,13 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | Verification limits | The independent review kept full browser and visual verification open. The integration did not change application or test code relative to the reviewed SHA. |
 
 [Independent findings](PHASE_03_REVIEW.md)
+
+## Phase 4 verification
+
+| Check | Observed result |
+| --- | --- |
+| Complete suite | `python -m pytest -q -p no:cacheprovider` passed **144 tests** on Python 3.9.6 (0.43 seconds) and 3.12.16 (0.28 seconds). |
+| Catalog and decisions | Tests cover schema versions, duplicate IDs and JSON keys, provenance, provider URL boundaries, units, non-finite quantities, conversion, unknown capacity, separate budget and certification outcomes, and fixture compatibility. The fixture CSV and MCDA formula were unchanged. |
+| Local HTTP | Flask on `127.0.0.1:5084` returned 200 for nine page and asset GETs, 404 for an unknown route, and 400 for a malformed POST. The smoke check verified source links and Azure rates, provisional results for unknown gates, and exclusion at three required vCPU. |
+| Browser | The in-app browser rendered all three provider evidence panels, their sources, the Azure rates, and the unavailable monthly and certification labels. Navigation to the evaluation form timed out and the tab closed. The results flow passed over live HTTP and in automated tests. Full visual and cross-browser checks remain open. |
+| CI workflow | The public-only Phase 4 trigger passed `actionlint`. JavaScript syntax and Git diff whitespace checks passed. Hosted status is tied to the published SHA. |

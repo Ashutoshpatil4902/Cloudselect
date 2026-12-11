@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from dss.data import CERTIFICATION_OPTIONS, CRITERIA, DEFAULT_WEIGHTS, load_alternatives
+from dss.catalog import load_evidence_alternatives
+from dss.data import CERTIFICATION_OPTIONS, CRITERIA, DEFAULT_WEIGHTS
 from dss.eligibility import evaluate_eligibility
 from dss.ranking import rank_results
 from dss.scoring import normalise_weights, score_alternative
@@ -39,7 +40,7 @@ def parse_inputs(form: dict) -> dict:
 def run_decision(form: dict, alternatives: list[dict] | None = None) -> dict:
     inputs = parse_inputs(form)
     weight_fractions = normalise_weights(inputs["weights"])
-    rows = alternatives if alternatives is not None else load_alternatives()
+    rows = alternatives if alternatives is not None else load_evidence_alternatives()
 
     results = []
     for alternative in rows:
@@ -56,6 +57,8 @@ def run_decision(form: dict, alternatives: list[dict] | None = None) -> dict:
                 "eligible": eligibility["eligible"],
                 "failures": eligibility["failures"],
                 "capacity_checks": eligibility["capacity_checks"],
+                "unknown_constraints": eligibility["unknown_constraints"],
+                "provisional": eligibility["eligible"] is None or bool(alternative.get("catalog_version")),
                 "total": scored["total"] if eligibility["eligible"] is not False else None,
                 "contributions": scored["contributions"],
             }
@@ -71,9 +74,9 @@ def run_decision(form: dict, alternatives: list[dict] | None = None) -> dict:
         "assumptions": [
             "All 1-5 ratings are suitability scores: higher always means a better fit.",
             "Weights are treated as percentages and converted to fractions (30% = 0.30).",
-            "Known failures are excluded. Alternatives with unverified capacity can appear only in provisional rankings.",
-            "Monthly runtime and outbound traffic are usage assumptions. Prices remain the fixed catalog estimates.",
-            "Dataset values are labelled illustrative until replaced with dated source quotes.",
+            "Documented failures are excluded. Missing evidence leaves the relevant requirement unresolved.",
+            "Monthly runtime and outbound traffic are usage assumptions. The catalog does not calculate monthly prices.",
+            "Scores still use illustrative rubric values. Sourced capacity and component prices are shown separately.",
             "The ranking supports a human decision; it is not a universally best provider.",
         ],
     }

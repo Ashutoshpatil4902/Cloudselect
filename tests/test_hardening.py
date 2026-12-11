@@ -5,7 +5,7 @@ import pytest
 from flask import Flask
 
 from app import app
-from dss.data import DEFAULT_WEIGHTS
+from dss.data import DEFAULT_WEIGHTS, load_illustrative_alternatives
 from dss.engine import run_decision
 from dss.scenarios import SCENARIOS, sensitivity_table
 from dss.scoring import normalise_weights
@@ -54,13 +54,14 @@ def test_weight_tolerance_endpoints_are_accepted(client, weight):
     assert b"No cap" in response.data
 
 
-def test_weight_bounds_and_budget_equality_are_accepted(client):
+def test_weight_bounds_are_accepted_with_unavailable_budget_evidence(client):
     form = {f"weight_{key}": 0 for key in DEFAULT_WEIGHTS}
     form.update(DEFAULT_WORKLOAD_FORM)
     form.update(weight_cost=100, max_budget="27.10", required_certification="SOC 2")
     response = client.post("/results", data=form)
     assert response.status_code == 200
-    assert b"GCP Compute Engine e2-medium" in response.data
+    assert b"Google Compute Engine e2-medium" in response.data
+    assert b"Budget fit is unknown" in response.data
     assert b"No alternative meets your hard rules" not in response.data
 
 
@@ -80,9 +81,10 @@ def test_direct_scoring_validation_rejects_non_finite_weights(value):
 )
 def test_preset_recommendations_and_sensitivity_are_preserved(key, winner, score, sweep):
     form = SCENARIOS[key]["form"]
-    result = run_decision(form)["winner"]
+    alternatives = load_illustrative_alternatives()
+    result = run_decision(form, alternatives)["winner"]
     assert (result["id"], result["total"]) == (winner, score)
-    assert [row["top_id"] for row in sensitivity_table(form)] == sweep
+    assert [row["top_id"] for row in sensitivity_table(form, alternatives)] == sweep
 
 
 def test_sensitivity_uses_default_weights_for_partial_submissions():
@@ -118,7 +120,8 @@ class EditFormParser(HTMLParser):
 @pytest.mark.parametrize(("budget", "button_count"), [("40", 1), ("5", 2)])
 def test_edit_requirements_preserves_inputs_without_notes_in_urls(client, budget, button_count):
     notes = 'private-note-marker & "quoted"\nline two'
-    response = client.post("/results", data={**DEFAULT_WORKLOAD_FORM, "workload_notes": notes, "max_budget": budget})
+    response = client.post("/results", data={**DEFAULT_WORKLOAD_FORM, "min_vcpu": "3" if button_count == 2 else "2",
+                                          "workload_notes": notes, "max_budget": budget})
     assert response.status_code == 200
     parsed = EditFormParser()
     parsed.feed(response.get_data(as_text=True))
@@ -128,7 +131,8 @@ def test_edit_requirements_preserves_inputs_without_notes_in_urls(client, budget
     assert len(parsed.edit_buttons) == button_count
     assert parsed.fields["workload_notes"] == notes
     assert parsed.fields["max_budget"] == budget
-    assert all(parsed.fields[name] == value for name, value in DEFAULT_WORKLOAD_FORM.items())
+    expected_workload = {**DEFAULT_WORKLOAD_FORM, "min_vcpu": "3" if button_count == 2 else "2"}
+    assert all(parsed.fields[name] == value for name, value in expected_workload.items())
     edited = client.post(parsed.form_attributes["action"], data=parsed.fields)
     assert edited.status_code == 200
     assert b'private-note-marker &amp; &#34;quoted&#34;\nline two' in edited.data

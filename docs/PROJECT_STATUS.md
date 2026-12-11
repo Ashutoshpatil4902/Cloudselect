@@ -8,7 +8,8 @@
 | Phase 1.5 | Completed and published on `development-v2` at `630fd4a6796e5a10fdf2e9508bc45d429a7cc509`. |
 | Phase 2 | Independently reviewed, accepted, and integrated into `development-v2`. [Review](PHASE_02_REVIEW.md) |
 | Phase 3 | Independently reviewed, accepted, and integrated into `development-v2`. [Review](PHASE_03_REVIEW.md) |
-| Phase 4 | Evidence-backed cloud catalog proposed. Implementation awaits approval. |
+| Phase 4 | Evidence-backed catalog verified on `phase-4/evidence-backed-catalog`. Independent review and merge approval pending. |
+| Phase 5 | Dynamic workload-based cost estimation proposed. Implementation awaits approval. |
 | Infrastructure | Local development only. No cloud resources provisioned. |
 
 The approved baseline is a Flask/Jinja prototype with an independent Python decision engine and three illustrative VM alternatives. It already supports weighted scoring, budget and certification gates, preset scenarios, and explanations. The audit identified non-finite numeric inputs, workload notes in an edit URL, and an illustrative catalog without workload-based pricing. The earlier authentication patch is separate from this branch.
@@ -23,6 +24,11 @@ Phase 3 adds typed, validated workload inputs and explicit capacity evidence. Th
 catalog remains illustrative, so results display provisional rankings. Default and preset
 scores, exclusions, and sensitivity outcomes match Phase 2.
 [Model and boundaries](REQUIREMENTS.md#phase-3-workload-model) · [Verification](TEST_RESULTS.md)
+
+Phase 4 documents nominal capacity for three Western Europe configurations and two
+observed Azure retail component rates. Comparable monthly prices and deployment certification
+remain unresolved, and the 1–5 scores remain illustrative.
+[Evidence coverage and comparison](REQUIREMENTS.md#phase-4-evidence-backed-catalog) · [Verification](TEST_RESULTS.md)
 
 ## Codex and ChatGPT handoff
 

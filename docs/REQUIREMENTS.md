@@ -23,7 +23,8 @@ Evidence must be reproducible. Identify illustrative fixtures as such and record
 
 - **Phase 2 hardening.** Approved and implemented within the existing scope for validation, workload-note privacy, startup configuration, regression coverage, and zero-cost CI. [Independent review](PHASE_02_REVIEW.md)
 - **Phase 3 workload model.** Independently reviewed and integrated into `development-v2`. [Model and boundaries](#phase-3-workload-model) · [Independent review](PHASE_03_REVIEW.md)
-- **Phase 4 proposal.** Establish evidence-backed catalog data for comparable alternatives. [Proposed acceptance criteria](NEXT_TASK.md)
+- **Phase 4 evidence-backed catalog.** Implemented on the dedicated review branch. [Evidence coverage and comparison](#phase-4-evidence-backed-catalog)
+- **Phase 5 proposal.** Estimate workload-based monthly costs from scoped component rates. [Proposed acceptance criteria](NEXT_TASK.md)
 - **Later candidates.** Add immutable evaluation exports, catalog snapshots, explicit rank margins and uncertainty analysis, and saved comparisons or authentication if approved. Details and scope remain open. [Phase 1 audit](PHASE_01_REPOSITORY_AUDIT.md)
 
 ## Phase 3 workload model
@@ -74,3 +75,57 @@ claims require separate evidence. Scores within each group use the existing weig
 The bundled CSV contains no structured, sourced capacity evidence. Its descriptions and
 illustrative values are preserved. Its rankings are provisional and unsuitable as verified
 provider recommendations. Only synthetic tests populate the capacity fields in Phase 3.
+
+## Phase 4 evidence-backed catalog
+
+The [offline snapshot](../data/catalog.v1.json) records schema version 1 and catalog revision
+`2026-12-11.1`. Its separate configuration, capacity, pricing, and certification records
+retain official source URLs, dates accessed, scope, units, and limitations. Validation checks
+shape, supported schema version, IDs, allowed units and statuses, dates, source provenance,
+and finite values. An unavailable measurement uses a null value. Application evaluation
+opens bundled files only. The [Phase 3 illustrative CSV fixture](../data/cloud_alternatives.csv)
+is unchanged and supplies the existing illustrative score rubric.
+
+### Common workload and evidence coverage
+
+The reference configuration is one on-demand, shared-tenancy x86-64 Linux VM without an
+extra image license. The workload calls for two nominal vCPUs, 4 GiB RAM, 100 decimal GB of
+raw data storage (about 93.13 GiB), 730 runtime hours, and 200 decimal GB of public outbound
+traffic for the estimation month. Each configuration uses a documented 128 GiB persistent
+data disk, with the boot disk separate. This compares nominal specifications and configured
+block capacity. Usable filesystem space, sustained CPU equivalence, live stock, and account
+quota were outside verification. USD retail components exclude taxes, credits, discounts,
+and account terms. The egress destination and tier require a separate pricing decision.
+
+| Candidate and region | Sourced configured capacity | Price observations and limitations |
+| --- | --- | --- |
+| AWS `t3.medium` · Ireland `eu-west-1` | 2 vCPU, 4 GiB, 128 GiB gp3. AWS documents a 20% baseline per vCPU. [T3](https://aws.amazon.com/ec2/instance-types/t3/) · [gp3](https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html) | Ireland compute, storage and egress rates unavailable in this snapshot. T3 page sample prices apply to Northern Virginia. |
+| Azure `Standard_B2s` · West Europe `westeurope` | 2 vCPU, 4 GiB, 128 GiB Standard SSD E10 LRS. B-series v1 has capacity limitations and an announced retirement on November 15, 2028. [Bv1 sizes](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/bv1-series) · [Disk tiers](https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types) · [Lifecycle](https://learn.microsoft.com/azure/virtual-machines/migration/sizes/previous-gen-series-capacity-limitations) | Public non-Windows compute meter 0.048 USD/hour and E10 LRS Disk meter 9.60 USD/disk-month, observed December 11, 2026. Meter IDs and exact query URLs are in the snapshot. Egress and comparable totals are unavailable. [Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
+| Google Cloud `e2-medium` · Belgium `europe-west1` | 2 nominal shared-core vCPU, 4 GiB, 128 GiB zonal balanced Persistent Disk. The sustained allocation is one aggregate vCPU. [E2](https://docs.cloud.google.com/compute/docs/general-purpose-machines) · [Regions](https://docs.cloud.google.com/compute/docs/regions-zones) · [Disk types](https://docs.cloud.google.com/compute/docs/disks/regional-persistent-disk) | Belgium compute, storage and egress rates unavailable in this snapshot. Google uses binary GiB for these capacity and billing units. [Units and pricing](https://cloud.google.com/compute/disks-image-pricing) |
+
+The two observed rates cover 2 of 9 component slots. The remaining seven are explicitly
+unavailable. The app combines none of these components into a monthly total. It treats budget
+fit as unknown when a budget is specified. ISO 27001, SOC 2, and PCI DSS references describe
+provider programs. Their applicability to a particular deployment remains unknown for every
+candidate. Sourced capacity can establish a capacity pass or failure while budget and security
+remain independent. [AWS scope directory](https://aws.amazon.com/compliance/services-in-scope/) ·
+[Azure offerings](https://learn.microsoft.com/en-us/azure/compliance/offerings) ·
+[Google Cloud offerings](https://cloud.google.com/security/compliance/offerings)
+
+### Comparison with the illustrative fixture
+
+Every sourced candidate meets the same baseline **nominal** capacity requirements. Increasing
+the vCPU minimum to three excludes all three. At the baseline, the fixture has unknown
+capacity, illustrative monthly totals, and sample certification labels. The evidence-backed
+evaluation has documented nominal capacity, unknown monthly totals, and no deployment
+certification determination. Its score values are inherited from the fixture and remain provisional.
+
+| Scenario | Fixture result | Evidence-backed result |
+| --- | --- | --- |
+| Default, USD 40 cap | AWS leads at 4.35. All three pass the sample budget gate. | AWS leads provisionally at 4.35. Budget fit is unknown for all three. |
+| A, USD 32 cap | GCP leads at 4.45. Azure is excluded under its sample price. | GCP leads provisionally at 4.45. Azure stays provisional because its monthly price is unresolved. |
+| B, PCI DSS and USD 50 cap | AWS leads at 4.40. The fixture excludes GCP because its sample labels omit PCI DSS. | AWS leads provisionally at 4.40. GCP stays provisional. GCP leads at 40% and 50% cost weights, where the fixture kept AWS first because GCP was excluded. |
+| C, growth priorities | AWS leads at 4.40. | AWS leads provisionally at 4.40. Technical workload quantities are unchanged. |
+
+An evidence-backed catalog is one input to the DSS. The published rankings still use an
+illustrative rubric and cannot establish the cheapest option, sustained performance, or compliance.

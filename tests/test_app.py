@@ -44,7 +44,7 @@ def test_non_numeric_weight_gives_clear_error(client):
 
 
 def test_no_eligible_alternative_message(client):
-    response = client.post("/results", data=valid_form(max_budget="5"))
+    response = client.post("/results", data=valid_form(min_vcpu="3"))
     assert b"No alternative meets your hard rules" in response.data
 
 
