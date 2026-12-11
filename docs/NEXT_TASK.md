@@ -1,21 +1,26 @@
-# Next task · Review Phase 2 baseline hardening
+# Proposed Phase 3 · Structured workload model
 
-**Status: publication approved. Independent ChatGPT GEUE review is next.** Review the Phase 2 diff against
-`development-v2` at `630fd4a6796e5a10fdf2e9508bc45d429a7cc509`, the acceptance criteria
-below, and the [verification results](TEST_RESULTS.md). Record independent findings and obtain
-separate approval before merging into `development-v2` or `main`.
+**Status: proposed. Implementation requires explicit human approval.** Start from the published
+Phase 2 integration on `development-v2`. Review the [approved requirements](REQUIREMENTS.md)
+and [Phase 2 findings](PHASE_02_REVIEW.md) before setting the final Phase 3 scope.
 
-| Work item | Proposed acceptance criteria |
+## Objective
+
+Replace the free-text-only workload description with validated inputs that represent a common
+workload across AWS, Azure, and Google Cloud. Keep notes optional. Make units and assumptions
+explicit so the inputs can support reproducible eligibility checks and workload-based cost
+estimation once matching catalog evidence is available.
+
+| Area | Proposed acceptance criteria |
 | --- | --- |
-| Finite numeric inputs | Reject NaN and positive or negative infinity for budget and weights with a clear validation response. |
-| Budget and weight ranges | Preserve blank budget as no cap. Require a positive finite budget when present. Define weight bounds of 0–100 and one documented rule for the 100% total. Test valid boundary values and invalid totals. |
-| Certification values | Accept only the documented choices or no requirement. Surface unknown choices as validation errors. |
-| Browser and server parity | Use the same supported ranges, precision, and total policy in the UI and backend. Keep the server authoritative for direct requests. |
-| Workload note privacy | Preserve the edit workflow without placing workload note text in generated URLs. Verify the form and edit behavior with synthetic notes. |
-| Debug and configuration | Default debug off, keep debug opt-in for local development, and remove the known fallback for deployed secret configuration. Document safe startup behavior and verify it locally. |
-| Regression tests | Cover the audit findings and preserve preset results and valid evaluation behavior. Run the full test suite and a local HTTP smoke test. |
-| Proposed CI | Review repository settings and applicable free allowances before enabling GitHub Actions. If zero-cost execution is confirmed and approved, use a small Linux job to install dependencies and run pytest on relevant development pushes and pull requests. Avoid paid runners and services. Keep local verification if zero-cost execution cannot be confirmed. |
+| Workload definition | Define a reusable Python workload representation with minimum vCPU and RAM (GiB), storage capacity with a documented unit, estimated monthly outbound traffic in a documented unit, and expected monthly runtime in hours. Document which fields are required and which may be unset. |
+| Validation | Reject missing required values, non-finite quantities, invalid units, and out-of-range values. Document when zero is valid, including zero outbound traffic. Align browser and server validation and keep the server authoritative. |
+| Requirements workflow | Render structured fields with units, show the effective inputs in results, and preserve them when editing or reloading a preset. Keep workload notes out of generated URLs. |
+| Scenario compatibility | Give each of the three existing presets explicit, documented workload values. Preserve current Phase 2 outcomes for the equivalent baseline unless a separately approved, documented eligibility rule changes them. |
+| Model integration | Pass the same validated workload to each alternative evaluation. Demonstrate that changing a supported requirement can change workload fit when comparable evidence exists. Surface missing catalog evidence explicitly. |
+| Evidence and cost boundary | Define the inputs and units needed for a later itemized cost model. Identify illustrative catalog values and missing evidence explicitly. Use documented sources for new factual provider inputs. Source-backed cost calculations and changes to MCDA normalization require approved scope. |
+| Verification | Add workload parsing, boundary, preset, and route tests. Run the full suite and local browser or HTTP checks and record their limits. Keep infrastructure cost at zero. |
 
-The next proposed development phase is structured workloads and evidence-backed catalog data,
-including a repeatable, itemized cost model. That phase requires separate approval. Authentication,
-Terraform generation, and cloud deployment remain outside the approved Phase 2 scope.
+Keep Phase 2 follow-ups visible during planning. Full browser verification and CI trigger coverage
+remain open. Exact weight normalization belongs in a separately approved MCDA phase. Terraform
+deployment, authentication, and cloud provisioning are outside this proposed phase.
