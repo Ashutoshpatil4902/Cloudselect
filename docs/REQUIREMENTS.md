@@ -172,3 +172,14 @@ At the default USD 40 cap all three fail the modeled budget gate. These amounts 
 workload estimates. Actual invoices depend on metered use, allocation, account terms,
 deployment topology, and charges outside this scope. The MCDA weights, illustrative scores,
 and provisional selection rules are unchanged.
+
+## Phase 6 evidence-aware scoring
+
+The user approved Phase 6 for the dedicated review branch. The five approved criteria,
+configurable weights, hard rules and structured workload are retained. The live model
+requires sufficient comparable evidence for each positive weight, checks known failures
+before recommending, and makes unresolved evidence visible. Historical settings remain
+available in the illustrative regression mode. Implementation is awaiting independent
+review. Phase 7 is a proposal.
+
+[Rubrics, arithmetic, examples and scenario comparison](PHASE_06_MCDA_METHOD.md) · [Pricing evidence](PHASE_06_PRICING_EVIDENCE.md)

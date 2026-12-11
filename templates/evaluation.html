@@ -3,7 +3,7 @@
 {% block content %}
 <div class="page-head">
   <h1>Scenario tests</h1>
-  <p class="lede">Three evaluation cases from the discussion guide, each with its own budget, certification and weights. The rankings use documented capacity and illustrative scores. Open a scenario to review its workload and sensitivity check.</p>
+  <p class="lede">Three evaluation cases from the discussion guide, each with its own budget, certification and weights. The results distinguish confirmed recommendations, provisional candidates, and exclusions. Open a scenario to review its workload and sensitivity check.</p>
 </div>
 
 <div class="scenario-grid">
@@ -22,14 +22,14 @@
         {% for key, label in criteria %}<span class="seg c-{{ key }}" style="width: {{ item.form['weight_' ~ key] }}%"></span>{% endfor %}
       </div>
 
-      <ol class="mini-rank">
+      <ul class="mini-rank">
         {% for result in item.decision.results %}
           <li class="{% if result.eligible is sameas false %}is-out{% endif %}">
             <span>{{ result.name }}</span>
-            <span>{% if result.eligible is not sameas false %}{{ "%.2f"|format(result.total) }}{% if result.provisional %} (provisional){% endif %}{% else %}Excluded{% endif %}</span>
+            <span>{% if result.total_display is not none %}{{ result.total_display }}{% else %}{{ result.status | capitalize }}{% endif %}</span>
           </li>
         {% endfor %}
-      </ol>
+      </ul>
 
       <a class="btn ghost" href="{{ url_for('scenario', key=item.key) }}">See full result</a>
     </article>

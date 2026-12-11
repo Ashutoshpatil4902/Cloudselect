@@ -52,6 +52,8 @@ def evaluate_eligibility(
     required_certification: str | None,
     workload: Workload | None = None,
     cost: CostEstimate | None = None,
+    *,
+    allow_illustrative: bool = True,
 ) -> dict:
     failures = []
     unknowns = []
@@ -69,7 +71,7 @@ def evaluate_eligibility(
             else:
                 unknowns.append("Budget fit is unknown because required monthly charges remain unavailable.")
         else:
-            monthly_cost = alternative["monthly_cost_usd"]
+            monthly_cost = alternative.get("monthly_cost_usd") if allow_illustrative else None
             if monthly_cost is None:
                 unknowns.append("Budget fit is unknown because no comparable monthly price is available.")
             elif Decimal(str(monthly_cost)) > cap:
@@ -78,7 +80,7 @@ def evaluate_eligibility(
                 )
 
     required = (required_certification or "").strip()
-    if required and alternative.get("certification", {}).get("status") == "unavailable":
+    if required and (not allow_illustrative or alternative.get("certification", {}).get("status") == "unavailable"):
         unknowns.append(f"Evidence of deployment compliance with {required} is unavailable.")
     elif required and required not in alternative["certifications"]:
         listed = ", ".join(alternative["certifications"]) or "none recorded"
@@ -89,7 +91,7 @@ def evaluate_eligibility(
 
     checks = evaluate_capacity(alternative, workload) if workload is not None else []
     for check in checks:
-        if check["status"] == "unmet":
+        if check["status"] == "unmet" and (allow_illustrative or check["evidence"] == "verified"):
             context = " (illustrative evidence)" if check["evidence"] == "illustrative" else ""
             failures.append(
                 f"Requires {check['required']:g} {check['unit']},"

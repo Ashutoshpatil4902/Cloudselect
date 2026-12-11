@@ -100,3 +100,14 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | Scope and limits | The integration follow-up changes documentation only. The independent manual arithmetic review agreed with the recorded amounts, but it did not reproduce provider rates from external sources. Full visual and cross-browser verification remains open. |
 
 [Independent findings](PHASE_05_REVIEW.md)
+
+## Phase 6 verification
+
+| Check | Local result |
+| --- | --- |
+| Full `python -m pytest -q` suite | 196 passed on Python 3.9.6 and 196 passed on Python 3.12.16. |
+| Regression coverage | Original illustrative presets and sweeps, exact norm boundaries and sum, close scores, ties, display reconciliation, capacity and cost comparability, provenance, conflicts, missing evidence, mixed and excluded outcomes, updated regional gp3 arithmetic, and Flask reports. Synthetic fixtures verify the confirmed and tie branches. |
+| Phase 5 comparison | Reran the accepted commit from an archive. The default and scenario A outcomes agree. The new AWS disk rate changes scenarios B and C to all excluded. The higher-cap example now shows unranked candidates because its evidence is incomplete. |
+| Local HTTP | Flask on `127.0.0.1:5086` returned 200 for nine pages and assets, 400 for malformed weight submission and 404 for an unknown route. Confirmed excluded and provisional responses, budget amounts, certification unknown, edit POST round trip and absence of synthetic notes from generated links and actions. |
+| DOM and accessibility | Parsed the live response with jsdom and checked document language, headings, list and unranked labels, table header scopes, disclosure elements and sensitivity outcomes. The in-app browser session expired and the local Chrome headless process exited with status 134. Visual layout, keyboard focus, assistive-technology behavior and cross-browser checks remain unverified. |
+| CI configuration | Existing standard public-only GitHub Actions workflow covers `phase-6/**`. Workflow lint, JavaScript syntax and Git diff whitespace checks passed. The [branch workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Aphase-6%2Fevidence-aware-mcda) records hosted execution for the published revision. |

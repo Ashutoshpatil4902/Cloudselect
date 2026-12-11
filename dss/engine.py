@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 from dss.costing import estimate_monthly_cost
-from dss.data import CERTIFICATION_OPTIONS, CRITERIA, DEFAULT_WEIGHTS
+from dss.data import CERTIFICATION_OPTIONS, CRITERIA, DEFAULT_WEIGHTS, load_illustrative_alternatives
 from dss.eligibility import evaluate_eligibility
-from dss.ranking import rank_results
+from dss.mcda import cost_ratings, score_evidence
+from dss.ranking import rank_evidence, rank_results
 from dss.pricing import load_priced_alternatives
 from dss.scoring import normalise_weights, score_alternative
 from dss.validation import parse_number
@@ -38,49 +39,79 @@ def parse_inputs(form: dict) -> dict:
     }
 
 
-def run_decision(form: dict, alternatives: list[dict] | None = None) -> dict:
+def run_decision(form: dict, alternatives: list[dict] | None = None, *, mode: str = "evidence") -> dict:
+    if mode not in {"evidence", "illustrative"}:
+        raise ValueError("Unsupported decision mode.")
     inputs = parse_inputs(form)
-    weight_fractions = normalise_weights(inputs["weights"])
-    rows = alternatives if alternatives is not None else load_priced_alternatives()
+    weights = normalise_weights(inputs["weights"])
+    if alternatives is None:
+        alternatives = load_illustrative_alternatives() if mode == "illustrative" else load_priced_alternatives()
 
     results = []
-    for alternative in rows:
+    for alternative in alternatives:
         cost = estimate_monthly_cost(inputs["workload"], alternative)
         eligibility = evaluate_eligibility(
-            alternative,
-            inputs["max_budget"],
-            inputs["required_certification"],
-            inputs["workload"],
-            cost,
+            alternative, inputs["max_budget"], inputs["required_certification"], inputs["workload"], cost,
+            allow_illustrative=mode == "illustrative",
         )
-        scored = score_alternative(alternative, weight_fractions)
-        results.append(
-            {
-                **alternative,
-                "eligible": eligibility["eligible"],
-                "cost_estimate": cost,
-                "failures": eligibility["failures"],
-                "capacity_checks": eligibility["capacity_checks"],
-                "unknown_constraints": eligibility["unknown_constraints"],
-                "provisional": eligibility["eligible"] is None or bool(alternative.get("catalog_version")),
-                "total": scored["total"] if eligibility["eligible"] is not False else None,
-                "contributions": scored["contributions"],
-            }
-        )
+        results.append({**alternative, **eligibility, "cost_estimate": cost})
 
-    ranked = rank_results(results)
-    winner = next((item for item in ranked if item["eligible"] is not False), None)
+    if mode == "illustrative":
+        for item in results:
+            scored = score_alternative(item, {key: float(weight) for key, weight in weights.items()})
+            item.update(scored)
+            if item["eligible"] is False:
+                item["total"] = None
+            item["provisional"] = True
+        ranked = rank_results(results)
+        top = next((item for item in ranked if item["eligible"] is not False), None)
+        return {
+            "inputs": inputs, "weight_fractions": weights, "results": ranked, "mode": mode,
+            "outcome": "illustrative" if top else "excluded", "winner": top, "recommendations": [],
+        }
+
+    costs = cost_ratings(results)
+    for item in results:
+        item.update(score_evidence(item, weights, inputs["workload"], costs))
+        if item["eligible"] is False:
+            item["status"] = "excluded"
+        elif item["eligible"] is True and item["total"] is not None:
+            item["status"] = "confirmed"
+        else:
+            item["status"] = "provisional"
+            item["provisional_reasons"] = [
+                *item["unknown_constraints"],
+                *(["Capacity evidence is incomplete."] if any(
+                    check["status"] != "met" or check["evidence"] != "verified" for check in item["capacity_checks"]
+                ) else []),
+                *(["One or more positively weighted criteria lack sufficient evidence."] if item["total"] is None else []),
+            ]
+        if item["status"] != "confirmed":
+            # Keep criterion-level facts, but do not expose a decision score for unranked rows.
+            item["total"] = item["total_display"] = None
+
+    ranked = rank_evidence(results)
+    recommendations = [item for item in ranked if item["rank"] == 1]
+    if len(recommendations) == 1:
+        outcome = "confirmed"
+    elif recommendations:
+        outcome = "tie"
+    elif any(item["status"] == "provisional" for item in ranked):
+        outcome = "provisional"
+    else:
+        outcome = "excluded"
     return {
         "inputs": inputs,
-        "weight_fractions": weight_fractions,
+        "weight_fractions": weights,
         "results": ranked,
-        "winner": winner,
+        "mode": mode,
+        "outcome": outcome,
+        "winner": recommendations[0] if outcome == "confirmed" else None,
+        "recommendations": recommendations,
         "assumptions": [
-            "All 1-5 ratings are suitability scores: higher always means a better fit.",
-            "Weights are treated as percentages and converted to fractions (30% = 0.30).",
-            "Documented failures are excluded. Missing evidence leaves the relevant requirement unresolved.",
-            "Monthly costs are scoped estimates. Missing inputs stay unknown and known charges cannot confirm affordability.",
-            "Scores still use illustrative rubric values. Sourced capacity and component prices are shown separately.",
-            "The ranking supports a human decision; it is not a universally best provider.",
+            "Accepted weights are divided by their actual total. Exact fractions are used for ranking.",
+            "Only confirmed eligibility and evidence for every positively weighted criterion support a ranked recommendation.",
+            "A single complete cost estimate cannot establish comparative cost utility. Partial costs cannot confirm affordability.",
+            "Criterion contributions are displayed to two decimals. For ranked rows, fractional hundredths are distributed so the displayed contributions add to the displayed total.",
         ],
     }

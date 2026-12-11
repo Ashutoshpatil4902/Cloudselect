@@ -128,8 +128,19 @@ def test_storage_and_egress_decimal_conversion():
     assert convert_quantity(1, "GiB", "GB") == Decimal("1.073741824")
 
 
-def test_unknown_disk_rates_and_unknown_operations_are_not_zero():
+def test_aws_baseline_matches_regional_gp3_rate_and_manual_calculation():
     aws = estimate(0)
+    assert aws.complete and aws.total == Decimal("52.14")
+    assert line(aws, "Data disk").amount == Decimal("8.272")
+    assert line(aws, "Boot disk").amount == Decimal("2.816")
+    assert "TXACT7E3PV6ZX2NM" in line(aws, "Boot disk").source["scope"]
+
+
+def test_unknown_disk_rates_and_unknown_operations_are_not_zero():
+    book = load_pricing()
+    book["profiles"][0]["disk"]["capacity_rate"]["rate"] = None
+    alternative = load_priced_alternatives(book=book)[0]
+    aws = estimate_monthly_cost(parse_workload(DEFAULT_WORKLOAD_FORM), alternative)
     assert aws.total is None and aws.partial_subtotal == Decimal("41.05")
     assert line(aws, "Data disk").rate is None and line(aws, "Boot disk").amount is None
     azure = estimate(1)

@@ -80,8 +80,8 @@ def capacity_fixture():
 def test_comparable_evidence_changes_eligibility(stricter, unit):
     fixture = capacity_fixture()
     base = run_decision(DEFAULT_WORKLOAD_FORM, [fixture])
-    assert base["winner"]["eligible"] is True
-    assert {check["status"] for check in base["winner"]["capacity_checks"]} == {"met"}
+    assert base["results"][0]["eligible"] is True
+    assert {check["status"] for check in base["results"][0]["capacity_checks"]} == {"met"}
     strict = run_decision({**DEFAULT_WORKLOAD_FORM, **stricter}, [fixture])
     assert strict["winner"] is None
     outcome = strict["results"][0]
@@ -91,7 +91,7 @@ def test_comparable_evidence_changes_eligibility(stricter, unit):
 
 def test_storage_unit_conversion_at_capacity_boundary():
     form = {**DEFAULT_WORKLOAD_FORM, "storage_capacity": "107.3741824"}
-    assert run_decision(form, [capacity_fixture()])["winner"]["eligible"] is True
+    assert run_decision(form, [capacity_fixture()])["results"][0]["eligible"] is True
     form["storage_unit"] = "GiB"
     assert run_decision(form, [capacity_fixture()])["winner"] is None
 
@@ -100,7 +100,7 @@ def test_storage_unit_conversion_at_capacity_boundary():
 def test_missing_evidence_is_provisional(missing):
     fixture = capacity_fixture()
     fixture.pop(missing)
-    outcome = run_decision(DEFAULT_WORKLOAD_FORM, [fixture])["winner"]
+    outcome = run_decision(DEFAULT_WORKLOAD_FORM, [fixture])["results"][0]
     assert outcome["eligible"] is None
     assert any(check["status"] == "unknown" for check in outcome["capacity_checks"])
 
@@ -109,14 +109,14 @@ def test_confirmed_fit_ranks_ahead_of_provisional_options():
     fixture = capacity_fixture()
     fixture["cost_score"] = 1
     provisional = load_illustrative_alternatives()[-1]
-    result = run_decision(DEFAULT_WORKLOAD_FORM, [provisional, fixture])
+    result = run_decision(DEFAULT_WORKLOAD_FORM, [provisional, fixture], mode="illustrative")
     assert [row["eligible"] for row in result["results"]] == [True, None]
     assert result["winner"]["total"] < result["results"][1]["total"]
 
 
 def test_illustrative_evidence_cannot_confirm_eligibility():
     fixture = {**capacity_fixture(), "capacity_evidence_status": "illustrative"}
-    outcome = run_decision(DEFAULT_WORKLOAD_FORM, [fixture])["winner"]
+    outcome = run_decision(DEFAULT_WORKLOAD_FORM, [fixture])["results"][0]
     assert outcome["eligible"] is None
     assert {check["evidence"] for check in outcome["capacity_checks"]} == {"illustrative"}
 
@@ -125,7 +125,7 @@ def test_illustrative_evidence_cannot_confirm_eligibility():
 def test_presets_explicitly_supply_the_baseline_workload(key):
     form = SCENARIOS[key]["form"]
     assert all(form[name] == value for name, value in DEFAULT_WORKLOAD_FORM.items())
-    result = run_decision(form, load_illustrative_alternatives())
+    result = run_decision(form, load_illustrative_alternatives(), mode="illustrative")
     assert result["inputs"]["workload"].monthly_runtime == 730
     assert result["winner"]["eligible"] is None
     assert {check["status"] for check in result["winner"]["capacity_checks"]} == {"unknown"}
@@ -160,7 +160,7 @@ def test_results_show_workload_and_edit_repopulates_custom_values():
         assert b"50.0 GiB" in result.data
         assert b"0.0 GB" in result.data
         assert b"744.0 hours" in result.data
-        assert b"Provisional ranking" in result.data
+        assert b"No defensible recommendation" in result.data
         assert b"Requirement satisfied" in result.data
         assert b"Best match for these weights" not in result.data
         assert b'name="storage_unit" value="GiB"' in result.data

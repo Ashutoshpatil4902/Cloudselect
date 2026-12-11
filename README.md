@@ -15,7 +15,7 @@ This is a student DSS prototype. Rankings are only as trustworthy as the ratings
 - Light and dark mode, responsive down to phone width, keyboard accessible
 - Unit tests for the decision engine and the web routes
 
-The offline [catalog snapshot](data/catalog.v1.json) records sourced capacity and available component rates. The [pricing snapshot](data/pricing.v1.json) drives scoped monthly estimates. Totals remain unavailable where required rates or quantities are missing. Deployment compliance is unresolved. The [illustrative regression fixture](data/cloud_alternatives.csv) preserves the earlier values and supplies the existing 1–5 scores.
+The offline [catalog snapshot](data/catalog.v1.json) records sourced capacity and available component rates. The [pricing snapshot](data/pricing.v1.json) drives scoped monthly estimates. Totals remain unavailable where required rates or quantities are missing. Deployment compliance is unresolved. The [illustrative regression fixture](data/cloud_alternatives.csv) preserves the earlier values and scores for historical regression tests.
 
 ## Run it from the terminal (macOS)
 
@@ -99,13 +99,15 @@ are carried in form bodies when submitting or editing requirements.
 
 1. The user sets weights that total 100% and optional hard rules.
 2. Documented hard-rule failures exclude an alternative. Missing evidence leaves the relevant requirement unresolved.
-3. Remaining alternatives receive an illustrative score
+3. A confirmed candidate receives a weighted score when every positively weighted criterion has sufficient evidence
 
    `S(j) = Σ weight(i) × rating(i, j)`
 
    where weights are fractions (30% = 0.30) and ratings are 1–5, so scores range from 1 to 5.
-4. The results page shows the total, each criterion’s contribution, failed rules, and assumptions.
-5. A sensitivity check reruns the model with the cost weight at 20/30/40/50%, rescaling the other weights proportionally, and flags any change of winner.
+4. The results page shows confirmed ranks, unranked provisional candidates, exclusions, and the evidence for each. Exact ties share a rank.
+5. The 20/30/40/50% cost-weight sweep flags a changed recommendation or outcome.
+
+[Decision method and evidence requirements](docs/PHASE_06_MCDA_METHOD.md) · [Pricing evidence](docs/PHASE_06_PRICING_EVIDENCE.md)
 
 ## Project layout
 
