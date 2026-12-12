@@ -1,0 +1,7 @@
+# Keep repository workflow tooling in Git and out of standalone source packages.
+.agents export-ignore
+.claude export-ignore
+.github export-ignore
+AGENTS.md export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore

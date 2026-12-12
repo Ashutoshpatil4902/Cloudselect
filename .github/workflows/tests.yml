@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - development-v2
+      - docs/standalone-handover
       - 'phase-2/**'
       - 'phase-3/**'
       - 'phase-4/**'

@@ -209,3 +209,17 @@ commit messages, pull request #1 discussion, and the preview ZIP contents.
 Existing person-linked addresses in Git metadata remain an open privacy item.
 The preview is for verification and has not been published as a release.
 [Repository audit](REPOSITORY_HANDOVER.md) · [Standalone guide](STANDALONE_INSTALLATION.md)
+
+### Standalone archive publication check
+
+The revised archive excludes Git metadata, agent and CI tooling, virtual
+environments, caches and private configuration. The listing check also confirmed
+that academic evidence and AI usage records remain in the ZIP. Gitleaks 8.30.1
+reported zero findings in the clean extraction. All eight bundled evaluation
+exports omit private workload-note fields.
+
+The clean extraction passed `pip check` and **252 tests** on macOS arm64 with
+Python 3.12.16 after installing from the local wheelhouse with `--no-index`.
+Loopback startup with debug off, scenario D's digest-bound download and offline
+replay all passed. Windows installation remains unverified. Hosted CI for this
+review branch uses the existing public Ubuntu runner workflow.

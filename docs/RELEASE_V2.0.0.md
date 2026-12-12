@@ -37,4 +37,19 @@ Keep `main` and `development-v2`, original commit authorship, review records,
 AI usage disclosures, and all academic artifacts. This checklist authorizes
 no GitHub settings changes.
 
+## GitHub metadata accepted in principle
+
+**Description**
+
+Academic decision support system for comparing AWS, Azure, and Google Cloud VM options using workload, scoped cost, evidence, and sensitivity analysis.
+
+**Topics**
+
+`decision-support-system`, `multi-criteria-decision-analysis`, `cloud-computing`,
+`cloud-cost-estimation`, `sensitivity-analysis`, `reproducible-research`, `flask`,
+`python`, `academic-project`.
+
+Publishing this handover records the proposal. Applying it on GitHub remains a
+separate settings change.
+
 [Branch and privacy audit](REPOSITORY_HANDOVER.md) · [ZIP build and installation](STANDALONE_INSTALLATION.md)
