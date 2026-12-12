@@ -32,11 +32,26 @@ The attachment is `cloudselect-evaluation-v1.json`, with media type
   and a hash of the allowlisted effective inputs. Source references retain
   snapshot dates, URLs and their stated scope.
 
-The reference reader `dss.export.read_evaluation` checks the v1 envelope, canonical
-bytes and input digest. Consumers must select the documented schema version and
-parse rational and decimal fields in context. A different schema needs a
-version-specific reader. Digests support reproducibility and integrity comparisons.
-They do not authenticate the producer or authenticate the source evidence.
+## Validation and independent replay
+
+The Phase 9 reader checks canonical bytes, the input digest, nested field types
+and cross-field consistency. It reconstructs eligibility, contribution and
+rounding math, competition ranks, tie sets and one-way intervals from the
+record's claimed evidence. That consistency step alone does not establish
+whether the source facts match the reviewed snapshots.
+
+`python -m scripts.verify_evaluation <file>` separately recomputes from matching
+locally installed software and snapshots or the fixed, reviewed Phase 8 archive
+provided by local Git. It also recognizes the two bundled synthetic fixtures.
+An unmatched revision or unknown synthetic fixture reports **cannot independently
+verify**. Invalid and mismatched records are rejected. The verification command
+does not authenticate the producer.
+
+A results-page download submits the digest of the whole visible decision's
+canonical record. The server loads and hashes the same bytes it evaluates.
+If the record changed, the page returns HTTP 409 with a recalculation action.
+It does not serve the changed attachment. Calling the endpoint directly without
+a page digest requests a new evaluation against the current snapshots.
 
 ## Privacy and interpretation
 

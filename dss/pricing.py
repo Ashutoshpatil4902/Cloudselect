@@ -91,9 +91,9 @@ def validate_profile(profile: dict, path: str) -> None:
         validate_rate(item["price"], provider, "USD/10,000 operations", f"{path}.additional.price")
 
 
-def load_pricing(path: Path = PRICING_FILE) -> dict:
-    with path.open(encoding="utf-8") as handle:
-        book = json.load(handle, object_pairs_hook=unique_object)
+def load_pricing(path: Path = PRICING_FILE, *, content: bytes | None = None) -> dict:
+    snapshot = path.read_bytes() if content is None else content
+    book = json.loads(snapshot.decode("utf-8"), object_pairs_hook=unique_object)
     check_fields(book, "pricing", {"schema_version", "pricing_version", "capacity_catalog_version",
                                    "operating_system", "purchase_model", "scope", "profiles"})
     require(type(book["schema_version"]) is int and book["schema_version"] == 1,

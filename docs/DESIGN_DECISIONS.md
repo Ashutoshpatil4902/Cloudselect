@@ -190,3 +190,10 @@
 - **Why.** The current export and evidence artifacts support reproducibility. Full result verification, usability and official appendix traceability still need evidence.
 - **Why this approach.** A fast-forward retains the exact reviewed SHA. A documentation-only follow-up makes deferred checks traceable and preserves the reviewed behavior.
 - **Status.** Phase 8 integrated into `development-v2`. Phase 9 remains proposed. [Independent review](PHASE_08_REVIEW.md) · [Proposed criteria](NEXT_TASK.md)
+
+## D-026 · Separate export consistency, replay and page binding
+
+- **What.** Preserve v1 bytes and add nested checks plus replay against known local revisions. Compare the page's full decision digest before serving an attachment.
+- **Why.** Shape checks and an input digest alone cannot detect altered output or a revision change between display and download.
+- **Why this approach.** Internal consistency uses the published formulas. Independent replay reads pinned source and snapshot bytes. The browser flow compares the full result without storing workload notes. A stale evaluation can be recalculated explicitly.
+- **Status.** Implemented for independent review. [Export rules](PHASE_08_EXPORT.md#validation-and-independent-replay)

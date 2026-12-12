@@ -3,16 +3,18 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
 import json
 from dataclasses import fields
 from decimal import Decimal
 from fractions import Fraction
 from functools import lru_cache
 
-from dss.catalog import CATALOG_FILE
+from dss.catalog import CATALOG_FILE, load_catalog
 from dss.costing import CostLine
 from dss.data import ROOT
-from dss.pricing import PRICING_FILE
+from dss.export_validation import validate_record
+from dss.pricing import PRICING_FILE, load_pricing
 from dss.sensitivity import analyze_weights
 from dss.workload import DEFAULT_WORKLOAD_FORM, ESTIMATION_MONTH_HOURS
 
@@ -82,7 +84,22 @@ def alternative_record(item: dict) -> dict:
     }
 
 
-def evaluation_record(decision: dict, *, synthetic: bool = False) -> dict:
+def snapshot_files() -> tuple:
+    """Load and fingerprint the same immutable bytes used for this evaluation."""
+    catalog, pricing = CATALOG_FILE.read_bytes(), PRICING_FILE.read_bytes()
+    fingerprints = {"catalog": digest(catalog), "pricing": digest(pricing)}
+    return load_catalog(content=catalog), load_pricing(content=pricing), fingerprints
+
+
+def digest(content: bytes) -> str:
+    return hashlib.sha256(content).hexdigest()
+
+
+def matches_digest(expected: str, content: bytes) -> bool:
+    return expected.isascii() and hmac.compare_digest(expected, digest(content))
+
+
+def evaluation_record(decision: dict, *, synthetic: bool = False, fingerprints: dict | None = None) -> dict:
     """Build a reproducible snapshot from the evidence decision only."""
     if decision["mode"] != "evidence" or not decision["results"]:
         raise ValueError("An evidence evaluation with alternatives is required.")
@@ -105,7 +122,8 @@ def evaluation_record(decision: dict, *, synthetic: bool = False) -> dict:
     }
     snapshots = {
         label: {"version": sources[f"{label}_version"],
-                "file_sha256": None if synthetic else hashlib.sha256(path.read_bytes()).hexdigest()}
+                "file_sha256": None if synthetic else (fingerprints[label] if fingerprints is not None
+                                                        else digest(path.read_bytes()))}
         for label, path in (("catalog", CATALOG_FILE), ("pricing", PRICING_FILE))
     }
     return {
@@ -123,7 +141,7 @@ def evaluation_record(decision: dict, *, synthetic: bool = False) -> dict:
 
 
 def read_evaluation(content: bytes) -> dict:
-    """Validate the v1 envelope and canonical bytes for offline consumers."""
+    """Validate canonical bytes, input digest and nested v1 consistency."""
     record = json.loads(content)
     expected = {"schema", "evidence_kind", "software_sha256", "inputs_sha256", "inputs", "snapshots",
                 "billing_scope", "assumptions", "outcome", "winner_id", "recommendation_ids",
@@ -139,4 +157,5 @@ def read_evaluation(content: bytes) -> dict:
         raise ValueError("Expected canonical evaluation bytes.")
     if hashlib.sha256(canonical_json(record["inputs"])).hexdigest() != record["inputs_sha256"]:
         raise ValueError("Evaluation input digest mismatch.")
+    validate_record(record)
     return record

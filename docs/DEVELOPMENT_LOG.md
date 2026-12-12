@@ -162,3 +162,13 @@ implementation. Both local Python environments passed all 221 tests. The follow-
 commit records conditional acceptance, open verification and evidence, and proposed
 Phase 9 acceptance criteria.
 [Independent review](PHASE_08_REVIEW.md) · [Verification](TEST_RESULTS.md#phase-8-integration-verification)
+
+## Phase 9 · Final verification and academic readiness
+
+Implemented on `phase-9/final-verification` from integrated Phase 8 revision
+`65fcbbe200153f246744c60927d5389cde884c6f`. The branch validates nested v1 records,
+replays available trusted software and inputs, guards page downloads against
+evaluation changes, and records the historic checksums and pooled local latency.
+The accepted scoring, sensitivity and historical evidence files are preserved.
+The readiness report separates verified checks from pending academic handoff gates.
+[Verification](PHASE_09_VERIFICATION.md) · [Submission material](PHASE_09_SUBMISSION.md)
