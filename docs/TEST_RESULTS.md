@@ -194,3 +194,18 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | Integrated hosted CI | Match the run's head SHA to the published revision. [Development workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Adevelopment-v2) |
 
 [Independent findings](PHASE_09_REVIEW.md)
+
+## Standalone handover verification
+
+A local preview ZIP was built from the staged tracked tree and passed
+`unzip -t`. A clean extraction on macOS arm64 with Python 3.12.16 installed
+dependencies from a matching wheelhouse using `pip --no-index`. Dependency checks
+and all **252 tests** passed. Flask started on loopback with debug disabled.
+Scenario D served its complete results page and a digest-bound JSON attachment.
+Independent replay succeeded from the extracted source without Git metadata.
+
+Gitleaks reported zero detected credentials in the public branch patches,
+commit messages, pull request #1 discussion, and the preview ZIP contents.
+Existing person-linked addresses in Git metadata remain an open privacy item.
+The preview is for verification and has not been published as a release.
+[Repository audit](REPOSITORY_HANDOVER.md) · [Standalone guide](STANDALONE_INSTALLATION.md)

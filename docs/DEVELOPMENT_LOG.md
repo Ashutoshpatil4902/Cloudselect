@@ -182,3 +182,11 @@ Both local environments passed all 252 tests and dependency checks. The
 documentation-only follow-up records conditional acceptance, freezes the planned
 feature scope and tracks the remaining academic handoff gates.
 [Independent review](PHASE_09_REVIEW.md) · [Academic handoff checklist](NEXT_TASK.md)
+
+### Standalone repository handover
+
+Prepared the team and contributor records, branch and privacy audit, GitHub
+metadata proposal, release checklist and installation guide on a separate
+documentation topic branch. The archive smoke test passed from a clean
+extraction. No application changes were introduced under the feature freeze.
+[Repository handover](REPOSITORY_HANDOVER.md) · [Verification](TEST_RESULTS.md#standalone-handover-verification)
