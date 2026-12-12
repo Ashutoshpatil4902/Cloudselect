@@ -182,3 +182,15 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | Static and hosted checks | JavaScript syntax, workflow lint and Git diff whitespace checks passed. The existing public-runner workflow covers the Phase 9 branch. [Branch workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Aphase-9%2Ffinal-verification) |
 
 [Pass, partial and blocked disposition](PHASE_09_VERIFICATION.md) · [Academic and presentation handoff](PHASE_09_SUBMISSION.md)
+
+## Phase 9 integration verification
+
+| Check | Observed result |
+| --- | --- |
+| Reviewed hosted CI | GitHub reported success at `756a0f9a331d7b5a75da34bb64dc97e55f9edf56`. [Reviewed run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48952509787) |
+| Full suite after fast-forward | `python -m pytest -q -p no:cacheprovider` passed **252 tests** on Python 3.9.6 (1.05 seconds) and **252 tests** on Python 3.12.16 (0.66 seconds). |
+| Dependency health | `python -m pip check` reported no broken requirements in either environment. |
+| Scope and limits | The integration follow-up changes documentation only. Full manual display parity, cross-browser and screen-reader testing, official appendix reconciliation and actual presentation setup remain open. |
+| Integrated hosted CI | Match the run's head SHA to the published revision. [Development workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Adevelopment-v2) |
+
+[Independent findings](PHASE_09_REVIEW.md)

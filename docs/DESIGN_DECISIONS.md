@@ -197,3 +197,10 @@
 - **Why.** Shape checks and an input digest alone cannot detect altered output or a revision change between display and download.
 - **Why this approach.** Internal consistency uses the published formulas. Independent replay reads pinned source and snapshot bytes. The browser flow compares the full result without storing workload notes. A stale evaluation can be recalculated explicitly.
 - **Status.** Implemented for independent review. [Export rules](PHASE_08_EXPORT.md#validation-and-independent-replay)
+
+## D-027 · Freeze the planned feature scope after Phase 9
+
+- **What.** Preserve the reviewed implementation and limit future proposals to separately reviewable fixes, verification improvements and documentation corrections.
+- **Why.** The remaining gates concern official academic traceability, evidence review, accessibility and presentation readiness.
+- **Why this approach.** A fast-forward retains the exact reviewed SHA. The documentation-only follow-up records the freeze and leaves release-candidate approval separate.
+- **Status.** Feature freeze active on `development-v2`. [Independent review](PHASE_09_REVIEW.md) · [Academic handoff checklist](NEXT_TASK.md)

@@ -13,7 +13,8 @@
 | Phase 6 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_06_REVIEW.md) |
 | Phase 7 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_07_REVIEW.md) |
 | Phase 8 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_08_REVIEW.md) |
-| Phase 9 | Final verification candidate awaiting independent review. Official academic handoff still has open gates. [Verification](PHASE_09_VERIFICATION.md) |
+| Phase 9 | Conditionally accepted as the final planned software milestone and integrated into `development-v2`. [Independent review](PHASE_09_REVIEW.md) |
+| Feature freeze | Active. Targeted fixes, verification improvements and documentation corrections remain separately reviewable. [Academic handoff checklist](NEXT_TASK.md) |
 | Infrastructure | Local development only. No cloud resources provisioned. |
 
 The approved baseline is a Flask/Jinja prototype with an independent Python decision engine and three illustrative VM alternatives. It already supports weighted scoring, budget and certification gates, preset scenarios, and explanations. The audit identified non-finite numeric inputs, workload notes in an edit URL, and an illustrative catalog without workload-based pricing. The earlier authentication patch is separate from this branch.

@@ -172,3 +172,13 @@ evaluation changes, and records the historic checksums and pooled local latency.
 The accepted scoring, sensitivity and historical evidence files are preserved.
 The readiness report separates verified checks from pending academic handoff gates.
 [Verification](PHASE_09_VERIFICATION.md) · [Submission material](PHASE_09_SUBMISSION.md)
+
+### Phase 9 integration and feature freeze
+
+The user approved integrating the independently reviewed
+`756a0f9a331d7b5a75da34bb64dc97e55f9edf56` into `development-v2`.
+The branch advanced by fast-forward, preserving the reviewed implementation.
+Both local environments passed all 252 tests and dependency checks. The
+documentation-only follow-up records conditional acceptance, freezes the planned
+feature scope and tracks the remaining academic handoff gates.
+[Independent review](PHASE_09_REVIEW.md) · [Academic handoff checklist](NEXT_TASK.md)
