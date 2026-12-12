@@ -29,7 +29,8 @@ For the release PR, branch review and standalone package, use the [repository ha
 - [x] Confirm the repository owner merged PR #2 and the reviewed development revision is reachable from `main`. [Post-merge verification](TEST_RESULTS.md#post-merge-verification)
 - [x] Integrate the contributor documentation corrections through [PR #3](https://github.com/Ashutoshpatil4902/Cloudselect/pull/3) and retain only the two maintenance branches.
 - [ ] Independently review the internal tooling cleanup before integrating it into
-  `main`. Prepare the separate university AI Usage Declaration Form from the
+  `main`. Confirm the university's disclosure requirements and prepare the AI
+  Usage Declaration Form from the
   [verified private development records](INTERNAL_RECORDS_PROPOSAL.md).
 - [ ] Obtain the approved Appendix A proposal and Appendix B final report requirements. Reconcile them against the recorded evidence before claiming submission readiness.
 - [ ] Prepare the final report and Appendix C presentation. Verify the presentation computer, complete available browser and accessibility testing, and rehearse the timed group presentation including the offline fallback.

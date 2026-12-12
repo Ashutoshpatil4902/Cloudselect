@@ -11,13 +11,13 @@ covers the standard Flask workflow.
 | `AGENTS.md` | Preserved in the private development archive. |
 | `.agents/skills/cloudselect-workflow/SKILL.md` | Preserved in the private development archive. |
 | `.claude/launch.json` | Preserved in the private development archive. The documented Flask commands remain the launch procedure. |
-| `docs/AI_USAGE_LOG.md` | The complete log is preserved privately for preparing the university’s separate AI Usage Declaration Form. The [public contributor record](../CONTRIBUTORS.md#ai-assistance-and-academic-disclosure) acknowledges AI assistance. |
+| `docs/AI_USAGE_LOG.md` | The complete log is preserved privately for preparing the university’s separate AI Usage Declaration Form. |
 
-The repository owner’s approval and acceptance of the separate declaration under
-the university’s requirements were confirmed for this cleanup. The declaration
-itself remains part of the [academic submission checklist](NEXT_TASK.md).
-This update is published to `development-v2` for independent review before
-integration into `main`.
+Repository owner authorization for the cleanup was reported. There is no
+documented university confirmation that a separate declaration satisfies its
+requirements. Confirm the applicable disclosure requirements before submission.
+The [contributor record](../CONTRIBUTORS.md#ai-assistance-and-academic-disclosure)
+retains the public acknowledgment.
 
 ## Backup verification
 

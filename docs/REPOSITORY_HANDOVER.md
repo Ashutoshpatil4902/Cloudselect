@@ -71,7 +71,7 @@ the audit cannot confirm that there is no personal information in public Git
 history. Review the existing metadata with the contributors before release.
 A source ZIP created from the approved commit excludes Git metadata.
 
-[Contributors](../CONTRIBUTORS.md) · [AI assistance and academic disclosure](../CONTRIBUTORS.md#ai-assistance-and-academic-disclosure) · [Release checklist](RELEASE_V2.0.0.md) · [Standalone installation](STANDALONE_INSTALLATION.md)
+[Contributors](../CONTRIBUTORS.md) · [Release checklist](RELEASE_V2.0.0.md) · [Standalone installation](STANDALONE_INSTALLATION.md)
 
 ## Historical preparation for PR #2
 

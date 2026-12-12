@@ -65,11 +65,9 @@ reconciliation, screen-reader and cross-browser checks, and rehearsal on the act
 presentation setup remain open.
 [Academic source material](PHASE_09_SUBMISSION.md)
 
-## Maintenance and academic handoff
+## Maintenance records
 
 Use the [maintenance guide](MAINTENANCE_GUIDE.md) for local setup, regression
 testing, and release verification. The [development log](DEVELOPMENT_LOG.md),
 [design decisions](DESIGN_DECISIONS.md), and [test results](TEST_RESULTS.md)
-record the work and evidence. The [academic handoff checklist](NEXT_TASK.md)
-tracks submission work, including the separate AI Usage Declaration Form.
-[AI assistance and academic disclosure](../CONTRIBUTORS.md#ai-assistance-and-academic-disclosure)
+record the work and evidence.

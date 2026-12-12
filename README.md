@@ -9,8 +9,8 @@ and shows which alternatives can be ranked and why.
 The objective is a reproducible comparison, with explicit missing evidence,
 documented preference weights, and sensitivity analysis. The compared options
 are AWS EC2 `t3.medium`, Azure VM `B2s`, and Google Compute Engine `e2-medium`.
-CloudSelect runs locally with Python and a browser. Runtime requires no AI
-service, API keys, cloud accounts, external authentication, or database.
+CloudSelect runs locally with Python and a browser. Evaluations use local data
+and require no cloud accounts, API keys, external authentication, or database.
 
 ## Capabilities
 
@@ -126,12 +126,6 @@ records demonstrate mathematics and verification. Local latency measurements
 apply to the test computer. Neither is provider performance evidence. One-way
 sensitivity describes a single weight varying at a time.
 
-## Academic project team
+## Documentation
 
-The proposed academic roster comprises [**Akhil Nair**](https://github.com/ascknair),
-**Ashutosh Rajendra Patil**, **Sathyamurthi Karthikeyan**, and **Tania Girish**.
-The official roster and responsibilities outside the repository await team
-confirmation. The [contributor record](CONTRIBUTORS.md) documents verified
-contributions and [discloses AI assistance](CONTRIBUTORS.md#ai-assistance-and-academic-disclosure).
-
-[User guide](docs/USER_GUIDE.md) · [Maintenance guide](docs/MAINTENANCE_GUIDE.md) · [Release checklist](docs/RELEASE_V2.0.0.md) · [Verification](docs/TEST_RESULTS.md)
+[User guide](docs/USER_GUIDE.md) · [Maintenance guide](docs/MAINTENANCE_GUIDE.md) · [Verification](docs/TEST_RESULTS.md) · [Contributors](CONTRIBUTORS.md)

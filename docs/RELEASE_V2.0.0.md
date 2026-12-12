@@ -1,21 +1,11 @@
 # CloudSelect v2.0.0 release checklist
 
 The planned application feature scope is frozen. The reviewed software and
-evidence are on the default branch following PR #2. Final release and academic submission each
-require their outstanding approvals. [Academic handoff gates](NEXT_TASK.md)
+evidence are on the default branch following PR #2. Submission requirements
+are tracked in the separate [academic handoff checklist](NEXT_TASK.md).
 
-- [ ] Approve the contributor roster and public disclosures. Review the existing
-  person-linked Git author addresses and confirm the project-approved distribution
-  terms. The audited tracked tree had no license file.
-- [ ] Reconcile the approved Appendix A and B requirements before claiming
-  official academic readiness. Verify report and presentation claims against
-  the supporting evidence.
-- [ ] Complete the separate university AI Usage Declaration Form using the
-  verified private development records. Review it alongside the
-  [public disclosure](../CONTRIBUTORS.md#ai-assistance-and-academic-disclosure).
-- [ ] Verify on the presentation computer, complete available browser, keyboard
-  and assistive checks, rehearse the timed presentation, and verify offline
-  fallback.
+- [ ] Confirm the project-approved distribution terms. The audited tracked
+  tree had no license file.
 - [ ] Fetch both branches. Pin the reviewed candidate commit and its
   catalog and price versions. Rerun tests, `pip check`, export replay,
   checksum comparison and the targeted secret/privacy checks at the final tag candidate.
@@ -32,9 +22,8 @@ require their outstanding approvals. [Academic handoff gates](NEXT_TASK.md)
 - [ ] If branch cleanup is separately approved, recheck every tip and reference
   against retained history immediately before deleting any topic pointer.
 
-Keep `main` and `development-v2`, original commit authorship, review records,
-AI usage disclosures, and all academic artifacts. This checklist authorizes
-no GitHub settings changes.
+Keep `main` and `development-v2`, contributor attribution, review records,
+and all academic artifacts.
 
 ## GitHub metadata accepted in principle
 
