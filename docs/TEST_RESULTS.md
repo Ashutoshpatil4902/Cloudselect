@@ -223,3 +223,19 @@ Python 3.12.16 after installing from the local wheelhouse with `--no-index`.
 Loopback startup with debug off, scenario D's digest-bound download and offline
 replay all passed. Windows installation remains unverified. Hosted CI for this
 review branch uses the existing public Ubuntu runner workflow.
+
+## Final technical handover verification
+
+| Check | Result and scope |
+| --- | --- |
+| Reviewed integration | Fast-forwarded to `bfcef6166ba0fb62bf6c1c362924e9f0182da3a9`. Both full local suites passed 252 tests and `python -m pip check` on macOS ARM64, Python 3.9.6 and 3.12.16. |
+| Standalone extraction | A fresh Python 3.12.16 environment installed from a matching wheelhouse using `pip install --no-index --find-links=… -r requirements.txt`. From the extracted ZIP, dependency health and all 252 tests passed. |
+| Runtime and demonstrations | Flask started on `127.0.0.1:5088` with debug off. Loopback HTTP checks covered the main routes, scenarios A–F, complete and partial costs, D export and independent replay without Git, E unresolved PCI DSS, F capacity exclusion, and sensitivity data. Archived synthetic tie and confirmed examples validated. The check used local-only HTTP and a disabled outbound proxy endpoint. Physical network-disconnection and browser-font rendering were not tested. |
+| Runtime independence | Entry point, imports, requirements and browser asset URLs were reviewed. Computation and replay use Python and local files. The browser may fetch the optional Google Fonts stylesheet and has fallback fonts. No agent configuration or secret is required. |
+| Frozen behavior | The candidate leaves application source, catalog, pricing, tests and committed academic evidence unchanged from the accepted Phase 9 baseline. JavaScript syntax, workflow lint and Git whitespace checks passed. |
+| Privacy and archive review | Gitleaks reported zero detected credentials in reachable patches and clean ZIP content. ZIP excludes Git metadata, optional agent and CI tooling, secrets and local scratch inputs by packaging from the committed tree and checking the manifest. Sample exports omit workload notes. The historical email-metadata finding, hosted alert verification and institutional privacy gates remain open. |
+| Platform limits | Local ZIP testing used macOS ARM64. Ubuntu hosted CI checks repository tests on Python 3.12. Native Windows installation, presentation hardware and actual screen-reader testing remain open. |
+
+Use the preview checksum sidecar to identify the exact source ZIP. See the
+[standalone installation guide](STANDALONE_INSTALLATION.md) and
+[release checklist](RELEASE_V2.0.0.md).

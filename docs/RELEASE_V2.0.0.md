@@ -53,3 +53,27 @@ Publishing this handover records the proposal. Applying it on GitHub remains a
 separate settings change.
 
 [Branch and privacy audit](REPOSITORY_HANDOVER.md) · [ZIP build and installation](STANDALONE_INSTALLATION.md)
+
+## After separate main merge approval
+
+Refresh the remote refs and check that the reviewed candidate SHA, `main` and
+the authorized merge method still match. Obtain independent ChatGPT review and
+explicit human approval. Resolve unexpected divergence through a separate
+review. Preserve the accepted commit range using the reviewed merge commit
+or a separately approved fast-forward. After integration verify the actual
+remote SHA, full regression suite and hosted run against that SHA. Test a
+normal default-branch clone and a standalone ZIP built from the exact published
+main revision. Only then apply separately approved metadata or remove explicitly
+approved integrated branches after rechecking links and ancestry.
+
+For the approved stable README, replace both development clone lines with:
+
+```sh
+git clone https://github.com/Ashutoshpatil4902/Cloudselect.git
+```
+
+Keep the installation and platform-verification details. The current review
+candidate continues to direct readers to `development-v2`. The university
+release tag remains deferred until Appendix A/B reconciliation and separate
+release approval. Keep contributor privacy, hosted secret-scanning access,
+visibility, licensing, and institutional disclosure approval open.
