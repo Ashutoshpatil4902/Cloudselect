@@ -211,3 +211,17 @@
 - **Why.** Runtime independence, scientific reproducibility and academic disclosure have distinct requirements.
 - **Why this approach.** A verified Git bundle preserves ancestry and attribution. A filtered source ZIP excludes agent tooling. A draft main PR exposes the exact comparison for review without modifying main.
 - **Status.** Feature freeze active. [Internal-record proposal](INTERNAL_RECORDS_PROPOSAL.md)
+
+## Post-merge documentation review branch
+
+**What.** Base the follow-up on the published PR #2 merge and advance the
+existing handover review branch with a documentation-only commit.
+
+**Why.** The corrections need review while the software feature freeze,
+maintained heads, and existing development history remain intact.
+
+**Why this approach.** A fast-forward to the merged baseline preserves the old
+handover tip and keeps the remote branch count at 12. The review branch
+temporarily carries a unique documentation commit. After approval, retain
+that commit in the maintained history before considering branch deletion.
+[Branch audit](REPOSITORY_HANDOVER.md#post-merge-branch-audit)

@@ -110,7 +110,7 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | Phase 5 comparison | Reran the accepted commit from an archive. The default and scenario A outcomes agree. The new AWS disk rate changes scenarios B and C to all excluded. The higher-cap example now shows unranked candidates because its evidence is incomplete. |
 | Local HTTP | Flask on `127.0.0.1:5086` returned 200 for nine pages and assets, 400 for malformed weight submission and 404 for an unknown route. Confirmed excluded and provisional responses, budget amounts, certification unknown, edit POST round trip and absence of synthetic notes from generated links and actions. |
 | DOM and accessibility | Parsed the live response with jsdom and checked document language, headings, list and unranked labels, table header scopes, disclosure elements and sensitivity outcomes. The in-app browser session expired and the local Chrome headless process exited with status 134. Visual layout, keyboard focus, assistive-technology behavior and cross-browser checks remain unverified. |
-| CI configuration | Existing standard public-only GitHub Actions workflow covers `phase-6/**`. Workflow lint, JavaScript syntax and Git diff whitespace checks passed. The [branch workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Aphase-6%2Fevidence-aware-mcda) records hosted execution for the published revision. |
+| CI configuration | Existing standard public-only GitHub Actions workflow covers `phase-6/**`. Workflow lint, JavaScript syntax and Git diff whitespace checks passed. The [reviewed hosted run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48885482288) records hosted execution for the published revision. |
 
 ## Phase 6 integration verification
 
@@ -132,7 +132,7 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | New coverage | Five dimensions, exact redistribution and zero remainder, interior ties and open/closed intervals, stable and changing lower ranks, positive-weight evidence activation, displayed near-ties, candidate-set comparisons, allowance-driven budget and recommendation changes, distinct workloads, and Flask explanations. |
 | Local HTTP and semantic DOM | Flask at `127.0.0.1:5087` returned 200 for twelve page or asset GETs, 400 for invalid weights and 404 for an unknown route. Checked edit POST round trip, notes omitted from URLs, headings, table captions and scoped headers, the five disclosures, provisional PCI DSS and all-excluded states, and the allowance amounts. |
 | Browser and accessibility | In-app browser exposed the scenario, evidence and stability tables in its accessibility tree. Enter opened the security disclosure, Space opened the egress allowance disclosure, and Enter on Edit requirements restored the scenario including 160 hours. Local headless Chrome launch returned code 134. Full visual, cross-browser, continuous keyboard focus-order, and actual screen-reader testing remain open. |
-| CI workflow | Public-only `phase-7/**` trigger, workflow lint, JavaScript syntax check and Git diff whitespace check passed. The [branch workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Aphase-7%2Fsensitivity-explanations) records hosted execution for the published revision. |
+| CI workflow | Public-only `phase-7/**` trigger, workflow lint, JavaScript syntax check and Git diff whitespace check passed. The [reviewed hosted run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48888340169) records hosted execution for the published revision. |
 
 ## Phase 7 integration verification
 
@@ -155,7 +155,7 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | Local HTTP and semantic DOM | Flask on `127.0.0.1:5088` served home, evaluation, comparison, A–F results and the stylesheet. The export returned a JSON attachment by POST, 400 for malformed private input without reflecting it, and 405 for GET. Checked navigation targets, viewport metadata, form labels, captioned stability tables, scoped headers and native disclosure markup. |
 | Browser and accessibility | The in-app browser connection failed and local headless Chrome exited with code 134. Rendered desktop/mobile layout, long-result overflow, live navigation and download behavior, keyboard focus order and visibility, disclosure activation, and screen-reader reading order remain unverified in Phase 8. HTTP and semantic DOM checks are recorded independently. |
 | Local pilot | Three 30-second windows produced 4,500 successful localhost exports with zero recorded errors. The evidence package documents units, schedule lag, raw samples and limitations. [Local observations](PHASE_08_EVIDENCE.md#zero-cost-local-latency-pilot) |
-| Hosted CI configuration | Existing standard public runners cover `phase-8/**`. Workflow lint and diff whitespace checks passed. Match the hosted run to the published SHA. [Branch workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Aphase-8%2Freproducibility-evidence) |
+| Hosted CI configuration | Existing standard public runners cover `phase-8/**`. Workflow lint and diff whitespace checks passed. Match the hosted run to the published SHA. [Reviewed hosted run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48934199619) |
 
 [Evidence](PHASE_08_EVIDENCE.md) · [Export format](PHASE_08_EXPORT.md) · [Traceability](PHASE_08_TRACEABILITY.md)
 
@@ -179,7 +179,7 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | Historical and academic verification | Reproduced the Phase 6 and 7 scenario outputs using the Phase 8 generator. All 18 regenerated artifacts matched SHA-256, including the three SVGs. Replayed all eight archived exports against the exact Phase 8 source and snapshots. |
 | HTTP and local rehearsal | Loopback Flask started with debug off. Verified main navigation routes, scenarios A–F, D's digest-bound attachment and replay, E's unresolved PCI DSS requirement, 409 mismatch and recalculation, the archived synthetic tie, and the offline artifacts. Actual presentation hardware and group rehearsal remain open. |
 | Browser and accessibility | In-app results rendered at 1280 and 390 CSS pixels. Verified route navigation, focus-visible during the first eight consecutive tabs, a keyboard-opened disclosure, long fractions, contained table overflow, semantic reading order and browser download. Standalone Chrome failed to launch. Wider focus traversal, cross-browser and actual screen-reader testing remain open. |
-| Static and hosted checks | JavaScript syntax, workflow lint and Git diff whitespace checks passed. The existing public-runner workflow covers the Phase 9 branch. [Branch workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Aphase-9%2Ffinal-verification) |
+| Static and hosted checks | JavaScript syntax, workflow lint and Git diff whitespace checks passed. The existing public-runner workflow covers the Phase 9 branch. [Reviewed hosted run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48952509787) |
 
 [Pass, partial and blocked disposition](PHASE_09_VERIFICATION.md) · [Academic and presentation handoff](PHASE_09_SUBMISSION.md)
 
@@ -239,3 +239,16 @@ review branch uses the existing public Ubuntu runner workflow.
 Use the preview checksum sidecar to identify the exact source ZIP. See the
 [standalone installation guide](STANDALONE_INSTALLATION.md) and
 [release checklist](RELEASE_V2.0.0.md).
+
+## Post-merge verification
+
+| Check | Observed result |
+| --- | --- |
+| Merged revision | [`8c85e95bb08994cb5af1b0a713b187c022b46660`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/8c85e95bb08994cb5af1b0a713b187c022b46660) was the published default-branch head. The accepted development head `ba3159f42b4a7c716b3c3169128ba4279fd47849` is a parent with the identical Git tree. |
+| Clean default clone | Fresh venv with Python 3.12.16 on macOS 27.2.1 arm64. Dependencies installed from the matching local wheelhouse with `pip install --no-index --find-links`. `pip check` passed. `python -m pytest -q` passed 252 tests. The clone remained clean. |
+| Standalone archive | ZIP built with `git archive` from the exact merged SHA. `unzip -t` and checksum comparison passed. The clean extraction passed `pip check` and all 252 tests. Excluded Git metadata, agent and CI tooling, venvs and caches. |
+| Standalone SHA-256 | `02640d8f4c1c0b8bed79060863a22f0a5a2c1f8ad8b795335d1f4ca656291c87` for `CloudSelect-V2.0-main-8c85e95.zip`. |
+| Flask and replay | Both trees ran on loopback with debug off. HTTP checks covered scenarios A–F, all five sensitivity criteria, JSON export and local replay including synthetic confirmed and tied examples. No AI tooling or credentials were used. External HTTP proxy addresses were unreachable during the checks. |
+| Hosted CI | No run exists for the exact merge SHA. The workflow accepts PRs targeting main but neither pushes to main nor manual dispatch. The [candidate push run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48956382958) and [PR #2 run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48956389260) were successful. |
+| Credential and privacy checks | Gitleaks 8.30.1 reported zero findings in the extracted ZIP and in patches reachable from fetched refs. The historical Git identity and hosted alert availability findings remain open. [Privacy audit](REPOSITORY_HANDOVER.md#public-repository-credential-and-privacy-review) |
+| Not verified | Windows installation, physical network disconnection, the actual presentation computer, and the outstanding academic and accessibility checks. The archive is a verification artifact awaiting separate release approval. |

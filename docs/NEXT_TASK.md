@@ -1,7 +1,7 @@
 # Academic submission preparation
 
 Phase 9 is conditionally accepted as the final planned software development
-milestone. The planned application feature scope is frozen on `development-v2`.
+milestone. The planned application feature scope stays frozen after PR #2 integrated the reviewed software into `main`.
 Only targeted defect fixes, verification improvements and documentation
 corrections may be proposed. Keep each change separately reviewable.
 
@@ -26,7 +26,8 @@ For the release PR, branch review and standalone package, use the [repository ha
 
 ## Technical closure sequence
 
-- [ ] Review the final draft main PR and obtain independent review and explicit human merge approval. Recheck candidate SHA, snapshots, CI and branch ancestry before any merge.
+- [x] Confirm the repository owner merged PR #2 and the reviewed development revision is reachable from `main`. [Post-merge verification](TEST_RESULTS.md#post-merge-verification)
+- [ ] Obtain approval to integrate the documentation corrections and fast-forward `development-v2` to the approved resulting `main` revision. Obtain separate approval for branch pointer deletion or repository metadata changes. Resolve exact-revision hosted CI coverage before release.
 - [ ] Review the private backup and separately approve any tracked internal-record cleanup after institutional disclosure requirements are known.
 - [ ] Obtain the approved Appendix A proposal and Appendix B final report requirements. Reconcile them against the recorded evidence before claiming submission readiness.
 - [ ] Prepare the final report and Appendix C presentation. Verify the presentation computer, complete available browser and accessibility testing, and rehearse the timed group presentation including the offline fallback.

@@ -4,7 +4,7 @@ Audit baseline `5158cb6d925c17e822e00414b9bc0732b971510c` on
 `development-v2`. GitHub reported a public repository with `main` as its default
 branch, an empty description, and no configured topics, tags or published releases.
 
-## Branch audit
+## Historical branch audit before PR #2
 
 The counts compare each fetched branch with the audited `development-v2` head.
 “Only in branch” counts commits outside `development-v2`, irrespective of which
@@ -73,7 +73,7 @@ A source ZIP created from the approved commit excludes Git metadata.
 
 [Contributors](../CONTRIBUTORS.md) · [AI usage](AI_USAGE_LOG.md) · [Release checklist](RELEASE_V2.0.0.md) · [Standalone installation](STANDALONE_INSTALLATION.md)
 
-## Final integration proposal
+## Historical preparation for PR #2
 
 Fresh branch heads matched the audited main and development baselines before
 handover integration. The standalone handover branch was two commits ahead of
@@ -90,4 +90,35 @@ open PRs and branch links. Keep SHA-pinned review references and refresh any
 branch-dependent installation links. Preserve history even when removing topic
 pointers. For future commits, contributors can use their GitHub-provided
 noreply addresses. Existing author records and visibility remain unchanged.
-[Private-record proposal](INTERNAL_RECORDS_PROPOSAL.md) · [Release procedure](RELEASE_V2.0.0.md#after-separate-main-merge-approval)
+[Private-record proposal](INTERNAL_RECORDS_PROPOSAL.md) · [Release procedure](RELEASE_V2.0.0.md#post-merge-documentation-and-branch-synchronization)
+
+## Post-merge branch audit
+
+GitHub reported 12 remote branches with `main` as the default. The repository
+owner merged [PR #2](https://github.com/Ashutoshpatil4902/Cloudselect/pull/2) at [`8c85e95bb08994cb5af1b0a713b187c022b46660`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/8c85e95bb08994cb5af1b0a713b187c022b46660).
+The [reviewed development head](https://github.com/Ashutoshpatil4902/Cloudselect/commit/ba3159f42b4a7c716b3c3169128ba4279fd47849)
+is the second parent of the merge and the two trees are identical. Before the
+documentation follow-up was prepared, each candidate below had zero unique
+commits relative to either retained branch. GitHub reported no open pull
+requests across the repository. The tip links pin the exact audited revisions.
+
+| Cleanup candidate | Audited tip | Unique vs. main | Unique vs. development-v2 |
+| --- | --- | ---: | ---: |
+| `docs/standalone-handover` | [`bfcef61`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/bfcef6166ba0fb62bf6c1c362924e9f0182da3a9) | 0 | 0 |
+| `improve-ui-and-fixes` | [`c405c8c`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/c405c8cf3ff90071de268bb86c20a849e6ac075c) | 0 | 0 |
+| `phase-2/baseline-hardening` | [`09c3efc`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/09c3efc5f2bc9f733cc473304bc181beaee7e3c9) | 0 | 0 |
+| `phase-3/structured-workload` | [`d11e35d`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/d11e35dc7eea9f052b0ae74b5c638435d107614d) | 0 | 0 |
+| `phase-4/evidence-backed-catalog` | [`8cfd8b3`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/8cfd8b329d4a330cd0f1f755d4e5bcbd08ce0608) | 0 | 0 |
+| `phase-5/dynamic-cost-estimation` | [`dff328f`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/dff328f3abbddcebd5d0e6e106cdecd42d814077) | 0 | 0 |
+| `phase-6/evidence-aware-mcda` | [`a72a20a`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/a72a20a13f46812509337f669705ba27d9b475a1) | 0 | 0 |
+| `phase-7/sensitivity-explanations` | [`62a33d5`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/62a33d5545825fd1b36f4459f5d8cc5da0906702) | 0 | 0 |
+| `phase-8/reproducibility-evidence` | [`7e3fe74`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/7e3fe743550966ba87095e15a409dc965247993b) | 0 | 0 |
+| `phase-9/final-verification` | [`756a0f9`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/756a0f9a331d7b5a75da34bb64dc97e55f9edf56) | 0 | 0 |
+
+The documentation review reuses `docs/standalone-handover` to keep the branch
+count at 12. Its new documentation commit needs approved integration before
+the branch can be a cleanup candidate again. The other nine tips are already
+reachable from both retained branches. Historical CI references now use
+specific workflow run IDs. Before deletion, refresh all refs, recheck both
+retained branches, open PRs and public links, and obtain owner approval. The
+approved target state would retain only `main` and `development-v2`.

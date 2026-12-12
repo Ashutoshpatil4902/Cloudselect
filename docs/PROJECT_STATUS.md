@@ -15,7 +15,9 @@
 | Phase 8 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_08_REVIEW.md) |
 | Phase 9 | Conditionally accepted as the final planned software milestone and integrated into `development-v2`. [Independent review](PHASE_09_REVIEW.md) |
 | Feature freeze | Active. Targeted fixes, verification improvements and documentation corrections remain separately reviewable. [Academic handoff checklist](NEXT_TASK.md) |
-| Standalone handover | Reviewed packaging integrated. Planned technical implementation complete under conditional acceptance. Main integration awaits review and approval. [Handover review](STANDALONE_HANDOVER_REVIEW.md) |
+| Standalone handover | Reviewed packaging and software integrated into the default branch by the repository owner in [PR #2](https://github.com/Ashutoshpatil4902/Cloudselect/pull/2). Planned application work remains frozen. [Handover review](STANDALONE_HANDOVER_REVIEW.md) |
+| Published software | [Merged main revision](https://github.com/Ashutoshpatil4902/Cloudselect/commit/8c85e95bb08994cb5af1b0a713b187c022b46660) has the same tree as the [reviewed development revision](https://github.com/Ashutoshpatil4902/Cloudselect/commit/ba3159f42b4a7c716b3c3169128ba4279fd47849). All 252 tests passed from a default-branch clone and the standalone ZIP. [Post-merge verification](TEST_RESULTS.md#post-merge-verification) |
+| Repository closeout | Documentation corrections await integration approval. Branch cleanup, settings, and optional tracked-file removal require separate approval. [Handover](REPOSITORY_HANDOVER.md#post-merge-branch-audit) |
 | Infrastructure | Local development only. No cloud resources provisioned. |
 
 The approved baseline is a Flask/Jinja prototype with an independent Python decision engine and three illustrative VM alternatives. It already supports weighted scoring, budget and certification gates, preset scenarios, and explanations. The audit identified non-finite numeric inputs, workload notes in an edit URL, and an illustrative catalog without workload-based pricing. The earlier authentication patch is separate from this branch.

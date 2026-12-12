@@ -41,3 +41,13 @@ applicable institutional AI disclosure requirements and the exact replacement
 text and paths. Publish a separately reviewable correction. Keep accurate
 attribution and all required academic disclosures public and in the ZIP.
 [Release gates](RELEASE_V2.0.0.md)
+
+## Private archive verification after PR #2
+
+The existing archive passed its SHA-256 check and `git bundle verify`. A temporary
+mirror restored all refs in its manifest and passed `git fsck`. All 114 tracked
+snapshot files matched the corresponding Git blobs from the reviewed
+`ba3159f42b4a7c716b3c3169128ba4279fd47849` revision. The archive predates the
+PR #2 merge and does not include subsequent documentation. Its location and
+contents remain private. Independent copy retention was not verified. All
+tracked records remain in place pending the approvals above.

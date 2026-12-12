@@ -200,3 +200,15 @@ internal-record proposal. The planned software implementation is complete
 under conditional acceptance and the feature freeze remains active.
 Main integration is a draft handoff awaiting independent and human review.
 [Handover review](STANDALONE_HANDOVER_REVIEW.md) · [Release plan](RELEASE_V2.0.0.md)
+
+## Post-merge verification and documentation review
+
+The repository owner merged [PR #2](https://github.com/Ashutoshpatil4902/Cloudselect/pull/2) at `8c85e95bb08994cb5af1b0a713b187c022b46660`.
+The exact tree matches the reviewed `development-v2` revision `ba3159f42b4a7c716b3c3169128ba4279fd47849`.
+A default-branch clone and a standalone ZIP independently passed all 252
+tests and loopback checks. The review branch updates clone instructions,
+historical CI links, and the technical closeout records. [Test evidence](TEST_RESULTS.md#post-merge-verification)
+
+The feature freeze remains active. Synchronizing the maintained branches,
+deleting topic pointers, changing metadata, removing tracked files, and
+tagging each remain approval-gated. [Branch audit](REPOSITORY_HANDOVER.md#post-merge-branch-audit)

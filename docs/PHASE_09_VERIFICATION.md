@@ -9,7 +9,7 @@ coverage, and rehearsal on the presentation setup.
 Start revision `65fcbbe200153f246744c60927d5389cde884c6f` integrates reviewed
 Phase 8 implementation `7e3fe743550966ba87095e15a409dc965247993b`. This report
 is versioned with the Phase 9 candidate. Use `git rev-parse HEAD` and the matching
-[branch CI run](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Aphase-9%2Ffinal-verification)
+[reviewed hosted run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48952509787)
 to identify the tested release. Evaluation records also carry the offline application
 source digest. Catalog `2026-12-11.1` and prices `2026-12-11.2` remain unchanged.
 

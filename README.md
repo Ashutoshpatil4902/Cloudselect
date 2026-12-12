@@ -52,7 +52,7 @@ commands are documented and remain unverified on Windows.
 ### macOS and Linux
 
 ```bash
-git clone --branch development-v2 https://github.com/Ashutoshpatil4902/Cloudselect.git
+git clone https://github.com/Ashutoshpatil4902/Cloudselect.git
 cd Cloudselect
 python3 -m venv .venv
 source .venv/bin/activate
@@ -65,7 +65,7 @@ FLASK_DEBUG=0 HOST=127.0.0.1 PORT=5088 python app.py
 ### Windows PowerShell
 
 ```powershell
-git clone --branch development-v2 https://github.com/Ashutoshpatil4902/Cloudselect.git
+git clone https://github.com/Ashutoshpatil4902/Cloudselect.git
 cd Cloudselect
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt

@@ -24,3 +24,12 @@
 | Final technical handover | Codex integrated the independently reviewed standalone handover, prepared operator and maintenance guides, checked archive and branch ancestry, and rehearsed packaging and verification. | Existing AI disclosures and original authorship were retained. Internal-record removal is a separate proposal subject to backup and academic approval. [Review](STANDALONE_HANDOVER_REVIEW.md) · [Proposal](INTERNAL_RECORDS_PROPOSAL.md) |
 
 ChatGPT is a handoff destination. Future entries should identify the tool, task, material contribution, evidence, and human approval or review status. Keep credentials and sensitive workload notes out of the log.
+
+## Post-merge verification and documentation
+
+Codex audited ancestry and GitHub workflow records, ran the clean clone and ZIP
+verification, privately restored and verified the existing development backup,
+and prepared the documentation-only correction. The repository owner
+performed the PR #2 merge. No software or evidence content changed. This
+disclosure remains public and included in the standalone package.
+[Verification record](TEST_RESULTS.md#post-merge-verification)
