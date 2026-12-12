@@ -51,7 +51,7 @@ separate settings change.
 ## Post-merge documentation and branch synchronization
 
 The repository owner merged PR #2 using a merge commit. The resulting revision
-is [`8c85e95bb08994cb5af1b0a713b187c022b46660`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/8c85e95bb08994cb5af1b0a713b187c022b46660). Use the default-branch clone:
+is [`8c85e95bb08994cb5af1b0a713b187c022b46660`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/5c6eb7aeb268df83ce2a1c053bc75c2a5707e59e). Use the default-branch clone:
 
 ```sh
 git clone https://github.com/Ashutoshpatil4902/Cloudselect.git

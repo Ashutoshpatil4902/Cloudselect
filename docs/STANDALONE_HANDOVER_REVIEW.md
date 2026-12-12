@@ -1,7 +1,7 @@
 # Independent standalone handover review
 
 The ChatGPT GEUE Decision Support System project recommended conditional
-acceptance of [bfcef6166ba0fb62bf6c1c362924e9f0182da3a9](https://github.com/Ashutoshpatil4902/Cloudselect/commit/bfcef6166ba0fb62bf6c1c362924e9f0182da3a9)
+acceptance of [bfcef6166ba0fb62bf6c1c362924e9f0182da3a9](https://github.com/Ashutoshpatil4902/Cloudselect/commit/d49a157c60ad12ae0154a49a28089e72904cadc0)
 on `docs/standalone-handover`. It inspected the published documentation, changed
 files, archive configuration, CI configuration and [hosted run 48954998191](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48954998191).
 

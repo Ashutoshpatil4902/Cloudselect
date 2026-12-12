@@ -3,7 +3,7 @@
 The ChatGPT GEUE Decision Support System project independently reviewed the source,
 changed-file comparison, regression tests, documentation, and hosted CI on
 `phase-3/structured-workload` at
-[`d11e35dc7eea9f052b0ae74b5c638435d107614d`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/d11e35dc7eea9f052b0ae74b5c638435d107614d).
+[`d11e35dc7eea9f052b0ae74b5c638435d107614d`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/dc8728992b45a0c86f23bc7bc5187b028eebffe5).
 The reviewer recommended acceptance, and the user approved integration into `development-v2` only.
 
 ## Findings

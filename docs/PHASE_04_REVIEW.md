@@ -3,7 +3,7 @@
 The ChatGPT GEUE Decision Support System project reviewed the published source, catalog JSON,
 schema validation, decision engine, regression tests, changed-file comparison, and hosted CI on
 `phase-4/evidence-backed-catalog` at
-[`8cfd8b329d4a330cd0f1f755d4e5bcbd08ce0608`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/8cfd8b329d4a330cd0f1f755d4e5bcbd08ce0608).
+[`8cfd8b329d4a330cd0f1f755d4e5bcbd08ce0608`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/6966e9acc5e03ac32f601ae051c30da2fdf3c3b1).
 The reviewer recommended **conditional acceptance as an intermediate development milestone**.
 The user approved integration into `development-v2` only.
 

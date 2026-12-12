@@ -6,7 +6,7 @@ test source, latency analysis, final verification and academic handoff documents
 and hosted CI status. It recommended **conditional acceptance as the final planned
 software development milestone**. The user approved integration into
 `development-v2`.
-[Reviewed commit on phase-9/final-verification](https://github.com/Ashutoshpatil4902/Cloudselect/commit/756a0f9a331d7b5a75da34bb64dc97e55f9edf56) · [Reviewed hosted run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48952509787)
+[Reviewed commit on phase-9/final-verification](https://github.com/Ashutoshpatil4902/Cloudselect/commit/d5f7110c70a3e1e5247a15600016c38eb93ebef7) · [Reviewed hosted run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48952509787)
 
 ## Decision model and exports
 

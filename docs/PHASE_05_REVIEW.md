@@ -3,7 +3,7 @@
 The ChatGPT GEUE Decision Support System project independently reviewed the pricing snapshot,
 calculation code, eligibility logic, automated test source, documentation, changed-file comparison,
 and hosted CI on `phase-5/dynamic-cost-estimation` at
-[`dff328f3abbddcebd5d0e6e106cdecd42d814077`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/dff328f3abbddcebd5d0e6e106cdecd42d814077).
+[`dff328f3abbddcebd5d0e6e106cdecd42d814077`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/b40104c64cad6e539cd3c59866fd05cb291e8357).
 The reviewer recommended **conditional acceptance as an intermediate development milestone**.
 The user approved integration into `development-v2` only.
 

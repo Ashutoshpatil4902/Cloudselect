@@ -95,8 +95,8 @@ noreply addresses. Existing author records and visibility remain unchanged.
 ## Post-merge branch audit
 
 GitHub reported 12 remote branches with `main` as the default. The repository
-owner merged [PR #2](https://github.com/Ashutoshpatil4902/Cloudselect/pull/2) at [`8c85e95bb08994cb5af1b0a713b187c022b46660`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/8c85e95bb08994cb5af1b0a713b187c022b46660).
-The [reviewed development head](https://github.com/Ashutoshpatil4902/Cloudselect/commit/ba3159f42b4a7c716b3c3169128ba4279fd47849)
+owner merged [PR #2](https://github.com/Ashutoshpatil4902/Cloudselect/pull/2) at [`8c85e95bb08994cb5af1b0a713b187c022b46660`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/5c6eb7aeb268df83ce2a1c053bc75c2a5707e59e).
+The [reviewed development head](https://github.com/Ashutoshpatil4902/Cloudselect/commit/3e2be1baa46208189ce3fb35dd68a386511eec79)
 is the second parent of the merge and the two trees are identical. Before the
 documentation follow-up was prepared, each candidate below had zero unique
 commits relative to either retained branch. GitHub reported no open pull
@@ -104,16 +104,16 @@ requests across the repository. The tip links pin the exact audited revisions.
 
 | Cleanup candidate | Audited tip | Unique vs. main | Unique vs. development-v2 |
 | --- | --- | ---: | ---: |
-| `docs/standalone-handover` | [`bfcef61`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/bfcef6166ba0fb62bf6c1c362924e9f0182da3a9) | 0 | 0 |
+| `docs/standalone-handover` | [`bfcef61`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/d49a157c60ad12ae0154a49a28089e72904cadc0) | 0 | 0 |
 | `improve-ui-and-fixes` | [`c405c8c`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/c405c8cf3ff90071de268bb86c20a849e6ac075c) | 0 | 0 |
-| `phase-2/baseline-hardening` | [`09c3efc`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/09c3efc5f2bc9f733cc473304bc181beaee7e3c9) | 0 | 0 |
-| `phase-3/structured-workload` | [`d11e35d`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/d11e35dc7eea9f052b0ae74b5c638435d107614d) | 0 | 0 |
-| `phase-4/evidence-backed-catalog` | [`8cfd8b3`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/8cfd8b329d4a330cd0f1f755d4e5bcbd08ce0608) | 0 | 0 |
-| `phase-5/dynamic-cost-estimation` | [`dff328f`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/dff328f3abbddcebd5d0e6e106cdecd42d814077) | 0 | 0 |
-| `phase-6/evidence-aware-mcda` | [`a72a20a`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/a72a20a13f46812509337f669705ba27d9b475a1) | 0 | 0 |
-| `phase-7/sensitivity-explanations` | [`62a33d5`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/62a33d5545825fd1b36f4459f5d8cc5da0906702) | 0 | 0 |
-| `phase-8/reproducibility-evidence` | [`7e3fe74`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/7e3fe743550966ba87095e15a409dc965247993b) | 0 | 0 |
-| `phase-9/final-verification` | [`756a0f9`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/756a0f9a331d7b5a75da34bb64dc97e55f9edf56) | 0 | 0 |
+| `phase-2/baseline-hardening` | [`09c3efc`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/74f474ae9949318bc3d9d5983cededb883f9b082) | 0 | 0 |
+| `phase-3/structured-workload` | [`d11e35d`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/dc8728992b45a0c86f23bc7bc5187b028eebffe5) | 0 | 0 |
+| `phase-4/evidence-backed-catalog` | [`8cfd8b3`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/6966e9acc5e03ac32f601ae051c30da2fdf3c3b1) | 0 | 0 |
+| `phase-5/dynamic-cost-estimation` | [`dff328f`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/b40104c64cad6e539cd3c59866fd05cb291e8357) | 0 | 0 |
+| `phase-6/evidence-aware-mcda` | [`a72a20a`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/c0aa51cbec49779337c3d8849c0e459bf29d62ac) | 0 | 0 |
+| `phase-7/sensitivity-explanations` | [`62a33d5`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/10122289307232678b8bdd88dd77f2cad806bbdd) | 0 | 0 |
+| `phase-8/reproducibility-evidence` | [`7e3fe74`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/615841e320b68bd17fed083ac34600e3e10b9075) | 0 | 0 |
+| `phase-9/final-verification` | [`756a0f9`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/d5f7110c70a3e1e5247a15600016c38eb93ebef7) | 0 | 0 |
 
 The documentation review reuses `docs/standalone-handover` to keep the branch
 count at 12. Its new documentation commit needs approved integration before

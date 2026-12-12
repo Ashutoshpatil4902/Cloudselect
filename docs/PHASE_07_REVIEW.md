@@ -5,7 +5,7 @@ sensitivity source, mathematical documentation, scenario results, evidence metho
 automated test source, changed-file comparison and hosted CI status. It recommended
 **conditional acceptance as an intermediate development milestone**. The user approved
 integration into `development-v2`.
-[Reviewed commit on phase-7/sensitivity-explanations](https://github.com/Ashutoshpatil4902/Cloudselect/commit/62a33d5545825fd1b36f4459f5d8cc5da0906702) · [Reviewed hosted run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48888340169)
+[Reviewed commit on phase-7/sensitivity-explanations](https://github.com/Ashutoshpatil4902/Cloudselect/commit/10122289307232678b8bdd88dd77f2cad806bbdd) · [Reviewed hosted run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48888340169)
 
 ## Sensitivity and ranking
 

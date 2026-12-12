@@ -3,7 +3,7 @@
 Sources accessed 2026-12-11. Capacity catalog `2026-12-11.1` and the three original
 SKUs remain in use. Pricing revision `2026-12-11.2` updates single-AZ AWS gp3 storage
 for both disks. The earlier pricing snapshot is preserved in the accepted Phase 5
-revision. [Phase 5 snapshot](https://github.com/Ashutoshpatil4902/Cloudselect/blob/598f9a4a8bd975108c88fe83afb2c64d59fc52d7/data/pricing.v1.json) · [Current snapshot](../data/pricing.v1.json)
+revision. [Phase 5 snapshot](https://github.com/Ashutoshpatil4902/Cloudselect/blob/a807cdb9aadb716976b53a056adb96f2eb7f42af/data/pricing.v1.json) · [Current snapshot](../data/pricing.v1.json)
 
 ## AWS Ireland gp3
 

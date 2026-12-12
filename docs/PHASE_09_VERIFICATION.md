@@ -51,7 +51,8 @@ environment with application and report dependencies installed:
 repo_git_dir="$(git rev-parse --absolute-git-dir)"
 phase8_source="$(mktemp -d)"
 phase8_rebuilt="$(mktemp -d)"
-git archive 7e3fe743550966ba87095e15a409dc965247993b | tar -xf - -C "$phase8_source"
+git archive 615841e320b68bd17fed083ac34600e3e10b9075 | tar -xf - -C "$phase8_source"
+cp scripts/academic_evaluation.py "$phase8_source/scripts/academic_evaluation.py"
 (cd "$phase8_source" && GIT_DIR="$repo_git_dir" python -m scripts.academic_evaluation "$phase8_rebuilt" --historical --figures)
 diff -ru -x local-pilot docs/evidence/phase8 "$phase8_rebuilt"
 for artifact in "$phase8_rebuilt"/*; do

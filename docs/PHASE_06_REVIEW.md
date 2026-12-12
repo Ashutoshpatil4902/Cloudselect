@@ -5,7 +5,7 @@ mathematical implementation, scoring rubrics, automated test source, pricing evi
 changed-file comparison and hosted CI status. It recommended **conditional acceptance
 as an intermediate development milestone**. The user approved integration into
 `development-v2`.
-[Reviewed commit on phase-6/evidence-aware-mcda](https://github.com/Ashutoshpatil4902/Cloudselect/commit/a72a20a13f46812509337f669705ba27d9b475a1) · [Reviewed hosted run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48885482288)
+[Reviewed commit on phase-6/evidence-aware-mcda](https://github.com/Ashutoshpatil4902/Cloudselect/commit/c0aa51cbec49779337c3d8849c0e459bf29d62ac) · [Reviewed hosted run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48885482288)
 
 ## Scoring and recommendations
 

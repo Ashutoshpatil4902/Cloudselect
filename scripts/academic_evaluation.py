@@ -22,7 +22,11 @@ from dss.rubrics import RUBRICS, workload_scope
 from dss.scenarios import ALL_SCENARIOS, WORKLOAD_SCENARIOS
 from dss.workload import parse_workload
 
-BASES = ("a72a20a13f46812509337f669705ba27d9b475a1", "62a33d5545825fd1b36f4459f5d8cc5da0906702")
+# Original evaluation identifiers paired with the current archive commits.
+BASES = (
+    ("a72a20a13f46812509337f669705ba27d9b475a1", "c0aa51cbec49779337c3d8849c0e459bf29d62ac"),
+    ("62a33d5545825fd1b36f4459f5d8cc5da0906702", "10122289307232678b8bdd88dd77f2cad806bbdd"),
+)
 HISTORICAL_RUN = """
 import json
 from dss.engine import run_decision
@@ -52,9 +56,9 @@ def comparable_result(decision):
 
 def historical_results():
     historical = {}
-    for revision in BASES:
+    for revision, archive_commit in BASES:
         with tempfile.TemporaryDirectory() as directory:
-            tar = subprocess.check_output(["git", "archive", revision], cwd=ROOT, timeout=20)
+            tar = subprocess.check_output(["git", "archive", archive_commit], cwd=ROOT, timeout=20)
             subprocess.run(["tar", "-xf", "-"], cwd=directory, input=tar, check=True, timeout=20)
             # Copy the projection only. Imports resolve to the archived decision model.
             program = HISTORICAL_RUN.replace("from scripts.academic_evaluation import comparable_result",

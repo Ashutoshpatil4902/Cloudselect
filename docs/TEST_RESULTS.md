@@ -244,7 +244,7 @@ Use the preview checksum sidecar to identify the exact source ZIP. See the
 
 | Check | Observed result |
 | --- | --- |
-| Merged revision | [`8c85e95bb08994cb5af1b0a713b187c022b46660`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/8c85e95bb08994cb5af1b0a713b187c022b46660) was the published default-branch head. The accepted development head `ba3159f42b4a7c716b3c3169128ba4279fd47849` is a parent with the identical Git tree. |
+| Merged revision | [`8c85e95bb08994cb5af1b0a713b187c022b46660`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/5c6eb7aeb268df83ce2a1c053bc75c2a5707e59e) was the published default-branch head. The accepted development head `ba3159f42b4a7c716b3c3169128ba4279fd47849` is a parent with the identical Git tree. |
 | Clean default clone | Fresh venv with Python 3.12.16 on macOS 27.2.1 arm64. Dependencies installed from the matching local wheelhouse with `pip install --no-index --find-links`. `pip check` passed. `python -m pytest -q` passed 252 tests. The clone remained clean. |
 | Standalone archive | ZIP built with `git archive` from the exact merged SHA. `unzip -t` and checksum comparison passed. The clean extraction passed `pip check` and all 252 tests. Excluded Git metadata, agent and CI tooling, venvs and caches. |
 | Standalone SHA-256 | `02640d8f4c1c0b8bed79060863a22f0a5a2c1f8ad8b795335d1f4ca656291c87` for `CloudSelect-V2.0-main-8c85e95.zip`. |

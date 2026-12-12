@@ -15,7 +15,7 @@ from dss.export_validation import input_form
 from dss.pricing import load_priced_alternatives
 from scripts.academic_evaluation import synthetic_demo
 
-PHASE_8 = "7e3fe743550966ba87095e15a409dc965247993b"
+PHASE_8 = "615841e320b68bd17fed083ac34600e3e10b9075"
 # This runner is invoked only from the fixed, reviewed archive. Export content
 # supplies input data through stdin, never a path, revision, or executable code.
 ARCHIVE_RUNNER = """

@@ -2,7 +2,7 @@
 
 The ChatGPT GEUE Decision Support System project independently reviewed the Phase 2 source,
 documentation, Git diff, and hosted GitHub Actions execution on `phase-2/baseline-hardening`
-at [`09c3efc5f2bc9f733cc473304bc181beaee7e3c9`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/09c3efc5f2bc9f733cc473304bc181beaee7e3c9).
+at [`09c3efc5f2bc9f733cc473304bc181beaee7e3c9`](https://github.com/Ashutoshpatil4902/Cloudselect/commit/74f474ae9949318bc3d9d5983cededb883f9b082).
 The reviewer recommended acceptance. The user approved integration into `development-v2` only.
 
 ## Findings
