@@ -12,7 +12,7 @@
 | Phase 5 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_05_REVIEW.md) |
 | Phase 6 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_06_REVIEW.md) |
 | Phase 7 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_07_REVIEW.md) |
-| Phase 8 | Implemented on the dedicated review branch. Independent review is pending. [Evaluation evidence](PHASE_08_EVIDENCE.md) |
+| Phase 8 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_08_REVIEW.md) |
 | Next proposed phase | Final system verification and academic submission readiness. Implementation awaits approval. |
 | Infrastructure | Local development only. No cloud resources provisioned. |
 
