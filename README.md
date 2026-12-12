@@ -109,6 +109,15 @@ are carried in form bodies when submitting or editing requirements.
 
 [Decision method](docs/PHASE_06_MCDA_METHOD.md) · [Sensitivity analysis](docs/PHASE_07_SENSITIVITY.md) · [Workload scenarios](docs/PHASE_07_SCENARIOS.md)
 
+## Reproducible evaluations
+
+Download a canonical JSON record from the results page. It includes accepted input
+values, exact scores and sensitivity intervals, snapshot identifiers and source
+evidence. The download excludes workload notes. The report script regenerates
+the reference tables and figures without provisioning resources.
+
+[Export format](docs/PHASE_08_EXPORT.md) · [Evaluation artifacts](docs/PHASE_08_EVIDENCE.md) · [Examination demo](docs/PHASE_08_DEMO.md)
+
 ## Project layout
 
 ```text

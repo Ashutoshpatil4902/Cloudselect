@@ -169,3 +169,17 @@
 - **Why.** The one-way sensitivity method and scenario outcomes are supported within their documented scope. Repeatable records, academic traceability and broader usability evidence are open.
 - **Why this approach.** A fast-forward retains the exact reviewed SHA. A documentation-only follow-up makes the review limits and deferred scope traceable without changing model behavior.
 - **Status.** Phase 7 integrated into `development-v2`. Phase 8 remains proposed. [Independent review](PHASE_07_REVIEW.md) · [Proposed criteria](NEXT_TASK.md)
+
+## D-023 · Use an exact, allowlisted evaluation export
+
+- **What.** Offer deterministic versioned JSON derived from validated decision inputs and an explicit result projection.
+- **Why.** Reviewers need stable numbers, scope and evidence without private free-text inputs.
+- **Why this approach.** A POST download with explicit integer, decimal and rational encodings preserves the existing engine and privacy boundaries. An offline source digest records model identity without introducing a time or commit self-reference.
+- **Status.** Implemented for independent review. [Export format](PHASE_08_EXPORT.md)
+
+## D-024 · Reproduce academic artifacts locally
+
+- **What.** Replay historical scenario revisions and generate tables and figures from model output. Record an independent local latency rehearsal.
+- **Why.** A claim should trace to a dated snapshot, a test or a recorded measurement.
+- **Why this approach.** The artifact script preserves the distinction between historical regression, provider catalog calculations, synthetic fixtures, and measurements from the local machine.
+- **Status.** Implemented for independent review. [Evaluation evidence](PHASE_08_EVIDENCE.md)
