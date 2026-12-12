@@ -21,3 +21,5 @@ Appendix A and Appendix B source documents are available and reconciled.
 Terraform generation and a final release tag each require separate approval.
 Deployment, provisioning and additional expenditure are outside scope.
 [Independent review](PHASE_09_REVIEW.md) · [Verification](PHASE_09_VERIFICATION.md) · [Presentation handoff](PHASE_09_SUBMISSION.md#presentation-handoff) · [Traceability](PHASE_08_TRACEABILITY.md)
+
+For the release PR, branch review and standalone package, use the [repository handover](REPOSITORY_HANDOVER.md), [v2.0.0 release checklist](RELEASE_V2.0.0.md) and [installation guide](STANDALONE_INSTALLATION.md).

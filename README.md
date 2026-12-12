@@ -1,8 +1,17 @@
 # CloudSelect
 
-A model-driven decision support system (DSS) that compares three cloud virtual machines for a small web application. It checks workload capacity and available budget and certification evidence, then explains the provisional weighted rankings.
+A model-driven decision support system (DSS) that compares three cloud virtual machines for a small web application. It checks workload capacity and available budget and certification evidence, then explains confirmed, provisional and excluded outcomes from the available evidence.
 
 This is a student DSS prototype. Rankings are only as trustworthy as the ratings, weights, and assumptions shown in the interface.
+
+## Project team
+
+| Contributor | Verified project work |
+| --- | --- |
+| Ashutoshpatil4902 | Original prototype, baseline tests and the merged UI, validation and configuration work. |
+| Akhil.Nair | Git author on the V2 workflow, implementation, verification and integration history, with assistance recorded in the project log. |
+
+[Contributors and supporting records](CONTRIBUTORS.md) · [AI usage](docs/AI_USAGE_LOG.md)
 
 ## Features
 
@@ -11,13 +20,19 @@ This is a student DSS prototype. Rankings are only as trustworthy as the ratings
 - **Hard rules:** maximum monthly budget and an optional required certification (ISO 27001, SOC 2, PCI DSS)
 - **Weight allocator:** sliders and a live stacked bar that must total 100%, with a one-click “Scale to 100%”
 - **Results:** recommended option, stacked score bars showing each criterion’s contribution, per-criterion evidence, exact one-way sensitivity across five criteria, and the model’s assumptions
-- **Scenarios:** three preset evaluation cases (cost-sensitive, security-sensitive, fast-growing) that can also pre-fill the form
-- Light and dark mode, responsive down to phone width, keyboard accessible
+- **Scenarios:** six evaluation presets, including three historical cases and three structured workload scenarios
+- Light and dark mode, responsive layout, and keyboard controls. See the [verification report](docs/PHASE_09_VERIFICATION.md) for coverage and open checks
 - Unit tests for the decision engine and the web routes
 
 The offline [catalog snapshot](data/catalog.v1.json) records sourced capacity and available component rates. The [pricing snapshot](data/pricing.v1.json) drives scoped monthly estimates. Totals remain unavailable where required rates or quantities are missing. Deployment compliance is unresolved. The [illustrative regression fixture](data/cloud_alternatives.csv) preserves the earlier values and scores for historical regression tests.
 
-## Run it from the terminal (macOS)
+## Installation
+
+Use the [standalone ZIP and local installation guide](docs/STANDALONE_INSTALLATION.md)
+for a reviewed package, Windows commands and offline setup. The
+[repository handover](docs/REPOSITORY_HANDOVER.md) records Git history and release scope.
+
+### Run from a checkout on macOS
 
 You need Python 3.9 or newer. Check with:
 
@@ -30,8 +45,8 @@ If that fails, install the Xcode Command Line Tools first (`xcode-select --insta
 ### 1. Get the code
 
 ```bash
-git clone https://github.com/Ashutoshpatil4902/cloudselect.git
-cd cloudselect
+git clone --branch development-v2 https://github.com/Ashutoshpatil4902/Cloudselect.git
+cd Cloudselect
 ```
 
 (If you already have the folder, just `cd ~/cloudselect`.)
@@ -87,7 +102,7 @@ gunicorn -w 2 -b 127.0.0.1:8000 app:app
 
 - **Requirements** (`/`): workload, budget, certification, weights, scenario presets
 - **Providers** (`/compare`): sourced capacity, pricing components, certification scope, and evidence dates
-- **Scenarios** (`/evaluation`): scenarios A (cost), B (security), C (growth)
+- **Scenarios** (`/evaluation`): historical scenarios A–C and workload scenarios D–F
 - **Results** (`/results`, `/scenario/<A–F>`): ranking, explanations, sensitivity, assumptions
 
 ## Decision model
