@@ -1,164 +1,137 @@
-# CloudSelect
+# CloudSelect V2.0
 
-A model-driven decision support system (DSS) that compares three cloud virtual machines for a small web application. It checks workload capacity and available budget and certification evidence, then explains confirmed, provisional and excluded outcomes from the available evidence.
+CloudSelect is an academic decision support system for choosing among three
+representative cloud virtual machines for a stated workload. Comparing sticker
+prices alone can overlook storage, internet transfer, capacity, and mandatory
+evidence. CloudSelect estimates scoped monthly costs, checks hard requirements,
+and shows which alternatives can be ranked and why.
 
-This is a student DSS prototype. Rankings are only as trustworthy as the ratings, weights, and assumptions shown in the interface.
+The objective is a reproducible comparison, with explicit missing evidence,
+documented preference weights, and sensitivity analysis. The compared options
+are AWS EC2 `t3.medium`, Azure VM `B2s`, and Google Compute Engine `e2-medium`.
+CloudSelect runs locally with Python and a browser. Runtime requires no AI
+service, API keys, cloud accounts, external authentication, or database.
 
-## Project team
+## Capabilities
 
-| Contributor | Verified project work |
+- Compare documented capacity and monthly cost components against a workload.
+- Apply optional budget and deployment certification requirements.
+- Weight cost, security fit, scalability, performance, and ease of management.
+- Inspect confirmed, provisional and excluded alternatives, exact ties, and
+  one-way sensitivity ranges. Explore candidate-set and egress allowance effects.
+- Run historical presets A–C and workload scenarios D–F. Download deterministic
+  JSON, validate its contents, and replay it against matching software and data.
+
+## Architecture and stack
+
+Flask receives a workload and renders HTML through Jinja. Python modules load
+local JSON snapshots, estimate costs, check eligibility, rank candidates, and
+calculate sensitivity. Browser JavaScript helps enter preferences. The server
+validates and evaluates them. Pytest covers tests and the Flask routes. GitHub
+Actions runs the hosted suite.
+
+| Path | Purpose |
 | --- | --- |
-| Ashutoshpatil4902 | Original prototype, baseline tests and the merged UI, validation and configuration work. |
-| Akhil Nair | Git author on the V2 workflow, implementation, verification and integration history, with assistance recorded in the project log. |
+| `app.py` | Flask routes and local server entry point |
+| `dss/` | Validation, costing, eligibility, scoring, sensitivity and export |
+| `data/` | Versioned provider catalog and pricing, plus a historical fixture |
+| `templates/`, `static/` | Jinja pages, CSS and JavaScript |
+| `tests/` | Model and web regression tests |
+| `scripts/` | Offline replay, academic artifacts and local latency analysis |
+| `docs/` | Guides, verification, methodology, evidence and attribution |
 
-[Contributors and supporting records](CONTRIBUTORS.md) · [AI usage](docs/AI_USAGE_LOG.md)
+## Install and run
 
-## Features
+Use Python **3.12**, a terminal and a browser. Git is needed for a clone.
+Alternatively extract an approved [standalone ZIP](docs/STANDALONE_INSTALLATION.md)
+and start at the virtual environment step. macOS ARM64 with Python 3.12.16
+was tested from a clean ZIP and wheelhouse. Hosted Ubuntu 24.04 CI tests
+Python 3.12. Python 3.9.6 also passed the historical local suite. The Windows
+commands are documented and remain unverified on Windows.
 
-- **Three alternatives:** AWS EC2 `t3.medium`, Azure VM `B2s`, GCP Compute Engine `e2-medium`
-- **Five criteria:** estimated cost, security fit, scalability, performance, ease of management
-- **Hard rules:** maximum monthly budget and an optional required certification (ISO 27001, SOC 2, PCI DSS)
-- **Weight allocator:** sliders and a live stacked bar that must total 100%, with a one-click “Scale to 100%”
-- **Results:** recommended option, stacked score bars showing each criterion’s contribution, per-criterion evidence, exact one-way sensitivity across five criteria, and the model’s assumptions
-- **Scenarios:** six evaluation presets, including three historical cases and three structured workload scenarios
-- Light and dark mode, responsive layout, and keyboard controls. See the [verification report](docs/PHASE_09_VERIFICATION.md) for coverage and open checks
-- Unit tests for the decision engine and the web routes
-
-The offline [catalog snapshot](data/catalog.v1.json) records sourced capacity and available component rates. The [pricing snapshot](data/pricing.v1.json) drives scoped monthly estimates. Totals remain unavailable where required rates or quantities are missing. Deployment compliance is unresolved. The [illustrative regression fixture](data/cloud_alternatives.csv) preserves the earlier values and scores for historical regression tests.
-
-## Installation
-
-Use the [standalone ZIP and local installation guide](docs/STANDALONE_INSTALLATION.md)
-for a reviewed package, Windows commands and offline setup. The
-[repository handover](docs/REPOSITORY_HANDOVER.md) records Git history and release scope.
-
-### Run from a checkout on macOS
-
-You need Python 3.9 or newer. Check with:
-
-```bash
-python3 --version
-```
-
-If that fails, install the Xcode Command Line Tools first (`xcode-select --install`).
-
-### 1. Get the code
+### macOS and Linux
 
 ```bash
 git clone --branch development-v2 https://github.com/Ashutoshpatil4902/Cloudselect.git
 cd Cloudselect
-```
-
-(If you already have the folder, just `cd ~/cloudselect`.)
-
-### 2. Create a virtual environment and install dependencies
-
-```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m pip check
+python -m pytest -q
+FLASK_DEBUG=0 HOST=127.0.0.1 PORT=5088 python app.py
 ```
 
-### 3. Run the tests
+### Windows PowerShell
+
+```powershell
+git clone --branch development-v2 https://github.com/Ashutoshpatil4902/Cloudselect.git
+cd Cloudselect
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m pytest -q
+$env:FLASK_DEBUG="0"
+$env:HOST="127.0.0.1"
+$env:PORT="5088"
+.\.venv\Scripts\python.exe app.py
+```
+
+Open [CloudSelect on loopback](http://127.0.0.1:5088). Stop with **Ctrl+C**.
+
+For subsequent startup on macOS or Linux:
 
 ```bash
-pytest
+cd Cloudselect
+source .venv/bin/activate
+FLASK_DEBUG=0 HOST=127.0.0.1 PORT=5088 python app.py
 ```
 
-### 4. Start the app
+For subsequent startup on Windows:
 
-```bash
-python app.py
+```powershell
+cd Cloudselect
+$env:FLASK_DEBUG="0"
+$env:HOST="127.0.0.1"
+$env:PORT="5088"
+.\.venv\Scripts\python.exe app.py
 ```
 
-Open <http://127.0.0.1:5000>.
+If the port is occupied, pick another port and use it in the browser URL. If
+imports fail, run `python -m pip check` with the same virtual environment
+interpreter that starts Flask. If a browser tab cannot connect, check that Flask
+is running and that the host and port match the terminal output.
 
-> **Port 5000 busy?** On macOS the AirPlay Receiver often uses port 5000. Start on another port instead:
->
-> ```bash
-> PORT=5001 python app.py
-> ```
->
-> then open <http://127.0.0.1:5001>.
+### Offline operation and export
 
-Stop the server with `Ctrl+C`. Leave the virtual environment with `deactivate`.
+Prepare dependencies on a connected matching OS, CPU architecture and Python
+version, then install from the [offline wheelhouse](docs/STANDALONE_INSTALLATION.md#offline-use).
+Ordinary evaluations use local data. The optional Google Fonts stylesheet falls
+back to system fonts offline.
 
-### Configuration
+Download evaluation JSON from Results and run
+`python -m scripts.verify_evaluation path/to/cloudselect-evaluation-v1.json`.
+Matching current ZIP exports replay without Git metadata. Historical replay may
+need the matching approved Git objects. Restart Flask after source changes so
+the software fingerprint reflects the new source.
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `PORT` | `5000` | Port for `python app.py` |
-| `HOST` | `127.0.0.1` | Interface to bind |
-| `FLASK_DEBUG` | `0` | Set to `1` only for local debugging |
-| `CLOUDSELECT_SECRET_KEY` | unset | Optional Flask signing key. The current routes do not use sessions. |
+## Data and limitations
 
-For a production-style server:
+The [capacity catalog](data/catalog.v1.json) and [pricing snapshot](data/pricing.v1.json)
+contain dated observations, regions, units, and source URLs. Results are scoped
+estimates. Azure SSD operations, AWS egress billing assumptions, and deployment
+certification applicability remain unresolved. The current evidence cannot
+support a complete five-criterion real-provider recommendation. Synthetic
+records demonstrate mathematics and verification. Local latency measurements
+apply to the test computer. Neither is provider performance evidence. One-way
+sensitivity describes a single weight varying at a time.
 
-```bash
-gunicorn -w 2 -b 127.0.0.1:8000 app:app
-```
+## Academic project team
 
-## Pages
+The proposed academic roster comprises **Akhil Nair**, **Ashutosh Rajendra
+Patil**, **Sathyamurthi Karthikeyan**, and **Tania Girish**. The official roster
+and individual responsibilities await team confirmation. The [contributor
+record](CONTRIBUTORS.md) identifies verified Git authorship and preserves
+attribution and academic disclosures.
 
-- **Requirements** (`/`): workload, budget, certification, weights, scenario presets
-- **Providers** (`/compare`): sourced capacity, pricing components, certification scope, and evidence dates
-- **Scenarios** (`/evaluation`): historical scenarios A–C and workload scenarios D–F
-- **Results** (`/results`, `/scenario/<A–F>`): ranking, explanations, sensitivity, assumptions
-
-## Decision model
-
-Enter a positive finite budget or leave it blank for no cap. Each weight must be
-finite and between 0% and 100%. Weight totals within 0.01 percentage points of
-100% are accepted. Pick one of the listed certifications or None. Workload notes
-are carried in form bodies when submitting or editing requirements.
-
-1. The user sets weights that total 100% and optional hard rules.
-2. Documented hard-rule failures exclude an alternative. Missing evidence leaves the relevant requirement unresolved.
-3. A confirmed candidate receives a weighted score when every positively weighted criterion has sufficient evidence
-
-   `S(j) = Σ weight(i) × rating(i, j)`
-
-   where weights are fractions (30% = 0.30) and ratings are 1–5, so scores range from 1 to 5.
-4. The results page shows confirmed ranks, unranked provisional candidates, exclusions, and the evidence for each. Exact ties share a rank.
-5. The sensitivity view gives exact ranking and recommendation intervals for each criterion weight from 0% to 100%. Separate cost comparisons vary the candidate set, utility formula, and available egress allowance.
-
-[Decision method](docs/PHASE_06_MCDA_METHOD.md) · [Sensitivity analysis](docs/PHASE_07_SENSITIVITY.md) · [Workload scenarios](docs/PHASE_07_SCENARIOS.md)
-
-## Reproducible evaluations
-
-Download a canonical JSON record from the results page. It includes accepted input
-values, exact scores and sensitivity intervals, snapshot identifiers and source
-evidence. The download excludes workload notes. The report script regenerates
-the reference tables and figures without provisioning resources.
-
-[Export format](docs/PHASE_08_EXPORT.md) · [Evaluation artifacts](docs/PHASE_08_EVIDENCE.md) · [Examination demo](docs/PHASE_08_DEMO.md)
-
-## Project layout
-
-```text
-cloudselect/
-  app.py                     Flask routes
-  requirements.txt
-  data/catalog.v1.json       Versioned provider capacity snapshot
-  data/pricing.v1.json       Region-matched pricing and billing assumptions
-  data/cloud_alternatives.csv  Illustrative regression fixture
-  dss/
-    catalog.py               offline catalog validation and adapter
-    pricing.py               offline pricing validation and regional matching
-    costing.py               decimal monthly cost components and totals
-    data.py                  criteria, default weights, fixture loader
-    eligibility.py           hard-rule checks
-    scoring.py               weight validation and weighted sum
-    ranking.py               ordering of eligible / ineligible results
-    engine.py                input parsing and the full decision run
-    scenarios.py             historical presets and current workload scenarios
-    sensitivity.py           exact one-way ranking and recommendation intervals
-    cost_sensitivity.py      comparative utility and allowance analysis
-  templates/                 Jinja pages
-  static/                    styles.css, app.js (weight allocator)
-  tests/
-    test_scoring.py          decision engine tests
-    test_app.py              route and validation tests
-```
-
-The scoring engine is separate from the Flask routes, so the decision logic can be tested on its own.
+[User guide](docs/USER_GUIDE.md) · [Maintenance guide](docs/MAINTENANCE_GUIDE.md) · [Release checklist](docs/RELEASE_V2.0.0.md) · [Verification](docs/TEST_RESULTS.md)

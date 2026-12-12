@@ -190,3 +190,13 @@ metadata proposal, release checklist and installation guide on a separate
 documentation topic branch. The archive smoke test passed from a clean
 extraction. No application changes were introduced under the feature freeze.
 [Repository handover](REPOSITORY_HANDOVER.md) · [Verification](TEST_RESULTS.md#standalone-handover-verification)
+
+### Final technical handover
+
+Integrated independently reviewed `bfcef6166ba0fb62bf6c1c362924e9f0182da3a9`
+unchanged into `development-v2`. Added installation, user and maintenance
+documentation, complete attribution boundaries, and a separately reviewable
+internal-record proposal. The planned software implementation is complete
+under conditional acceptance and the feature freeze remains active.
+Main integration is a draft handoff awaiting independent and human review.
+[Handover review](STANDALONE_HANDOVER_REVIEW.md) · [Release plan](RELEASE_V2.0.0.md)

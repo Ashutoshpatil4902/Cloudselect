@@ -23,3 +23,13 @@ Deployment, provisioning and additional expenditure are outside scope.
 [Independent review](PHASE_09_REVIEW.md) · [Verification](PHASE_09_VERIFICATION.md) · [Presentation handoff](PHASE_09_SUBMISSION.md#presentation-handoff) · [Traceability](PHASE_08_TRACEABILITY.md)
 
 For the release PR, branch review and standalone package, use the [repository handover](REPOSITORY_HANDOVER.md), [v2.0.0 release checklist](RELEASE_V2.0.0.md) and [installation guide](STANDALONE_INSTALLATION.md).
+
+## Technical closure sequence
+
+- [ ] Review the final draft main PR and obtain independent review and explicit human merge approval. Recheck candidate SHA, snapshots, CI and branch ancestry before any merge.
+- [ ] Review the private backup and separately approve any tracked internal-record cleanup after institutional disclosure requirements are known.
+- [ ] Obtain the approved Appendix A proposal and Appendix B final report requirements. Reconcile them against the recorded evidence before claiming submission readiness.
+- [ ] Prepare the final report and Appendix C presentation. Verify the presentation computer, complete available browser and accessibility testing, and rehearse the timed group presentation including the offline fallback.
+- [ ] Obtain final academic release approval before preparing the university submission package or creating the release tag.
+
+[Standalone handover review](STANDALONE_HANDOVER_REVIEW.md) · [Cleanup proposal](INTERNAL_RECORDS_PROPOSAL.md) · [User guide](USER_GUIDE.md) · [Maintenance guide](MAINTENANCE_GUIDE.md)

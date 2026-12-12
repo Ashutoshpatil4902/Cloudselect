@@ -72,3 +72,22 @@ history. Review the existing metadata with the contributors before release.
 A source ZIP created from the approved commit excludes Git metadata.
 
 [Contributors](../CONTRIBUTORS.md) · [AI usage](AI_USAGE_LOG.md) · [Release checklist](RELEASE_V2.0.0.md) · [Standalone installation](STANDALONE_INSTALLATION.md)
+
+## Final integration proposal
+
+Fresh branch heads matched the audited main and development baselines before
+handover integration. The standalone handover branch was two commits ahead of
+`development-v2` and was fast-forwarded unchanged. Its tip joins the nine topic
+branches in the table as a cleanup candidate once the final release and cleanup
+are separately approved. The final candidate retains all ten topic tips. The
+older local authentication workspace remains untouched. At the preparation
+check, GitHub reported no open pull requests, no protection on `main`, and
+no active rules returned for its head. Recheck those conditions at approval.
+
+Keep `main` as the default stable branch and `development-v2` for maintenance.
+Before deleting any candidate, recheck ancestry against both retained heads,
+open PRs and branch links. Keep SHA-pinned review references and refresh any
+branch-dependent installation links. Preserve history even when removing topic
+pointers. For future commits, contributors can use their GitHub-provided
+noreply addresses. Existing author records and visibility remain unchanged.
+[Private-record proposal](INTERNAL_RECORDS_PROPOSAL.md) · [Release procedure](RELEASE_V2.0.0.md#after-separate-main-merge-approval)

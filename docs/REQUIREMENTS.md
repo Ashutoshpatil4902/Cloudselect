@@ -31,6 +31,10 @@ Evidence must be reproducible. Identify illustrative fixtures as such and record
 - **Phase 9 final verification.** Conditionally accepted and integrated into `development-v2`. The planned feature scope is frozen. v1 checks, replay, artifact integrity and local usability checks are recorded. Official appendix alignment and presentation readiness remain open. [Verification](PHASE_09_VERIFICATION.md) · [Academic source material](PHASE_09_SUBMISSION.md) · [Independent review](PHASE_09_REVIEW.md)
 - **Later candidates.** Add immutable evaluation exports, catalog snapshots, explicit rank margins and uncertainty analysis, and saved comparisons or authentication if approved. Details and scope remain open. [Phase 1 audit](PHASE_01_REPOSITORY_AUDIT.md)
 
+The planned technical implementation is complete under documented conditional acceptance.
+Official academic compliance, target-machine verification, and release authorization
+remain open. [User guide](USER_GUIDE.md) · [Maintenance guide](MAINTENANCE_GUIDE.md)
+
 ## Phase 3 workload model
 
 | Field | Required for submission | Accepted values | Initial and preset default |

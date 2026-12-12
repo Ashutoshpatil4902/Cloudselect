@@ -204,3 +204,10 @@
 - **Why.** The remaining gates concern official academic traceability, evidence review, accessibility and presentation readiness.
 - **Why this approach.** A fast-forward retains the exact reviewed SHA. The documentation-only follow-up records the freeze and leaves release-candidate approval separate.
 - **Status.** Feature freeze active on `development-v2`. [Independent review](PHASE_09_REVIEW.md) · [Academic handoff checklist](NEXT_TASK.md)
+
+## D-028 · Preserve a private development backup and review main integration separately
+
+- **What.** Preserve complete history and tracked records privately while packaging a conventional standalone runtime. Leave tracked development records in Git until separate approval.
+- **Why.** Runtime independence, scientific reproducibility and academic disclosure have distinct requirements.
+- **Why this approach.** A verified Git bundle preserves ancestry and attribution. A filtered source ZIP excludes agent tooling. A draft main PR exposes the exact comparison for review without modifying main.
+- **Status.** Feature freeze active. [Internal-record proposal](INTERNAL_RECORDS_PROPOSAL.md)
