@@ -169,3 +169,16 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | Integrated hosted CI | Match the run's head SHA to the published revision. [Development workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Adevelopment-v2) |
 
 [Independent findings](PHASE_08_REVIEW.md)
+
+## Phase 9 verification
+
+| Check | Observed result |
+| --- | --- |
+| Complete suites | `python -m pytest -q -p no:cacheprovider` passed **252 tests** on Python 3.9.6 and **252 tests** on Python 3.12.16. `pip check` passed in both environments. |
+| New coverage | 31 checks cover Phase 8 export compatibility, nested and contradictory records, exact small input values, independent replay states, page/download parity, stale snapshots and privacy-safe recovery. |
+| Historical and academic verification | Reproduced the Phase 6 and 7 scenario outputs using the Phase 8 generator. All 18 regenerated artifacts matched SHA-256, including the three SVGs. Replayed all eight archived exports against the exact Phase 8 source and snapshots. |
+| HTTP and local rehearsal | Loopback Flask started with debug off. Verified main navigation routes, scenarios A–F, D's digest-bound attachment and replay, E's unresolved PCI DSS requirement, 409 mismatch and recalculation, the archived synthetic tie, and the offline artifacts. Actual presentation hardware and group rehearsal remain open. |
+| Browser and accessibility | In-app results rendered at 1280 and 390 CSS pixels. Verified route navigation, focus-visible during the first eight consecutive tabs, a keyboard-opened disclosure, long fractions, contained table overflow, semantic reading order and browser download. Standalone Chrome failed to launch. Wider focus traversal, cross-browser and actual screen-reader testing remain open. |
+| Static and hosted checks | JavaScript syntax, workflow lint and Git diff whitespace checks passed. The existing public-runner workflow covers the Phase 9 branch. [Branch workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Aphase-9%2Ffinal-verification) |
+
+[Pass, partial and blocked disposition](PHASE_09_VERIFICATION.md) · [Academic and presentation handoff](PHASE_09_SUBMISSION.md)

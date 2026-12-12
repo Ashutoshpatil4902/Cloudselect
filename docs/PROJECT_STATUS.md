@@ -13,7 +13,7 @@
 | Phase 6 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_06_REVIEW.md) |
 | Phase 7 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_07_REVIEW.md) |
 | Phase 8 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_08_REVIEW.md) |
-| Next proposed phase | Final system verification and academic submission readiness. Implementation awaits approval. |
+| Phase 9 | Final verification candidate awaiting independent review. Official academic handoff still has open gates. [Verification](PHASE_09_VERIFICATION.md) |
 | Infrastructure | Local development only. No cloud resources provisioned. |
 
 The approved baseline is a Flask/Jinja prototype with an independent Python decision engine and three illustrative VM alternatives. It already supports weighted scoring, budget and certification gates, preset scenarios, and explanations. The audit identified non-finite numeric inputs, workload notes in an edit URL, and an illustrative catalog without workload-based pricing. The earlier authentication patch is separate from this branch.
@@ -54,6 +54,12 @@ Phase 8 adds deterministic exports, reproducible academic artifacts, a local lat
 pilot, and an examination script. Approved Appendix A and B source documents are
 needed to verify appendix alignment. Browser rendering and assistive checks remain open.
 [Export format](PHASE_08_EXPORT.md) · [Traceability](PHASE_08_TRACEABILITY.md)
+
+Phase 9 strengthens v1 validation and recomputation, checks display-to-download revision
+consistency, and verifies the historical artifact checksums. Official appendix
+reconciliation, screen-reader and cross-browser checks, and rehearsal on the actual
+presentation setup remain open.
+[Academic source material](PHASE_09_SUBMISSION.md)
 
 ## Codex and ChatGPT handoff
 

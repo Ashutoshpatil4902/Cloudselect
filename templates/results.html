@@ -11,6 +11,7 @@
   {% endfor %}
 </form>
 <form id="export-evaluation" method="post" action="{{ url_for('export_evaluation') }}">
+  <input type="hidden" name="evaluation_digest" value="{{ evaluation_digest }}">
   {% for name, value in form.items() if name not in ("workload_notes", "scenario") %}
     <input type="hidden" name="{{ name }}" value="{{ value }}">
   {% endfor %}

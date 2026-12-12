@@ -159,9 +159,9 @@ def unique_object(pairs: list[tuple]) -> dict:
     return result
 
 
-def load_catalog(path: Path = CATALOG_FILE) -> dict:
-    with path.open(encoding="utf-8") as handle:
-        catalog = json.load(handle, object_pairs_hook=unique_object)
+def load_catalog(path: Path = CATALOG_FILE, *, content: bytes | None = None) -> dict:
+    snapshot = path.read_bytes() if content is None else content
+    catalog = json.loads(snapshot.decode("utf-8"), object_pairs_hook=unique_object)
     check_fields(catalog, "catalog", {"schema_version", "catalog_version", "comparison", "alternatives"})
     require(type(catalog["schema_version"]) is int and catalog["schema_version"] == 1,
             "catalog.schema_version", "unsupported schema version")

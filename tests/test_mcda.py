@@ -192,7 +192,7 @@ def test_live_evidence_has_cost_anchors_but_unresolved_criteria_and_certificatio
     (("0.01", "0.01"), b"Exact tie for first place"),
 ])
 def test_flask_renders_synthetic_supported_outcomes(monkeypatch, rates, heading):
-    monkeypatch.setattr("app.load_priced_alternatives", lambda: [synthetic("a", rates[0]), synthetic("b", rates[1])])
+    monkeypatch.setattr("app.load_priced_alternatives", lambda *_: [synthetic("a", rates[0]), synthetic("b", rates[1])])
     with app.test_client() as client:
         response = client.post("/results", data=FORM)
     assert response.status_code == 200 and heading in response.data
@@ -205,7 +205,7 @@ def test_flask_near_tie_shows_exact_order_and_comparison_scope(monkeypatch):
             "weight_performance": "25", "weight_ease": "25"}
     high, low = synthetic("z", "0.01"), synthetic("a", "0.01")
     low["criterion_evidence"]["security"]["disk_encryption"][0]["met"] = False
-    monkeypatch.setattr("app.load_priced_alternatives", lambda: [low, high])
+    monkeypatch.setattr("app.load_priced_alternatives", lambda *_: [low, high])
     with app.test_client() as client:
         response = client.post("/results", data=form)
     assert response.status_code == 200
