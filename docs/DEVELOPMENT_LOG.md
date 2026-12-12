@@ -152,3 +152,13 @@ method, pricing data and alternatives remain in use. The examination script and
 requirements matrix list open accessibility and appendix evidence. Independent review
 is pending.
 [Export](PHASE_08_EXPORT.md) · [Evidence](PHASE_08_EVIDENCE.md) · [Demo](PHASE_08_DEMO.md)
+
+### Phase 8 integration
+
+The user approved integrating the independently reviewed
+`7e3fe743550966ba87095e15a409dc965247993b` into `development-v2`. The branch advanced
+by fast-forward from `9e64b9ac67051de1e5c7b9465c86072c8107b914`, preserving the reviewed
+implementation. Both local Python environments passed all 221 tests. The follow-up
+commit records conditional acceptance, open verification and evidence, and proposed
+Phase 9 acceptance criteria.
+[Independent review](PHASE_08_REVIEW.md) · [Verification](TEST_RESULTS.md#phase-8-integration-verification)

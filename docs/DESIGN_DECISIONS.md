@@ -183,3 +183,10 @@
 - **Why.** A claim should trace to a dated snapshot, a test or a recorded measurement.
 - **Why this approach.** The artifact script preserves the distinction between historical regression, provider catalog calculations, synthetic fixtures, and measurements from the local machine.
 - **Status.** Implemented for independent review. [Evaluation evidence](PHASE_08_EVIDENCE.md)
+
+## D-025 · Integrate reviewed Phase 8 and define final verification
+
+- **What.** Preserve the reviewed implementation and document its conditional acceptance and Phase 9 criteria.
+- **Why.** The current export and evidence artifacts support reproducibility. Full result verification, usability and official appendix traceability still need evidence.
+- **Why this approach.** A fast-forward retains the exact reviewed SHA. A documentation-only follow-up makes deferred checks traceable and preserves the reviewed behavior.
+- **Status.** Phase 8 integrated into `development-v2`. Phase 9 remains proposed. [Independent review](PHASE_08_REVIEW.md) · [Proposed criteria](NEXT_TASK.md)

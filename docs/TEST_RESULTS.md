@@ -158,3 +158,14 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | Hosted CI configuration | Existing standard public runners cover `phase-8/**`. Workflow lint and diff whitespace checks passed. Match the hosted run to the published SHA. [Branch workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Aphase-8%2Freproducibility-evidence) |
 
 [Evidence](PHASE_08_EVIDENCE.md) · [Export format](PHASE_08_EXPORT.md) · [Traceability](PHASE_08_TRACEABILITY.md)
+
+## Phase 8 integration verification
+
+| Check | Observed result |
+| --- | --- |
+| Reviewed hosted CI | GitHub reported success at `7e3fe743550966ba87095e15a409dc965247993b`. [Reviewed run](https://github.com/Ashutoshpatil4902/Cloudselect/actions/runs/48934199619) |
+| Full suite after fast-forward | `python -m pytest -q -p no:cacheprovider` passed **221 tests** on Python 3.9.6 (0.92 seconds) and **221 tests** on Python 3.12.16 (0.53 seconds). |
+| Scope and limits | The integration follow-up changes documentation only. This check reran the automated suite. Full nested validation, export/display parity, independent evidence reproduction and rendered and assistive usability verification remain open. |
+| Integrated hosted CI | Match the run's head SHA to the published revision. [Development workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Adevelopment-v2) |
+
+[Independent findings](PHASE_08_REVIEW.md)
