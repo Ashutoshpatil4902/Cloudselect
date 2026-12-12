@@ -128,10 +128,10 @@ sensitivity describes a single weight varying at a time.
 
 ## Academic project team
 
-The proposed academic roster comprises **Akhil Nair**, **Ashutosh Rajendra
-Patil**, **Sathyamurthi Karthikeyan**, and **Tania Girish**. The official roster
-and individual responsibilities await team confirmation. The [contributor
-record](CONTRIBUTORS.md) identifies verified Git authorship and preserves
-attribution and academic disclosures.
+The proposed academic roster comprises [**Akhil Nair**](https://github.com/ascknair),
+**Ashutosh Rajendra Patil**, **Sathyamurthi Karthikeyan**, and **Tania Girish**.
+The official roster and responsibilities outside the repository await team
+confirmation. The [contributor record](CONTRIBUTORS.md) documents verified
+contributions and academic disclosures.
 
 [User guide](docs/USER_GUIDE.md) · [Maintenance guide](docs/MAINTENANCE_GUIDE.md) · [Release checklist](docs/RELEASE_V2.0.0.md) · [Verification](docs/TEST_RESULTS.md)
