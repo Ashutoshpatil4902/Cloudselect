@@ -1,9 +1,8 @@
 # CloudSelect maintenance guide
 
 Use Python 3.12, Git, an ordinary editor and the [installation commands](../README.md#install-and-run).
-The Flask service is independent of AI tools. Its frozen application scope
-permits targeted defect fixes, verification improvements and documentation
-corrections, each separately reviewable.
+The feature freeze allows targeted defect fixes, verification improvements,
+and documentation corrections, each separately reviewable.
 
 ## Architecture and routes
 

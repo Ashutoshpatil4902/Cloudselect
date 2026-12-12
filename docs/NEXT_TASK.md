@@ -27,10 +27,13 @@ For the release PR, branch review and standalone package, use the [repository ha
 ## Technical closure sequence
 
 - [x] Confirm the repository owner merged PR #2 and the reviewed development revision is reachable from `main`. [Post-merge verification](TEST_RESULTS.md#post-merge-verification)
-- [ ] Obtain approval to integrate the documentation corrections and fast-forward `development-v2` to the approved resulting `main` revision. Obtain separate approval for branch pointer deletion or repository metadata changes. Resolve exact-revision hosted CI coverage before release.
-- [ ] Review the private backup and separately approve any tracked internal-record cleanup after institutional disclosure requirements are known.
+- [x] Integrate the contributor documentation corrections through [PR #3](https://github.com/Ashutoshpatil4902/Cloudselect/pull/3) and retain only the two maintenance branches.
+- [ ] Independently review the internal tooling cleanup before integrating it into
+  `main`. Confirm the university's disclosure requirements and prepare the AI
+  Usage Declaration Form from the
+  [verified private development records](INTERNAL_RECORDS_PROPOSAL.md).
 - [ ] Obtain the approved Appendix A proposal and Appendix B final report requirements. Reconcile them against the recorded evidence before claiming submission readiness.
 - [ ] Prepare the final report and Appendix C presentation. Verify the presentation computer, complete available browser and accessibility testing, and rehearse the timed group presentation including the offline fallback.
 - [ ] Obtain final academic release approval before preparing the university submission package or creating the release tag.
 
-[Standalone handover review](STANDALONE_HANDOVER_REVIEW.md) · [Cleanup proposal](INTERNAL_RECORDS_PROPOSAL.md) · [User guide](USER_GUIDE.md) · [Maintenance guide](MAINTENANCE_GUIDE.md)
+[Standalone handover review](STANDALONE_HANDOVER_REVIEW.md) · [Private development records](INTERNAL_RECORDS_PROPOSAL.md) · [User guide](USER_GUIDE.md) · [Maintenance guide](MAINTENANCE_GUIDE.md)
