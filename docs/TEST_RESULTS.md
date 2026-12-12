@@ -144,3 +144,17 @@ See the [independent review](PHASE_02_REVIEW.md) for all acceptance findings.
 | Integrated hosted CI | Match the run's head SHA to the published revision. [Development workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Adevelopment-v2) |
 
 [Independent findings](PHASE_07_REVIEW.md)
+
+## Phase 8 verification
+
+| Check | Observed result |
+| --- | --- |
+| Complete suites | `python -m pytest -q -p no:cacheprovider` passed **221 tests** on Python 3.9.6 and **221 tests** on Python 3.12.16. |
+| Export | Tests cover deterministic bytes, order, exact values, ties and interval closure, unresolved cost, conflicting criterion evidence, attachment headers, version validation, generic errors and removal of notes and derived identifiers. |
+| Academic reproduction | Archived both accepted implementations and compared all their scenarios with the new implementation. The generator regenerated canonical records, CSVs and three SVGs byte-for-byte twice with the same renderer. The local timing dataset is a measured artifact and is excluded from deterministic regeneration. |
+| Local HTTP and semantic DOM | Flask on `127.0.0.1:5088` served home, evaluation, comparison, A–F results and the stylesheet. The export returned a JSON attachment by POST, 400 for malformed private input without reflecting it, and 405 for GET. Checked navigation targets, viewport metadata, form labels, captioned stability tables, scoped headers and native disclosure markup. |
+| Browser and accessibility | The in-app browser connection failed and local headless Chrome exited with code 134. Rendered desktop/mobile layout, long-result overflow, live navigation and download behavior, keyboard focus order and visibility, disclosure activation, and screen-reader reading order remain unverified in Phase 8. HTTP and semantic DOM checks are recorded independently. |
+| Local pilot | Three 30-second windows produced 4,500 successful localhost exports with zero recorded errors. The evidence package documents units, schedule lag, raw samples and limitations. [Local observations](PHASE_08_EVIDENCE.md#zero-cost-local-latency-pilot) |
+| Hosted CI configuration | Existing standard public runners cover `phase-8/**`. Workflow lint and diff whitespace checks passed. Match the hosted run to the published SHA. [Branch workflow history](https://github.com/Ashutoshpatil4902/Cloudselect/actions?query=branch%3Aphase-8%2Freproducibility-evidence) |
+
+[Evidence](PHASE_08_EVIDENCE.md) · [Export format](PHASE_08_EXPORT.md) · [Traceability](PHASE_08_TRACEABILITY.md)

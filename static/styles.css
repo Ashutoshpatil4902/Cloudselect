@@ -196,6 +196,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .btn.ghost[hidden] { display: none; }
 
 /* Page heads */
+.result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .page-head { display: grid; gap: 14px; margin-bottom: 28px; }
 .back { color: var(--muted); text-decoration: none; font-weight: 500; width: fit-content; }
 button.back { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }

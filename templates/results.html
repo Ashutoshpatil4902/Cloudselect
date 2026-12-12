@@ -10,8 +10,16 @@
     <input type="hidden" name="{{ name }}" value="{{ value }}">
   {% endfor %}
 </form>
+<form id="export-evaluation" method="post" action="{{ url_for('export_evaluation') }}">
+  {% for name, value in form.items() if name not in ("workload_notes", "scenario") %}
+    <input type="hidden" name="{{ name }}" value="{{ value }}">
+  {% endfor %}
+</form>
 <div class="page-head">
-  <button class="back" type="submit" form="edit-requirements">Edit requirements</button>
+  <div class="result-actions">
+    <button class="back" type="submit" form="edit-requirements">Edit requirements</button>
+    <button class="btn ghost" type="submit" form="export-evaluation">Download evaluation JSON</button>
+  </div>
   <h1>{% if scenario_meta %}{{ scenario_meta.label.split('. ', 1)[1] }}{% else %}Your results{% endif %}</h1>
   {% if scenario_meta and scenario_meta.budget_basis %}<p class="hint">Scenario assumptions. {{ scenario_meta.budget_basis }}</p>{% endif %}
   <dl class="facts">

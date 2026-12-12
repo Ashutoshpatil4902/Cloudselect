@@ -12,7 +12,8 @@
 | Phase 5 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_05_REVIEW.md) |
 | Phase 6 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_06_REVIEW.md) |
 | Phase 7 | Conditionally accepted as an intermediate milestone and integrated into `development-v2`. [Independent review](PHASE_07_REVIEW.md) |
-| Next proposed phase | Evaluation reproducibility and academic evidence handoff. Implementation awaits approval. |
+| Phase 8 | Implemented on the dedicated review branch. Independent review is pending. [Evaluation evidence](PHASE_08_EVIDENCE.md) |
+| Next proposed phase | Final system verification and academic submission readiness. Implementation awaits approval. |
 | Infrastructure | Local development only. No cloud resources provisioned. |
 
 The approved baseline is a Flask/Jinja prototype with an independent Python decision engine and three illustrative VM alternatives. It already supports weighted scoring, budget and certification gates, preset scenarios, and explanations. The audit identified non-finite numeric inputs, workload notes in an edit URL, and an illustrative catalog without workload-based pricing. The earlier authentication patch is separate from this branch.
@@ -48,6 +49,11 @@ and three distinct modeled workloads. No non-cost observations qualifying for li
 were added. Browser keyboard and semantic checks passed in the in-app browser. Full
 visual, cross-browser and screen-reader verification remain open.
 [Scenario results](PHASE_07_SCENARIOS.md) · [Evidence plan](PHASE_07_EVIDENCE_METHOD.md)
+
+Phase 8 adds deterministic exports, reproducible academic artifacts, a local latency
+pilot, and an examination script. Approved Appendix A and B source documents are
+needed to verify appendix alignment. Browser rendering and assistive checks remain open.
+[Export format](PHASE_08_EXPORT.md) · [Traceability](PHASE_08_TRACEABILITY.md)
 
 ## Codex and ChatGPT handoff
 

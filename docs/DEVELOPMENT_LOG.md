@@ -141,3 +141,14 @@ implementation. Both local Python environments passed all 213 tests. The follow-
 commit records the conditional acceptance, remaining verification and evidence gaps,
 and proposed Phase 8 criteria.
 [Independent review](PHASE_07_REVIEW.md) · [Verification](TEST_RESULTS.md#phase-7-integration-verification)
+
+## Phase 8 · Evaluation reproducibility and academic evidence
+
+Implemented on `phase-8/reproducibility-evidence` from integrated Phase 7 revision
+`9e64b9ac67051de1e5c7b9465c86072c8107b914`. The branch exports canonical notes-free
+decision records, reproduces the accepted scenarios, generates report artifacts,
+and records the zero-cost local measurement pilot. The accepted engine, sensitivity
+method, pricing data and alternatives remain in use. The examination script and
+requirements matrix list open accessibility and appendix evidence. Independent review
+is pending.
+[Export](PHASE_08_EXPORT.md) · [Evidence](PHASE_08_EVIDENCE.md) · [Demo](PHASE_08_DEMO.md)

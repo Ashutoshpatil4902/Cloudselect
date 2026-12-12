@@ -2,11 +2,12 @@ from __future__ import annotations
 
 import os
 
-from flask import Flask, redirect, render_template, request, url_for
+from flask import Flask, Response, redirect, render_template, request, url_for
 
 from dss.catalog import load_catalog, load_evidence_alternatives
 from dss.data import CERTIFICATION_OPTIONS, CRITERIA, DEFAULT_WEIGHTS
 from dss.engine import run_decision
+from dss.export import canonical_json, evaluation_record
 from dss.scenarios import ALL_SCENARIOS, SCENARIOS, WORKLOAD_SCENARIOS, run_all_scenarios
 from dss.sensitivity import analyze_weights
 from dss.cost_sensitivity import allowance_study, candidate_set_study
@@ -79,6 +80,24 @@ def results():
         # Re-render the form with the user's input intact instead of losing it.
         return render_requirements(form, error=str(error), status=400)
     return render_results(form, alternatives, decision)
+
+
+@app.post("/evaluation/export")
+def export_evaluation():
+    form = form_from_request()
+    form.pop("workload_notes")
+    form.pop("scenario")
+    try:
+        decision = run_decision(form, load_priced_alternatives())
+        content = canonical_json(evaluation_record(decision))
+    except ValueError:
+        return Response("Invalid evaluation inputs. Check the workload and weights.", status=400,
+                        mimetype="text/plain", headers={"Cache-Control": "no-store"})
+    return Response(content, mimetype="application/json", headers={
+        "Content-Disposition": 'attachment; filename="cloudselect-evaluation-v1.json"',
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+    })
 
 
 @app.route("/scenario/<key>")
