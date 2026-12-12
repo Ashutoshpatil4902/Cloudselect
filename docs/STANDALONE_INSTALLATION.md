@@ -25,12 +25,19 @@ Python versions with the checksum. On Linux, `sha256sum` can replace `shasum`.
 On Windows, use `Get-FileHash CloudSelect-v2.0.0.zip -Algorithm SHA256` in
 PowerShell and compare the reported hex digest. Extract and test a clean copy
 before distributing it. The archive excludes the `.git` database, untracked
-files, machines' virtual environments and private local configuration.
+files, virtual environments, caches and private local configuration.
+Git export attributes also omit the repository's agent and CI tooling.
+Academic evidence and AI usage disclosures remain included. Use `unzip -Z1` to
+review the file list, scan the clean extraction and confirm exported sample
+records contain no private workload notes before distributing the ZIP.
 
 ## Install from the extracted folder
 
-Use Python 3.12. The frozen development baseline also passed tests on Python
-3.9.6. Open a shell in the extracted `CloudSelect-v2.0.0` folder. Separate
+Use Python 3.12 for a standalone installation. The extracted ZIP and offline
+wheelhouse were exercised on macOS arm64 with Python 3.12.16. Hosted CI exercises
+the repository suite on Ubuntu 24.04 with Python 3.12. Python 3.9.6 passed the
+frozen baseline suite locally. Windows installation commands are supplied for
+convenience and still need validation on the target machine. Open a shell in the extracted `CloudSelect-v2.0.0` folder. Separate
 commands below are supplied for macOS/Linux and for Windows PowerShell.
 
 ```sh
@@ -61,13 +68,30 @@ unused local port. No cloud account, database or API credentials are required.
 
 Install dependencies in advance. For a disconnected presentation computer,
 download a wheelhouse on a connected machine using matching OS, architecture
-and Python before transferring it. Keep the wheelhouse separate from the source
-ZIP and verify installation without network access.
+and Python before transferring it. Use a fresh directory per platform and Python
+version. Keep the wheelhouse separate from the source ZIP.
+
+On the connected preparation machine:
 
 ```sh
 python -m pip download --only-binary=:all: -r requirements.txt -d wheelhouse
-python -m pip install --no-index --find-links=wheelhouse -r requirements.txt
 ```
+
+Transfer the source ZIP and wheelhouse to the target. Extract the ZIP, put the
+wheelhouse alongside `requirements.txt`, and activate a fresh virtual environment
+using the installation steps above. On Windows, use the venv's
+`.\.venv\Scripts\python.exe` in place of `python`. Install and check without
+contacting a package index:
+
+```sh
+python -m pip install --no-index --find-links=wheelhouse -r requirements.txt
+python -m pip check
+python -m pytest -q
+```
+
+Rehearse startup and the scenario D download on the actual machine while
+disconnected. If the wheel download reports an unavailable binary, prepare the
+wheelhouse on a matching supported environment before the handoff.
 
 The decision engine loads its evidence locally. The UI can request Google Fonts
 when online and uses fallback fonts without that connection. The saved JSON,
