@@ -17,7 +17,7 @@
 | Feature freeze | Active. Targeted fixes, verification improvements and documentation corrections remain separately reviewable. [Academic handoff checklist](NEXT_TASK.md) |
 | Standalone handover | Reviewed packaging and software integrated into the default branch by the repository owner in [PR #2](https://github.com/Ashutoshpatil4902/Cloudselect/pull/2). Planned application work remains frozen. [Handover review](STANDALONE_HANDOVER_REVIEW.md) |
 | Published software | [Merged main revision](https://github.com/Ashutoshpatil4902/Cloudselect/commit/5c6eb7aeb268df83ce2a1c053bc75c2a5707e59e) has the same tree as the [reviewed development revision](https://github.com/Ashutoshpatil4902/Cloudselect/commit/3e2be1baa46208189ce3fb35dd68a386511eec79). All 252 tests passed from a default-branch clone and the standalone ZIP. [Post-merge verification](TEST_RESULTS.md#post-merge-verification) |
-| Repository closeout | Documentation corrections await integration approval. Branch cleanup, settings, and optional tracked-file removal require separate approval. [Handover](REPOSITORY_HANDOVER.md#post-merge-branch-audit) |
+| Repository closeout | The remote retains `main` and `development-v2`. The internal tooling cleanup is ready for independent review on `development-v2`. [Private development records](INTERNAL_RECORDS_PROPOSAL.md) |
 | Infrastructure | Local development only. No cloud resources provisioned. |
 
 The approved baseline is a Flask/Jinja prototype with an independent Python decision engine and three illustrative VM alternatives. It already supports weighted scoring, budget and certification gates, preset scenarios, and explanations. The audit identified non-finite numeric inputs, workload notes in an edit URL, and an illustrative catalog without workload-based pricing. The earlier authentication patch is separate from this branch.
@@ -65,6 +65,11 @@ reconciliation, screen-reader and cross-browser checks, and rehearsal on the act
 presentation setup remain open.
 [Academic source material](PHASE_09_SUBMISSION.md)
 
-## Codex and ChatGPT handoff
+## Maintenance and academic handoff
 
-Use the [development branch](https://github.com/Ashutoshpatil4902/Cloudselect/tree/development-v2) and its published commit SHA to open the same revision in Codex and the ChatGPT GEUE Decision Support System project. Review [requirements](REQUIREMENTS.md), [design decisions](DESIGN_DECISIONS.md), [test results](TEST_RESULTS.md), and [the proposed next task](NEXT_TASK.md). Use [the development log](DEVELOPMENT_LOG.md) and [AI usage log](AI_USAGE_LOG.md) to trace how the revision was prepared. Repository documents are the shared record. Chats and private Pages can supply context for authorized readers.
+Use the [maintenance guide](MAINTENANCE_GUIDE.md) for local setup, regression
+testing, and release verification. The [development log](DEVELOPMENT_LOG.md),
+[design decisions](DESIGN_DECISIONS.md), and [test results](TEST_RESULTS.md)
+record the work and evidence. The [academic handoff checklist](NEXT_TASK.md)
+tracks submission work, including the separate AI Usage Declaration Form.
+[AI assistance and academic disclosure](../CONTRIBUTORS.md#ai-assistance-and-academic-disclosure)

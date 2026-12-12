@@ -132,6 +132,6 @@ The proposed academic roster comprises [**Akhil Nair**](https://github.com/asckn
 **Ashutosh Rajendra Patil**, **Sathyamurthi Karthikeyan**, and **Tania Girish**.
 The official roster and responsibilities outside the repository await team
 confirmation. The [contributor record](CONTRIBUTORS.md) documents verified
-contributions and academic disclosures.
+contributions and [discloses AI assistance](CONTRIBUTORS.md#ai-assistance-and-academic-disclosure).
 
 [User guide](docs/USER_GUIDE.md) · [Maintenance guide](docs/MAINTENANCE_GUIDE.md) · [Release checklist](docs/RELEASE_V2.0.0.md) · [Verification](docs/TEST_RESULTS.md)

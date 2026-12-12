@@ -26,8 +26,10 @@ On Windows, use `Get-FileHash CloudSelect-v2.0.0.zip -Algorithm SHA256` in
 PowerShell and compare the reported hex digest. Extract and test a clean copy
 before distributing it. The archive excludes the `.git` database, untracked
 files, virtual environments, caches and private local configuration.
-Git export attributes also omit the repository's agent and CI tooling.
-Academic evidence and AI usage disclosures remain included. Use `unzip -Z1` to
+Git export attributes also omit the repository's CI tooling.
+Academic evidence and the public [AI assistance disclosure](../CONTRIBUTORS.md#ai-assistance-and-academic-disclosure)
+remain included. The detailed development log of AI assistance is held privately
+for the separate university declaration. Use `unzip -Z1` to
 review the file list, scan the clean extraction and confirm exported sample
 records contain no private workload notes before distributing the ZIP.
 

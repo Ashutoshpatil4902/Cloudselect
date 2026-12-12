@@ -71,7 +71,7 @@ the audit cannot confirm that there is no personal information in public Git
 history. Review the existing metadata with the contributors before release.
 A source ZIP created from the approved commit excludes Git metadata.
 
-[Contributors](../CONTRIBUTORS.md) · [AI usage](AI_USAGE_LOG.md) · [Release checklist](RELEASE_V2.0.0.md) · [Standalone installation](STANDALONE_INSTALLATION.md)
+[Contributors](../CONTRIBUTORS.md) · [AI assistance and academic disclosure](../CONTRIBUTORS.md#ai-assistance-and-academic-disclosure) · [Release checklist](RELEASE_V2.0.0.md) · [Standalone installation](STANDALONE_INSTALLATION.md)
 
 ## Historical preparation for PR #2
 
@@ -90,7 +90,7 @@ open PRs and branch links. Keep SHA-pinned review references and refresh any
 branch-dependent installation links. Preserve history even when removing topic
 pointers. For future commits, contributors can use their GitHub-provided
 noreply addresses. Existing author records and visibility remain unchanged.
-[Private-record proposal](INTERNAL_RECORDS_PROPOSAL.md) · [Release procedure](RELEASE_V2.0.0.md#post-merge-documentation-and-branch-synchronization)
+[Private development records](INTERNAL_RECORDS_PROPOSAL.md) · [Release procedure](RELEASE_V2.0.0.md#post-merge-documentation-and-branch-synchronization)
 
 ## Post-merge branch audit
 
