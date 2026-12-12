@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Evaluation changed | CloudSelect{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Evaluation changed</h1>
+  <p role="status">The evaluation or its software or evidence snapshots changed. Review fresh results before downloading.</p>
+  <form method="post" action="{{ url_for('results') }}">
+    {% for name, value in form.items() %}
+      <input type="hidden" name="{{ name }}" value="{{ value }}">
+    {% endfor %}
+    <button class="btn primary" type="submit">Recalculate and review</button>
+  </form>
+</section>
+{% endblock %}

@@ -4,93 +4,211 @@
   {%- if item.id.startswith('aws') %}p-aws{% elif item.id.startswith('azure') %}p-azure{% else %}p-gcp{% endif -%}
 {%- endmacro %}
 {% block content %}
+{% set workload = decision.inputs.workload %}
+<form id="edit-requirements" method="post" action="{{ url_for('home') }}">
+  {% for name, value in form.items() %}
+    <input type="hidden" name="{{ name }}" value="{{ value }}">
+  {% endfor %}
+</form>
+<form id="export-evaluation" method="post" action="{{ url_for('export_evaluation') }}">
+  <input type="hidden" name="evaluation_digest" value="{{ evaluation_digest }}">
+  {% for name, value in form.items() if name not in ("workload_notes", "scenario") %}
+    <input type="hidden" name="{{ name }}" value="{{ value }}">
+  {% endfor %}
+</form>
 <div class="page-head">
-  <a class="back" href="{{ url_for('home', **form) }}">Edit requirements</a>
-  <h1>{% if scenario_meta %}{{ scenario_meta.label.split('. ', 1)[1] }}{% else %}Your ranking{% endif %}</h1>
+  <div class="result-actions">
+    <button class="back" type="submit" form="edit-requirements">Edit requirements</button>
+    <button class="btn ghost" type="submit" form="export-evaluation">Download evaluation JSON</button>
+  </div>
+  <h1>{% if scenario_meta %}{{ scenario_meta.label.split('. ', 1)[1] }}{% else %}Your results{% endif %}</h1>
+  {% if scenario_meta and scenario_meta.budget_basis %}<p class="hint">Scenario assumptions. {{ scenario_meta.budget_basis }}</p>{% endif %}
   <dl class="facts">
     <div><dt>Budget</dt><dd>{% if decision.inputs.max_budget %}${{ "%.2f"|format(decision.inputs.max_budget) }} / month{% else %}No cap{% endif %}</dd></div>
     <div><dt>Certification</dt><dd>{{ decision.inputs.required_certification or "Not required" }}</dd></div>
-    {% if decision.inputs.workload_notes %}<div class="wide"><dt>Workload</dt><dd>{{ decision.inputs.workload_notes }}</dd></div>{% endif %}
+    <div><dt>Minimum vCPU</dt><dd>{{ workload.min_vcpu }}</dd></div>
+    <div><dt>Minimum RAM</dt><dd>{{ workload.min_ram_gib }} GiB</dd></div>
+    <div><dt>Storage capacity</dt><dd>{{ workload.storage_capacity }} {{ workload.storage_unit }}</dd></div>
+    <div><dt>Monthly outbound traffic</dt><dd>{{ workload.outbound_traffic }} {{ workload.traffic_unit }}</dd></div>
+    <div><dt>Monthly runtime</dt><dd>{{ workload.monthly_runtime }} hours</dd></div>
+    {% if workload.notes %}<div class="wide"><dt>Workload notes</dt><dd>{{ workload.notes }}</dd></div>{% endif %}
   </dl>
 </div>
 
-{% if decision.winner %}
+{% if decision.outcome == "confirmed" %}
   <section class="verdict">
     <div>
-      <p class="verdict-label">Best match for these weights</p>
+      <p class="verdict-label">Confirmed recommendation</p>
       <h2><span class="dot {{ provider_class(decision.winner) }}"></span>{{ decision.winner.name }}</h2>
-      <p class="hint">${{ "%.2f"|format(decision.winner.monthly_cost_usd) }} / month in {{ decision.winner.region }}. A better fit for the weights and data you chose, not an objective quality guarantee.</p>
+      <p class="hint">Best-ranked supported candidate for this workload and evidence. Meets the requested hard rules and has evidence for every positively weighted criterion. Unranked candidates have no comparable overall score.</p>
     </div>
-    <p class="verdict-score"><strong>{{ "%.2f"|format(decision.winner.total) }}</strong><span>out of 5</span></p>
+    <p class="verdict-score"><strong>{{ decision.winner.total_display }}</strong><span>out of 5</span></p>
+  </section>
+{% elif decision.outcome == "tie" %}
+  <section class="verdict">
+    <div>
+      <p class="verdict-label">Confirmed candidates</p>
+      <h2>Exact tie for first place</h2>
+      <p>{{ decision.recommendations | map(attribute="name") | join(", ") }}</p>
+      <p class="hint">These are the best-ranked supported candidates. Unranked candidates have no comparable overall score.</p>
+    </div>
+    <p class="verdict-score"><strong>{{ decision.recommendations[0].total_display }}</strong><span>out of 5 each</span></p>
   </section>
 {% else %}
   <section class="verdict empty">
     <div>
+      {% if decision.outcome == "excluded" %}
       <h2>No alternative meets your hard rules</h2>
-      <p>Every option breaks the budget or certification requirement. Raise the budget or choose a different certification to get a ranking.</p>
+      <p>Review the documented failures before adjusting the requirements.</p>
+      {% else %}
+      <h2>No defensible recommendation</h2>
+      <p>Provisional candidates have unresolved requirements or missing scoring evidence.</p>
+      {% endif %}
     </div>
-    <a class="btn primary" href="{{ url_for('home', **form) }}">Adjust requirements</a>
+    {% if decision.outcome == "excluded" %}<button class="btn primary" type="submit" form="edit-requirements">Adjust requirements</button>{% endif %}
   </section>
 {% endif %}
 
 <section class="panel">
-  <div class="section-head">
-    <h2>How each option scores</h2>
-    <ul class="legend" aria-label="Criteria colours">
-      {% for key, label in criteria %}
-        <li><span class="swatch c-{{ key }}"></span>{{ label }} <span class="muted">{{ (decision.weight_fractions[key] * 100) | round(0) | int }}%</span></li>
-      {% endfor %}
-    </ul>
-  </div>
-  <ol class="bars">
+  <h2>Decision outcome</h2>
+  <p class="hint">Only confirmed candidates receive a rank. Exact scores can differ even when the displayed scores match.</p>
+  <ul class="bars">
     {% for item in decision.results %}
-      <li class="bar-row {% if not item.eligible %}is-out{% endif %}">
+      <li class="bar-row {% if item.status == "excluded" %}is-out{% endif %}">
         <div class="bar-name">
-          <span class="rank">{{ item.rank or "–" }}</span>
+          <span class="rank" aria-label="{{ ('Rank ' ~ item.rank) if item.rank else 'Unranked' }}">{{ item.rank or "–" }}</span>
           <span><span class="dot {{ provider_class(item) }}"></span>{{ item.name }}</span>
         </div>
-        {% if item.eligible %}
-          <div class="bar-track" role="img" aria-label="{{ item.name }} scores {{ '%.2f'|format(item.total) }} out of 5">
+        {% if item.status == "confirmed" %}
+          <div class="bar-track" role="img" aria-label="Score {{ item.total_display }} out of 5">
             {% for c in item.contributions %}
-              <span class="seg c-{{ c.key }}" style="width: {{ c.contribution / 5 * 100 }}%" title="{{ c.label }}: {{ c.rating }}/5 × {{ c.weight_percent }}% = {{ c.contribution }}"></span>
+              <span class="seg c-{{ c.key }}" style="width: {{ (c.contribution * 20) | float }}%" title="{{ c.label }}: {{ c.display }}"></span>
             {% endfor %}
           </div>
-          <span class="bar-value">{{ "%.2f"|format(item.total) }}</span>
+          <span class="bar-value">{{ item.total_display }}<small class="exact-score">Exact {{ item.total }}</small></span>
+        {% elif item.status == "provisional" %}
+          <div>{% for reason in item.provisional_reasons %}<p>{{ reason }}</p>{% endfor %}</div>
+          <span class="bar-value muted">Provisional candidate</span>
         {% else %}
-          <div class="bar-out">
-            {% for failure in item.failures %}<p>{{ failure }}</p>{% endfor %}
-          </div>
+          <div class="bar-out">{% for failure in item.failures %}<p>{{ failure }}</p>{% endfor %}</div>
           <span class="bar-value muted">Excluded</span>
         {% endif %}
       </li>
     {% endfor %}
-  </ol>
-  <div class="scale" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+  </ul>
 </section>
 
+{% set scope = decision.results | map(attribute="cost_estimate") | reject("none") | first %}
+{% if scope is defined %}
 <section class="panel">
-  <h2>Why each option got its score</h2>
-  <p class="hint">Contribution = weight × rating. The contributions add up to the total.</p>
+  <h2>Monthly cost breakdown</h2>
+  <p class="hint">Catalog {{ scope.catalog_version }} · Pricing {{ scope.pricing_version }} · {{ scope.destination }}.
+    Scoped USD estimates can differ from actual invoices. Totals and subtotals are rounded once to cents.</p>
+  {% for item in decision.results %}
+    {% set cost = item.cost_estimate %}
+    {% if cost %}
+    <details class="explain" {% if loop.first %}open{% endif %}>
+      <summary>
+        <span>{{ item.name }}</span>
+        <span class="muted">
+          {% if cost.complete %}USD {{ cost.total }} estimated
+          {% elif cost.partial_subtotal is not none %}USD {{ cost.partial_subtotal }} partial subtotal
+          {% else %}No priced line items{% endif %}
+        </span>
+      </summary>
+      <p class="hint">{{ cost.conditions }}</p>
+      {% if not cost.complete %}<p class="hint">Monthly total unavailable. A partial subtotal cannot confirm budget eligibility.</p>{% endif %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Component</th><th scope="col">Billable quantity</th><th scope="col">Rate</th><th scope="col">Amount (USD)</th><th scope="col">Evidence and assumptions</th></tr></thead>
+          <tbody>
+            {% for line in cost.lines %}
+            <tr>
+              <th scope="row">{{ line.component }}</th>
+              <td>{{ line.quantity if line.quantity is not none else "Unavailable" }} {{ line.quantity_unit }}</td>
+              <td>{{ line.rate if line.rate is not none else "–" }} {{ line.rate_unit or "" }}</td>
+              <td>{% if line.amount is not none %}{{ line.rounded_amount }}{% else %}Unavailable{% endif %}</td>
+              <td class="note">{{ line.assumptions }}
+                {% if line.source %}<br><a href="{{ line.source.url }}">{{ line.source.scope }}</a> · accessed {{ line.source.accessed_on }}{% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    {% endif %}
+  {% endfor %}
+  <h3>Excluded from this scope</h3>
+  <ul class="plain">{% for exclusion in scope.exclusions %}<li>{{ exclusion }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+<section class="panel">
+  <h2>Criterion evidence</h2>
+  <p class="hint">Contribution = normalized weight × rating. Partial evidence can be inspected without an overall score.</p>
   {% for item in decision.results %}
     <details class="explain" {% if loop.first %}open{% endif %}>
       <summary>
         <span><span class="dot {{ provider_class(item) }}"></span>{{ item.name }}</span>
-        <span class="muted">{% if item.eligible %}{{ "%.2f"|format(item.total) }} / 5{% else %}Excluded{% endif %}</span>
+        <span class="muted">{% if item.total_display is not none %}{{ item.total_display }} / 5{% else %}{{ item.status | capitalize }}{% endif %}</span>
       </summary>
+      {% if item.status == "confirmed" %}
+        <p>Rank {{ item.rank }}. Every mandatory rule and every criterion with positive weight has sufficient evidence.</p>
+      {% elif item.status == "excluded" %}
+        <p>A documented hard-rule failure excludes this alternative even when other requirements remain unresolved.</p>
+      {% else %}
+        <p>This candidate remains unranked until its unresolved hard rules and positively weighted criteria have sufficient evidence.</p>
+      {% endif %}
+      <p>Budget: {{ item.budget_status | lower }}.</p>
+      <ul class="plain" aria-label="Capacity evidence">
+        {% for check in item.capacity_checks %}
+        <li>{{ check.required }} {{ check.unit }} required ·
+          {% if check.status == 'unknown' %}
+            Evidence unavailable
+          {% else %}
+            {% if check.status == 'met' %}Requirement satisfied{% else %}Requirement not satisfied{% endif %}
+            {% if check.evidence == 'illustrative' %}(illustrative evidence only){% endif %}
+            · {{ check.available }} {{ check.unit }} available
+            {% if check.source is mapping %}
+              · <a href="{{ check.source.url }}">{{ check.source.scope }}</a> ({{ check.source.accessed_on }})
+            {% elif check.source %}· {{ check.source }}{% endif %}
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% if item.unknown_constraints %}
+        <ul class="plain" aria-label="Unresolved requirements">
+          {% for unknown in item.unknown_constraints %}<li>{{ unknown }}</li>{% endfor %}
+        </ul>
+      {% endif %}
       {% if item.failures %}
         <ul class="failures">{% for failure in item.failures %}<li>{{ failure }}</li>{% endfor %}</ul>
       {% endif %}
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Criterion</th><th>Weight</th><th>Rating</th><th>Contribution</th><th>Evidence</th></tr></thead>
+          <thead><tr><th scope="col">Criterion</th><th scope="col">Weight</th><th scope="col">Rating</th><th scope="col">Contribution</th><th scope="col">Evidence</th></tr></thead>
           <tbody>
             {% for c in item.contributions %}
               <tr>
-                <td><span class="swatch c-{{ c.key }}"></span>{{ c.label }}</td>
-                <td class="num">{{ c.weight_percent | round(0) | int }}%</td>
-                <td><span class="pips" aria-label="{{ c.rating }} out of 5">{% for i in range(5) %}<i class="{% if i < c.rating %}on{% endif %}"></i>{% endfor %}</span></td>
-                <td class="num">{{ "%.2f"|format(c.contribution) }}</td>
-                <td class="note">{{ c.notes }}</td>
+                <th scope="row"><span class="swatch c-{{ c.key }}"></span>{{ c.label }}</th>
+                <td class="num">{{ c.weight_percent }}%</td>
+                <td>{% if c.rating_display is not none %}{{ c.rating_display }} · Verified{% else %}{{ c.status | capitalize }}{% endif %}</td>
+                <td class="num">{{ c.display if c.display is not none else "Unavailable" }}</td>
+                <td class="note">{{ c.notes }}
+                  {% if c.rating is none and c.contribution == 0 %} This criterion has zero weight in the current comparison.{% endif %}
+                  {% if c.checks %}
+                  <ul>
+                    {% for check in c.checks %}
+                    <li>{{ check.description }} {{ check.state | capitalize }}.
+                      {% for observation in check.observations %}
+                      <a href="{{ observation.source.url }}">{{ observation.source.scope }}</a> ({{ observation.source.accessed_on }})
+                      {% endfor %}
+                    </li>
+                    {% endfor %}
+                  </ul>
+                  {% endif %}
+                </td>
               </tr>
             {% endfor %}
           </tbody>
@@ -100,26 +218,12 @@
   {% endfor %}
 </section>
 
-<div class="split">
-  <section class="panel">
-    <h2>What if cost mattered more or less?</h2>
-    <p class="hint">Cost weight is varied while the other weights are rescaled to keep the total at 100%.</p>
-    <ol class="sens">
-      {% for row in sensitivity %}
-        <li class="{% if row.changed_from_base %}changed{% endif %}">
-          <span class="sens-weight">Cost {{ row.cost_weight }}%</span>
-          <strong>{{ row.top_name }}</strong>
-          <span class="muted">{% if row.top_score is not none %}{{ "%.2f"|format(row.top_score) }}{% else %}–{% endif %}{% if row.changed_from_base %}, different winner{% endif %}</span>
-        </li>
-      {% endfor %}
-    </ol>
-  </section>
+{% include "sensitivity.html" %}
 
-  <section class="panel">
-    <h2>Assumptions</h2>
-    <ul class="plain">
-      {% for item in decision.assumptions %}<li>{{ item }}</li>{% endfor %}
-    </ul>
-  </section>
-</div>
+<section class="panel">
+  <h2>Assumptions</h2>
+  <ul class="plain">
+    {% for item in decision.assumptions %}<li>{{ item }}</li>{% endfor %}
+  </ul>
+</section>
 {% endblock %}

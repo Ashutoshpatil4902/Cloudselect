@@ -1,4 +1,4 @@
-from dss.data import load_alternatives
+from dss.data import load_illustrative_alternatives
 from dss.eligibility import evaluate_eligibility
 from dss.engine import run_decision
 from dss.scenarios import SCENARIOS, run_all_scenarios
@@ -24,7 +24,7 @@ def test_weights_reject_invalid_total():
 
 
 def test_score_stays_on_defined_scale():
-    alternative = load_alternatives()[0]
+    alternative = load_illustrative_alternatives()[0]
     scored = score_alternative(
         alternative,
         {"cost": 0.3, "security": 0.25, "scalability": 0.2, "performance": 0.15, "ease": 0.1},
@@ -46,21 +46,21 @@ def test_missing_certification_is_ineligible():
 
 
 def test_cost_sensitive_scenario_excludes_azure():
-    decision = run_decision(SCENARIOS["A"]["form"])
+    decision = run_decision(SCENARIOS["A"]["form"], load_illustrative_alternatives(), mode="illustrative")
     azure = next(item for item in decision["results"] if item["id"] == "azure_b2s")
     assert azure["eligible"] is False
     assert decision["winner"]["id"] == "gcp_e2_medium"
 
 
 def test_security_scenario_excludes_gcp():
-    decision = run_decision(SCENARIOS["B"]["form"])
+    decision = run_decision(SCENARIOS["B"]["form"], load_illustrative_alternatives(), mode="illustrative")
     gcp = next(item for item in decision["results"] if item["id"] == "gcp_e2_medium")
     assert gcp["eligible"] is False
     assert "PCI DSS" in gcp["failures"][0]
 
 
 def test_growth_scenario_ranks_aws_first():
-    decision = run_decision(SCENARIOS["C"]["form"])
+    decision = run_decision(SCENARIOS["C"]["form"], load_illustrative_alternatives(), mode="illustrative")
     assert decision["winner"]["id"] == "aws_t3_medium"
 
 

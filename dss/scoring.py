@@ -1,17 +1,28 @@
 from __future__ import annotations
 
+from fractions import Fraction
+from math import isfinite
+
 from dss.data import CRITERIA, NOTE_FIELDS, SCORE_FIELDS
 
 
-def normalise_weights(weights: dict[str, float]) -> dict[str, float]:
-    total = sum(float(weights[key]) for key, _ in CRITERIA)
-    if abs(total - 100) > 0.01:
-        raise ValueError(f"Weights must sum to 100%. Received {total:.2f}%.")
-    for key, _ in CRITERIA:
+WEIGHT_TOTAL = 100
+WEIGHT_TOTAL_TOLERANCE = 0.01
+
+
+def normalise_weights(weights: dict[str, float]) -> dict[str, Fraction]:
+    values = {}
+    for key, label in CRITERIA:
         value = float(weights[key])
-        if value < 0:
-            raise ValueError("Weights must be non-negative.")
-    return {key: float(weights[key]) / 100.0 for key, _ in CRITERIA}
+        if not isfinite(value) or not 0 <= value <= WEIGHT_TOTAL:
+            raise ValueError(f"{label} weight must be between 0 and {WEIGHT_TOTAL}%.")
+        # Treat the accepted browser-number value as an exact decimal rational.
+        values[key] = Fraction(str(value))
+    total = sum(values.values())
+    tolerance = Fraction(str(WEIGHT_TOTAL_TOLERANCE))
+    if abs(total - WEIGHT_TOTAL) > tolerance:
+        raise ValueError(f"Weights must sum to 100%. Received {float(total):.2f}%.")
+    return {key: value / total for key, value in values.items()}
 
 
 def score_alternative(alternative: dict, weight_fractions: dict[str, float]) -> dict:

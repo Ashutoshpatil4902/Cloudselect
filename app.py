@@ -2,34 +2,37 @@ from __future__ import annotations
 
 import os
 
-from flask import Flask, redirect, render_template, request, url_for
+from flask import Flask, Response, redirect, render_template, request, url_for
 
-from dss.data import CRITERIA, DEFAULT_WEIGHTS, load_alternatives
+from dss.catalog import load_catalog, load_evidence_alternatives
+from dss.data import CERTIFICATION_OPTIONS, CRITERIA, DEFAULT_WEIGHTS
 from dss.engine import run_decision
-from dss.scenarios import SCENARIOS, run_all_scenarios, sensitivity_table
+from dss.export import canonical_json, digest, evaluation_record, matches_digest, snapshot_files
+from dss.scenarios import ALL_SCENARIOS, SCENARIOS, WORKLOAD_SCENARIOS, run_all_scenarios
+from dss.cost_sensitivity import allowance_study, candidate_set_study
+from dss.pricing import load_priced_alternatives
+from dss.scoring import WEIGHT_TOTAL, WEIGHT_TOTAL_TOLERANCE
+from dss.workload import DEFAULT_WORKLOAD_FORM, ESTIMATION_MONTH_HOURS, UNIT_BYTES, WORKLOAD_FIELDS
 
-DEFAULT_WORKLOAD = (
-    "Small web application: 2 vCPU, 4 GiB RAM, 100 GB storage, ~200 GB monthly traffic."
-)
-CERTIFICATION_OPTIONS = ["", "ISO 27001", "SOC 2", "PCI DSS"]
 
 app = Flask(__name__)
-# Set CLOUDSELECT_SECRET_KEY in any shared or deployed environment.
-app.secret_key = os.environ.get("CLOUDSELECT_SECRET_KEY", "cloudselect-local-dev")
+app.secret_key = os.environ.get("CLOUDSELECT_SECRET_KEY") or None
 
 
 def form_from_request() -> dict:
-    if request.method == "POST":
-        return request.form.to_dict()
-    args = request.args
+    is_post = request.method == "POST"
+    fields = request.form if is_post else request.args
     form = {
-        "max_budget": args.get("max_budget", "40"),
-        "required_certification": args.get("required_certification", ""),
-        "workload_notes": args.get("workload_notes", DEFAULT_WORKLOAD),
-        "scenario": args.get("scenario", "custom"),
+        "max_budget": fields.get("max_budget", "" if is_post else "40"),
+        "required_certification": fields.get("required_certification", ""),
+        "workload_notes": fields.get("workload_notes", "") if is_post else "",
+        "scenario": fields.get("scenario", "custom"),
     }
+    has_workload = is_post or any(key in fields for key in DEFAULT_WORKLOAD_FORM)
+    for key, default in DEFAULT_WORKLOAD_FORM.items():
+        form[key] = fields.get(key, "") if has_workload else default
     for key, _ in CRITERIA:
-        form[f"weight_{key}"] = args.get(f"weight_{key}", str(DEFAULT_WEIGHTS[key]))
+        form[f"weight_{key}"] = fields.get(f"weight_{key}", str(DEFAULT_WEIGHTS[key]))
     return form
 
 
@@ -37,63 +40,95 @@ def form_from_request() -> dict:
 def inject_globals():
     return {
         "criteria": CRITERIA,
+        "workload_fields": WORKLOAD_FIELDS,
+        "workload_units": UNIT_BYTES.keys(),
+        "estimation_month_hours": ESTIMATION_MONTH_HOURS,
         "default_weights": DEFAULT_WEIGHTS,
         "certification_options": CERTIFICATION_OPTIONS,
+        "weight_total": WEIGHT_TOTAL,
+        "weight_total_tolerance": WEIGHT_TOTAL_TOLERANCE,
         "active_page": request.endpoint,
     }
 
 
 def render_requirements(form: dict, error: str | None = None, status: int = 200):
     return (
-        render_template("index.html", form=form, scenarios=SCENARIOS, error=error),
+        render_template("index.html", form=form, scenarios=ALL_SCENARIOS, error=error),
         status,
     )
 
 
-@app.route("/")
+@app.route("/", methods=["GET", "POST"])
 def home():
     return render_requirements(form_from_request())
 
 
 @app.route("/compare")
 def compare():
-    return render_template("compare.html", alternatives=load_alternatives())
+    catalog = load_catalog()
+    return render_template("compare.html", catalog=catalog, alternatives=load_evidence_alternatives(catalog))
 
 
 @app.route("/results", methods=["GET", "POST"])
 def results():
     form = form_from_request()
     try:
-        decision = run_decision(form)
-        sensitivity = sensitivity_table(form)
+        catalog, book, fingerprints = snapshot_files()
+        alternatives = load_priced_alternatives(catalog, book)
+        decision = run_decision(form, alternatives)
     except ValueError as error:
         # Re-render the form with the user's input intact instead of losing it.
         return render_requirements(form, error=str(error), status=400)
-    return render_template(
-        "results.html",
-        form=form,
-        decision=decision,
-        sensitivity=sensitivity,
-    )
+    return render_results(form, alternatives, decision, fingerprints)
+
+
+@app.post("/evaluation/export")
+def export_evaluation():
+    form = form_from_request()
+    form.pop("workload_notes")
+    form.pop("scenario")
+    try:
+        catalog, book, fingerprints = snapshot_files()
+        decision = run_decision(form, load_priced_alternatives(catalog, book))
+        content = canonical_json(evaluation_record(decision, fingerprints=fingerprints))
+    except ValueError:
+        return Response("Invalid evaluation inputs. Check the workload and weights.", status=400,
+                        mimetype="text/plain", headers={"Cache-Control": "no-store"})
+    expected = request.form.get("evaluation_digest")
+    if expected is not None and not matches_digest(expected, content):
+        return render_template("export_conflict.html", form=form), 409, {"Cache-Control": "no-store"}
+    return Response(content, mimetype="application/json", headers={
+        "Content-Disposition": 'attachment; filename="cloudselect-evaluation-v1.json"',
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+    })
 
 
 @app.route("/scenario/<key>")
 def scenario(key: str):
-    spec = SCENARIOS.get(key.upper())
+    spec = ALL_SCENARIOS.get(key.upper())
     if not spec:
         return redirect(url_for("evaluation"))
+    catalog, book, fingerprints = snapshot_files()
+    alternatives = load_priced_alternatives(catalog, book)
+    form = spec["form"]
+    return render_results(form, alternatives, run_decision(form, alternatives), fingerprints, spec)
+
+
+def render_results(form, alternatives, decision, fingerprints, scenario_meta=None):
+    record = evaluation_record(decision, fingerprints=fingerprints)
     return render_template(
-        "results.html",
-        form=spec["form"],
-        decision=run_decision(spec["form"]),
-        sensitivity=sensitivity_table(spec["form"]),
-        scenario_meta=spec,
+        "results.html", form=form, decision=decision, scenario_meta=scenario_meta,
+        sensitivity=record["sensitivity"], evaluation_digest=digest(canonical_json(record)),
+        candidate_sets=candidate_set_study(decision),
+        allowances=allowance_study(form, alternatives, decision),
     )
 
 
 @app.route("/evaluation")
 def evaluation():
-    return render_template("evaluation.html", scenarios=run_all_scenarios())
+    return render_template("evaluation.html", scenarios=run_all_scenarios(WORKLOAD_SCENARIOS),
+                           historical=run_all_scenarios(SCENARIOS))
 
 
 @app.errorhandler(404)
@@ -105,5 +140,5 @@ if __name__ == "__main__":
     app.run(
         host=os.environ.get("HOST", "127.0.0.1"),
         port=int(os.environ.get("PORT", "5000")),
-        debug=os.environ.get("FLASK_DEBUG", "1") == "1",
+        debug=os.environ.get("FLASK_DEBUG", "0") == "1",
     )

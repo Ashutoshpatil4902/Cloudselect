@@ -11,3 +11,7 @@ htmlcov/
 
 # Local scratch material
 .tmp_pairwork/
+
+# Private backup artifacts belong outside the checkout.
+/CloudSelect-private-*
+/private-development/

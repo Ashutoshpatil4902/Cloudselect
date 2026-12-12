@@ -4,7 +4,7 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_FILE = ROOT / "data" / "cloud_alternatives.csv"
+ILLUSTRATIVE_FIXTURE = ROOT / "data" / "cloud_alternatives.csv"
 
 CRITERIA = (
     ("cost", "Estimated cost"),
@@ -13,6 +13,8 @@ CRITERIA = (
     ("performance", "Performance"),
     ("ease", "Ease of management"),
 )
+
+CERTIFICATION_OPTIONS = ("", "ISO 27001", "SOC 2", "PCI DSS")
 
 DEFAULT_WEIGHTS = {
     "cost": 30,
@@ -39,8 +41,9 @@ NOTE_FIELDS = {
 }
 
 
-def load_alternatives(path: Path | None = None) -> list[dict]:
-    csv_path = path or DATA_FILE
+def load_illustrative_alternatives(path: Path | None = None) -> list[dict]:
+    """Read the Phase 3 illustrative regression fixture."""
+    csv_path = path or ILLUSTRATIVE_FIXTURE
     with csv_path.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
 
