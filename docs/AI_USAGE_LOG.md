@@ -33,3 +33,11 @@ and prepared the documentation-only correction. The repository owner
 performed the PR #2 merge. No software or evidence content changed. This
 disclosure remains public and included in the standalone package.
 [Verification record](TEST_RESULTS.md#post-merge-verification)
+
+## Contributor identity correction
+
+Akhil Nair confirmed his personal GitHub profile and authorized this
+documentation correction for independent review. Codex audited the original
+author records, checked the attribution against the development and verification
+records, and prepared the contributor and README updates. Historical author
+and co-author records are preserved.
