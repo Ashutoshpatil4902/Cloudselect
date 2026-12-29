@@ -224,6 +224,7 @@ button.back { padding: 0; border: 0; background: none; font: inherit; cursor: po
 .verdict-score span { color: color-mix(in srgb, var(--surface) 72%, transparent); }
 .verdict.empty { background: var(--danger-bg); color: var(--ink); border: 1px solid var(--danger); }
 .verdict.empty h2 { color: var(--danger); }
+.verdict.empty .hint, .verdict.empty .verdict-label { color: var(--ink); }
 
 /* Score bars */
 .section-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
