@@ -1,15 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Scenarios | CloudSelect<section class="panel">
-  <h2>Phase 6 reference presets</h2>
-  <ul class="plain">
-    {% for item in historical %}
-      <li><a href="{{ url_for('scenario', key=item.key) }}">{{ item.label }}</a> ·
-        {% if item.decision.outcome == "excluded" %}All excluded{% else %}{{ item.decision.outcome | capitalize }}{% endif %}
-      </li>
-    {% endfor %}
-  </ul>
-</section>
-{% endblock %}
+{% block title %}Scenarios | CloudSelect{% endblock %}
 {% block content %}
 <div class="page-head">
   <h1>Workload scenarios</h1>
@@ -33,6 +23,7 @@
         {% for key, label in criteria %}<span class="seg c-{{ key }}" style="width: {{ item.form['weight_' ~ key] }}%"></span>{% endfor %}
       </div>
 
+      <p class="hint">Evidence decision</p>
       <ul class="mini-rank">
         {% for result in item.decision.results %}
           <li class="{% if result.eligible is sameas false %}is-out{% endif %}">
@@ -42,8 +33,26 @@
         {% endfor %}
       </ul>
 
+      {% if item.screening %}
+      <p><strong>Screening:</strong>
+        {% if item.screening.winner %}{{ item.screening.winner.name }} {{ item.screening.winner.total_display }}{% if item.screening.outcome == "close" %} (close call){% endif %}
+        {% elif item.screening.outcome == "tie" %}exact tie{% else %}no feasible option{% endif %}
+      </p>
+      {% endif %}
       <a class="btn ghost" href="{{ url_for('scenario', key=item.key) }}">See full result</a>
     </article>
   {% endfor %}
 </div>
+
+<section class="panel" style="margin-top: 24px">
+  <h2>Earlier scenarios A–C</h2>
+  <p class="hint">Every option costs more than these budgets, so the budget rule excludes all three. They show that a hard rule is applied before any scoring.</p>
+  <ul class="plain">
+    {% for item in historical %}
+      <li><a href="{{ url_for('scenario', key=item.key) }}">{{ item.label }}</a> ·
+        {% if item.decision.outcome == "excluded" %}All excluded{% else %}{{ item.decision.outcome | capitalize }}{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</section>
 {% endblock %}

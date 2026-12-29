@@ -5,12 +5,12 @@ milestone. The planned application feature scope stays frozen after PR #2 integr
 Only targeted defect fixes, verification improvements and documentation
 corrections may be proposed. Keep each change separately reviewable.
 
-**Official academic submission readiness remains blocked** until the approved
-Appendix A and Appendix B source documents are available and reconciled.
+The course guidelines (Group Project Guidelines, 14 October 2026) contain Appendices A, B and C.
+The report and slides still need a final check against Appendices B and C.
 
 ## Handoff checklist
 
-- [ ] Obtain both approved appendix revisions and record their titles, approval dates and version identifiers.
+- [x] Obtain the appendix requirements. They are in the Group Project Guidelines, 14 October 2026.
 - [ ] Reconcile each official requirement against the existing traceability matrix. Link implementation, tests, scenarios and artifacts. Record unresolved requirements and evidence gaps.
 - [ ] Prepare the final academic report and presentation from the verified source material. Check every claim against its supporting evidence, including pricing scope, missing non-cost observations, certification applicability and the limits of local measurements.
 - [ ] Verify the application on the actual presentation computer. Record the pinned revision, dependency health, catalog and pricing versions, startup with debug disabled, and the download and replay result.
@@ -32,7 +32,7 @@ For the release PR, branch review and standalone package, use the [repository ha
   `main`. Confirm the university's disclosure requirements and prepare the AI
   Usage Declaration Form from the
   [verified private development records](INTERNAL_RECORDS_PROPOSAL.md).
-- [ ] Obtain the approved Appendix A proposal and Appendix B final report requirements. Reconcile them against the recorded evidence before claiming submission readiness.
+- [ ] Reconcile the Appendix B report and Appendix C presentation requirements against the recorded evidence before claiming submission readiness.
 - [ ] Prepare the final report and Appendix C presentation. Verify the presentation computer, complete available browser and accessibility testing, and rehearse the timed group presentation including the offline fallback.
 - [ ] Obtain final academic release approval before preparing the university submission package or creating the release tag.
 

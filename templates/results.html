@@ -31,10 +31,15 @@
     <div><dt>Storage capacity</dt><dd>{{ workload.storage_capacity }} {{ workload.storage_unit }}</dd></div>
     <div><dt>Monthly outbound traffic</dt><dd>{{ workload.outbound_traffic }} {{ workload.traffic_unit }}</dd></div>
     <div><dt>Monthly runtime</dt><dd>{{ workload.monthly_runtime }} hours</dd></div>
+    <div><dt>Monthly billable disk operations</dt><dd>{{ workload.monthly_disk_operations if workload.monthly_disk_operations is not none else "Not supplied" }}</dd></div>
     {% if workload.notes %}<div class="wide"><dt>Workload notes</dt><dd>{{ workload.notes }}</dd></div>{% endif %}
   </dl>
 </div>
 
+{% if screening %}{% include "screening.html" %}{% endif %}
+
+<h2>Evidence decision</h2>
+<p class="hint">This stricter decision ranks an option only when every weighted criterion has verified evidence. The JSON download covers this decision, not the screening.</p>
 {% if decision.outcome == "confirmed" %}
   <section class="verdict">
     <div>

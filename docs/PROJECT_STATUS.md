@@ -55,8 +55,8 @@ visual, cross-browser and screen-reader verification remain open.
 [Scenario results](PHASE_07_SCENARIOS.md) · [Evidence plan](PHASE_07_EVIDENCE_METHOD.md)
 
 Phase 8 adds deterministic exports, reproducible academic artifacts, a local latency
-pilot, and an examination script. Approved Appendix A and B source documents are
-needed to verify appendix alignment. Browser rendering and assistive checks remain open.
+pilot, and an examination script. The appendix requirements
+were later found in the course guidelines. Browser rendering and assistive checks remain open.
 [Export format](PHASE_08_EXPORT.md) · [Traceability](PHASE_08_TRACEABILITY.md)
 
 Phase 9 strengthens v1 validation and recomputation, checks display-to-download revision

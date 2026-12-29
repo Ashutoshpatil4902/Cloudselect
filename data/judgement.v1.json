@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "judgement_version": "2026-12-29.1",
+  "status": "Draft team judgement. Not yet reviewed by the team.",
+  "azure_operations": {
+    "average_iops": 10,
+    "rationale": "Planning assumption for a small web workload, applied while the VM runs. Azure's hourly billing cap is ignored, so the charge is not understated for this rate. Not a measurement."
+  },
+  "alternatives": {
+    "aws_t3_medium": {
+      "sustained_vcpu": "0.4",
+      "checks": {
+        "security": {
+          "least_privilege": {
+            "met": true,
+            "finding": "IAM roles give an instance temporary credentials, so no long-term keys are stored on it.",
+            "source": {
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "disk_encryption": {
+            "met": false,
+            "finding": "EBS encryption by default is an account setting that has to be enabled.",
+            "source": {
+              "url": "https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "network_restriction": {
+            "met": true,
+            "finding": "The default security group accepts inbound traffic only from members of the same group.",
+            "source": {
+              "url": "https://docs.aws.amazon.com/vpc/latest/userguide/default-security-group.html",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "audit_export": {
+            "met": true,
+            "finding": "CloudTrail event history records management events for 90 days without setup.",
+            "source": {
+              "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          }
+        },
+        "scalability": {
+          "resize": {
+            "met": true,
+            "finding": "The T3 family extends to t3.2xlarge with 8 vCPU and 32 GiB.",
+            "source": {
+              "url": "https://aws.amazon.com/ec2/instance-types/t3/",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "replication": {
+            "met": true,
+            "finding": "EC2 Auto Scaling adds and removes instances in a group.",
+            "source": {
+              "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "traffic_distribution": {
+            "met": true,
+            "finding": "Auto Scaling groups register instances with Elastic Load Balancing.",
+            "source": {
+              "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "size_lifecycle": {
+            "met": true,
+            "finding": "No retirement notice appears on the T3 product page.",
+            "source": {
+              "url": "https://aws.amazon.com/ec2/instance-types/t3/",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          }
+        },
+        "performance": {
+          "sustained_cpu": {
+            "met": null,
+            "finding": "AWS documents a 20% baseline for each of 2 vCPUs, or 0.4 vCPU sustained.",
+            "source": {
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "cpu_burst": {
+            "met": true,
+            "finding": "CPU credits let the instance burst above its baseline.",
+            "source": {
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "network_bandwidth": {
+            "met": true,
+            "finding": "The T3 page lists up to 5 Gbps for t3.medium.",
+            "source": {
+              "url": "https://aws.amazon.com/ec2/instance-types/t3/",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "disk_iops": {
+            "met": true,
+            "finding": "gp3 includes a 3,000 IOPS baseline.",
+            "source": {
+              "url": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          }
+        },
+        "ease": {
+          "browser_access": {
+            "met": true,
+            "finding": "EC2 Instance Connect opens an SSH session from the console.",
+            "source": {
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-eic.html",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "monitoring": {
+            "met": false,
+            "finding": "Memory use is collected through the CloudWatch agent, which has to be installed.",
+            "source": {
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-collected-by-CloudWatch-agent.html",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "patching": {
+            "met": true,
+            "finding": "Systems Manager Patch Manager automates operating system patching.",
+            "source": {
+              "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "recovery": {
+            "met": true,
+            "finding": "Data Lifecycle Manager automates scheduled disk snapshots.",
+            "source": {
+              "url": "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          }
+        }
+      }
+    },
+    "azure_b2s": {
+      "sustained_vcpu": "0.4",
+      "checks": {
+        "security": {
+          "least_privilege": {
+            "met": true,
+            "finding": "Managed identities remove the need to store credentials.",
+            "source": {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "disk_encryption": {
+            "met": true,
+            "finding": "Managed OS and data disks are encrypted at rest by default.",
+            "source": {
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "network_restriction": {
+            "met": true,
+            "finding": "The default network security group rules end with DenyAllInbound.",
+            "source": {
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "audit_export": {
+            "met": true,
+            "finding": "The activity log keeps events for 90 days at no charge.",
+            "source": {
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/activity-log",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          }
+        },
+        "scalability": {
+          "resize": {
+            "met": true,
+            "finding": "The B-series extends to B20ms with 20 vCPU and 80 GiB.",
+            "source": {
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/bv1-series",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "replication": {
+            "met": true,
+            "finding": "Virtual Machine Scale Sets change the instance count on demand or on a schedule.",
+            "source": {
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "traffic_distribution": {
+            "met": true,
+            "finding": "Scale sets manage a group of load-balanced virtual machines.",
+            "source": {
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "size_lifecycle": {
+            "met": false,
+            "finding": "Microsoft has announced B-series v1 retirement for 15 November 2028.",
+            "source": {
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/retirements-and-capacity-restrictions",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          }
+        },
+        "performance": {
+          "sustained_cpu": {
+            "met": null,
+            "finding": "Microsoft documents a 20% base performance for this 2 vCPU size, or 0.4 vCPU sustained.",
+            "source": {
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/bv1-series",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "cpu_burst": {
+            "met": true,
+            "finding": "Banked CPU credits let the VM burst above its base performance.",
+            "source": {
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/b-series-cpu-credit-model",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "network_bandwidth": {
+            "met": false,
+            "finding": "The size page lists network interfaces but no bandwidth figure for B2s.",
+            "source": {
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/bv1-series",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "disk_iops": {
+            "met": false,
+            "finding": "Standard SSD tiers up to E50 list a base of up to 500 IOPS.",
+            "source": {
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          }
+        },
+        "ease": {
+          "browser_access": {
+            "met": true,
+            "finding": "The free Bastion Developer SKU offers SSH from the portal. Microsoft positions it for development and test, and lists West Europe.",
+            "source": {
+              "url": "https://learn.microsoft.com/en-us/azure/bastion/bastion-sku-comparison",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "monitoring": {
+            "met": true,
+            "finding": "Available memory is a platform metric for virtual machines.",
+            "source": {
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/supported-metrics/microsoft-compute-virtualmachines-metrics",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "patching": {
+            "met": true,
+            "finding": "Azure Update Manager manages operating system updates.",
+            "source": {
+              "url": "https://learn.microsoft.com/en-us/azure/update-manager/overview",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "recovery": {
+            "met": true,
+            "finding": "Azure Backup runs VM backups on a chosen schedule.",
+            "source": {
+              "url": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          }
+        }
+      }
+    },
+    "gcp_e2_medium": {
+      "sustained_vcpu": "1",
+      "checks": {
+        "security": {
+          "least_privilege": {
+            "met": true,
+            "finding": "An attached service account supplies credentials to workloads on the VM.",
+            "source": {
+              "url": "https://docs.cloud.google.com/compute/docs/access/service-accounts",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "disk_encryption": {
+            "met": true,
+            "finding": "Data is encrypted at rest by default.",
+            "source": {
+              "url": "https://docs.cloud.google.com/docs/security/encryption/default-encryption",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "network_restriction": {
+            "met": false,
+            "finding": "The default network includes default-allow-ssh, open to 0.0.0.0/0, until it is removed.",
+            "source": {
+              "url": "https://docs.cloud.google.com/firewall/docs/firewalls",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "audit_export": {
+            "met": true,
+            "finding": "Cloud Audit Logs provides Admin Activity logs for every project.",
+            "source": {
+              "url": "https://docs.cloud.google.com/logging/docs/audit",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          }
+        },
+        "scalability": {
+          "resize": {
+            "met": true,
+            "finding": "The E2 series extends to e2-standard-32 with 32 vCPU.",
+            "source": {
+              "url": "https://docs.cloud.google.com/compute/docs/general-purpose-machines",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "replication": {
+            "met": true,
+            "finding": "Managed instance groups can automatically add or delete VMs as load changes.",
+            "source": {
+              "url": "https://docs.cloud.google.com/compute/docs/autoscaler",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "traffic_distribution": {
+            "met": true,
+            "finding": "An instance group can be added as a load balancer backend.",
+            "source": {
+              "url": "https://docs.cloud.google.com/compute/docs/instance-groups/adding-an-instance-group-to-a-load-balancer",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "size_lifecycle": {
+            "met": true,
+            "finding": "No retirement notice for E2 appears on the machine family page.",
+            "source": {
+              "url": "https://docs.cloud.google.com/compute/docs/general-purpose-machines",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          }
+        },
+        "performance": {
+          "sustained_cpu": {
+            "met": null,
+            "finding": "Google documents that e2-medium sustains 2 vCPUs at 50% each, or 1 vCPU sustained.",
+            "source": {
+              "url": "https://docs.cloud.google.com/compute/docs/general-purpose-machines",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "cpu_burst": {
+            "met": true,
+            "finding": "Each vCPU can burst up to 100% of CPU time for short periods.",
+            "source": {
+              "url": "https://docs.cloud.google.com/compute/docs/general-purpose-machines",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "network_bandwidth": {
+            "met": true,
+            "finding": "The machine page lists up to 2 Gbps egress for e2-medium.",
+            "source": {
+              "url": "https://docs.cloud.google.com/compute/docs/general-purpose-machines",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "disk_iops": {
+            "met": true,
+            "finding": "Balanced Persistent Disk has a 3,000 IOPS baseline per instance.",
+            "source": {
+              "url": "https://docs.cloud.google.com/compute/docs/disks/performance",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          }
+        },
+        "ease": {
+          "browser_access": {
+            "met": true,
+            "finding": "SSH-in-browser connects from the Google Cloud console.",
+            "source": {
+              "url": "https://docs.cloud.google.com/compute/docs/connect/ssh-in-browser",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "monitoring": {
+            "met": true,
+            "finding": "Memory use is reported for E2 VMs as a Compute Engine metric.",
+            "source": {
+              "url": "https://docs.cloud.google.com/monitoring/api/metrics_gcp_c",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "patching": {
+            "met": true,
+            "finding": "VM Manager includes a patch service.",
+            "source": {
+              "url": "https://docs.cloud.google.com/compute/vm-manager/docs/patch",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          },
+          "recovery": {
+            "met": true,
+            "finding": "Snapshot schedules back up disks automatically.",
+            "source": {
+              "url": "https://docs.cloud.google.com/compute/docs/disks/about-snapshot-schedules",
+              "accessed_on": "2026-12-29",
+              "scope": "Public product documentation. Not a measurement or a deployment assessment."
+            }
+          }
+        }
+      }
+    }
+  }
+}
