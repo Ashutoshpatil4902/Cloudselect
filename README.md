@@ -17,6 +17,9 @@ and require no cloud accounts, API keys, external authentication, or database.
 - Compare documented capacity and monthly cost components against a workload.
 - Apply optional budget and deployment certification requirements.
 - Weight cost, security fit, scalability, performance, and ease of management.
+- See a screening recommendation based on sourced documentation ratings, shown
+  separately from the stricter evidence decision.
+- Enter monthly disk operations, or use a stated assumption for Azure.
 - Inspect confirmed, provisional and excluded alternatives, exact ties, and
   one-way sensitivity ranges. Explore candidate-set and egress allowance effects.
 - Run historical presets A–C and workload scenarios D–F. Download deterministic
@@ -119,9 +122,13 @@ the software fingerprint reflects the new source.
 
 The [capacity catalog](data/catalog.v1.json) and [pricing snapshot](data/pricing.v1.json)
 contain dated observations, regions, units, and source URLs. Results are scoped
-estimates. Azure SSD operations, AWS egress billing assumptions, and deployment
-certification applicability remain unresolved. The current evidence cannot
-support a complete five-criterion real-provider recommendation. Synthetic
+estimates. AWS egress billing assumptions and deployment certification
+applicability remain unresolved. If disk operations are left blank, the
+screening assumes an average of 10 per second for Azure. The
+[screening ratings](data/judgement.v1.json) are judgements from public
+documentation, not measurements, and small rating changes can change the first
+place. Azure B2s has an announced retirement on 15 November 2028. The stricter
+evidence decision still cannot rank a real provider on all five criteria. Synthetic
 records demonstrate mathematics and verification. Local latency measurements
 apply to the test computer. Neither is provider performance evidence. One-way
 sensitivity describes a single weight varying at a time.

@@ -103,3 +103,11 @@ def test_offline_reader_rejects_bad_schema_noncanonical_bytes_and_digest_changes
     record["inputs"]["max_budget_usd"] = "900"
     with pytest.raises(ValueError, match="digest"):
         read_evaluation(canonical_json(record))
+
+
+def test_export_keeps_disk_operations_only_when_supplied():
+    record = read_evaluation(body({**DEFAULT_WORKLOAD_FORM, "monthly_disk_operations": "25000"}))
+    assert record["inputs"]["workload"]["monthly_disk_operations"] == 25000
+    azure = next(row for row in record["alternatives"] if row["id"] == "azure_b2s")
+    assert azure["monthly_cost"]["complete"] and azure["monthly_cost"]["total"] == "55.75"
+    assert "monthly_disk_operations" not in read_evaluation(body(DEFAULT_WORKLOAD_FORM))["inputs"]["workload"]

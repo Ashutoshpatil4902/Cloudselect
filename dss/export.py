@@ -109,6 +109,7 @@ def evaluation_record(decision: dict, *, synthetic: bool = False, fingerprints: 
         key: exact_decimal(getattr(workload, key)) if isinstance(getattr(workload, key), float)
         else getattr(workload, key)
         for key in DEFAULT_WORKLOAD_FORM
+        if key != "monthly_disk_operations" or workload.monthly_disk_operations is not None
     }
     sources = decision["results"][0]
     # Scenario text, raw request fields and workload notes never enter the record or input hash.

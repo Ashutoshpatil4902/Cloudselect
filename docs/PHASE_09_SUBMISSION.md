@@ -1,5 +1,7 @@
 # Academic submission source material
 
+> Update, 29 December 2026: The course guidelines (Group Project Guidelines, 14 October 2026) contain Appendices A, B and C. Statements below that they are unavailable are out of date.
+
 This document provides material for the report and presentation. Official
 university compliance awaits the approved Appendix A and B source documents.
 The current ten-requirement matrix is a repository-only crosswalk.

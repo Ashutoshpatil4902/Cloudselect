@@ -1,5 +1,7 @@
 # Phase 8 requirements-to-evidence traceability
 
+> Update, 29 December 2026: The course guidelines (Group Project Guidelines, 14 October 2026) contain Appendices A, B and C. Statements below that they are unavailable are out of date.
+
 This matrix maps the approved proposal requirements currently available in
 the repository. The approved Appendix A and Appendix B source documents
 were not available in the repository. Provide both approved revisions to the

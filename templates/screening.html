@@ -1,0 +1,125 @@
+{% macro range_text(row) -%}
+  {% if row.lower == row.upper %}{{ "%.1f"|format((row.lower * 100)|float) }}%
+  {% else %}{{ "%.1f"|format((row.lower * 100)|float) }}–{{ "%.1f"|format((row.upper * 100)|float) }}%{% endif %}
+{%- endmacro %}
+<section class="verdict{% if screening.outcome == 'excluded' %} empty{% endif %}" aria-labelledby="screening-title">
+  <div>
+    <p class="verdict-label">Screening recommendation · team judgement</p>
+    {% if screening.outcome == "excluded" %}
+      <h2 id="screening-title">No alternative meets your hard rules</h2>
+      <p>Raise the budget, reduce the workload or add larger VM sizes to the comparison.</p>
+    {% elif screening.outcome == "tie" %}
+      <h2 id="screening-title">Exact tie for first place</h2>
+      <p>{{ screening.leaders | map(attribute="name") | join(", ") }}</p>
+    {% else %}
+      <h2 id="screening-title">{{ screening.winner.name }}</h2>
+      {% if screening.outcome == "close" %}
+      <p><strong>Close call.</strong> {{ screening.close | map(attribute="name") | join(" and ") }} scored within 0.10 points. Treat {{ "these options" if screening.close | length > 1 else "both options" }} as a shortlist.</p>
+      {% else %}
+      <p>Leads every other feasible option by at least 0.10 points.</p>
+      {% endif %}
+    {% endif %}
+    {% if screening.certification and screening.leaders %}
+      <p><strong>Condition.</strong> Confirm {{ screening.certification }} for your own deployment before you commit. This screening does not establish it.</p>
+    {% endif %}
+    {% for warning in screening.lifecycle_warnings %}
+      <p><strong>Retirement notice for {{ warning.name }}.</strong> {{ warning.finding }} Check for a current VM size before a new deployment.</p>
+    {% endfor %}
+    <p class="hint">Non-cost ratings are the team's reading of public documentation. They are not measurements. The evidence decision below applies stricter rules.</p>
+  </div>
+  {% if screening.winner %}<p class="verdict-score"><strong>{{ screening.winner.total_display }}</strong><span>out of 5</span></p>{% endif %}
+</section>
+
+<section class="panel">
+  <h2>How the screening ranked each option</h2>
+  <p class="hint">Ratings {{ screening.version }}. {{ screening.status }}</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Rank</th><th scope="col">Alternative</th><th scope="col">Monthly cost</th>
+        {% for key, label in criteria %}<th scope="col">{{ label }}</th>{% endfor %}<th scope="col">Score</th></tr></thead>
+      <tbody>
+        {% for item in screening.results %}
+        <tr>
+          <td>{{ item.rank or "–" }}</td>
+          <th scope="row">{{ item.name }}</th>
+          <td>{% if item.cost is not none %}USD {{ item.cost }}{% if item.assumed_operations is not none %}<br><small>includes USD {{ item.assumed_operations }} assumed disk operations</small>{% endif %}{% else %}Unavailable{% endif %}</td>
+          {% for entry in item.contributions %}<td class="num">{{ entry.rating_display or "–" }}</td>{% endfor %}
+          <td class="num">{% if item.eligible %}{{ item.total_display }}{% else %}Excluded{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% for item in screening.results if item.failures %}
+    <p>{{ item.name }}: {{ item.failures | join(" ") }}</p>
+  {% endfor %}
+  <p class="hint">Cost rating = 5 × lowest feasible cost ÷ this cost, with a minimum of 1. Each other rating = 1 + the number of checks met. {% if screening.results | rejectattr('assumed_operations', 'none') | list %}You left disk operations blank, so Azure's cost assumes an average of {{ screening.average_iops }} per second while the VM runs.{% endif %}</p>
+
+  {% for item in screening.results %}
+  <details class="explain">
+    <summary>{{ item.name }} · 16 documentation checks</summary>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Criterion</th><th scope="col">Check</th><th scope="col">Met</th><th scope="col">Finding and source</th></tr></thead>
+        <tbody>
+          {% for key, label in criteria if key in item.checks %}{% for check in item.checks[key] %}
+          <tr>
+            <th scope="row">{{ label }}</th><td>{{ check.description }}</td><td>{{ "Yes" if check.met else "No" }}</td>
+            <td class="note">{{ check.finding }} <a href="{{ check.source.url }}">Source</a> · accessed {{ check.source.accessed_on }}</td>
+          </tr>
+          {% endfor %}{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  {% endfor %}
+</section>
+
+{% if screening.leaders and screening_exhausted %}
+<section class="panel">
+  <h2>What if the free traffic allowance is already used?</h2>
+  <p class="hint">The result above assumes each published free allowance is still available. This table assumes other services in the account have used it up.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Alternative</th><th scope="col">Cost, allowance available</th><th scope="col">Score</th><th scope="col">Cost, allowance used</th><th scope="col">Score</th></tr></thead>
+      <tbody>
+        {% for item in screening.results %}
+        {% set used = screening_exhausted.results | selectattr("id", "equalto", item.id) | first %}
+        <tr>
+          <th scope="row">{{ item.name }}</th>
+          <td>{% if item.cost is not none %}USD {{ item.cost }}{% else %}Unavailable{% endif %}</td>
+          <td class="num">{{ item.total_display or "Excluded" }}</td>
+          <td>{% if used.cost is not none %}USD {{ used.cost }}{% else %}Unavailable{% endif %}</td>
+          <td class="num">{{ used.total_display or "Excluded" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p>With the allowance used:
+    {% if screening_exhausted.winner %}<strong>{{ screening_exhausted.winner.name }}</strong> is first{% if screening_exhausted.outcome == "close" %}, but it is a close call{% endif %}.
+    {% elif screening_exhausted.outcome == "tie" %}there is an exact tie for first place.
+    {% else %}no option meets the hard rules.{% endif %}</p>
+</section>
+{% endif %}
+
+{% if screening.leaders %}
+<section class="panel">
+  <h2>When would the screening winner change?</h2>
+  <p class="hint">One weight moves from 0% to 100% while the others keep their proportions. Cost and documentation ratings stay fixed.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Criterion</th><th scope="col">Current weight</th><th scope="col">First place by weight range</th></tr></thead>
+      <tbody>
+        {% for dimension in screening.sensitivity %}
+        <tr>
+          <th scope="row">{{ dimension.label }}</th>
+          <td class="num">{{ "%.1f"|format((dimension.baseline * 100)|float) }}%</td>
+          <td><ul class="plain">{% for row in dimension.ranges %}<li>{{ range_text(row) }} · {{ row.label }}</li>{% endfor %}</ul></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}

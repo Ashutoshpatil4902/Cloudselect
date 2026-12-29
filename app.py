@@ -11,6 +11,7 @@ from dss.export import canonical_json, digest, evaluation_record, matches_digest
 from dss.scenarios import ALL_SCENARIOS, SCENARIOS, WORKLOAD_SCENARIOS, run_all_scenarios
 from dss.cost_sensitivity import allowance_study, candidate_set_study
 from dss.pricing import load_priced_alternatives
+from dss.screening import load_judgement, screen
 from dss.scoring import WEIGHT_TOTAL, WEIGHT_TOTAL_TOLERANCE
 from dss.workload import DEFAULT_WORKLOAD_FORM, ESTIMATION_MONTH_HOURS, UNIT_BYTES, WORKLOAD_FIELDS
 
@@ -23,7 +24,7 @@ def form_from_request() -> dict:
     is_post = request.method == "POST"
     fields = request.form if is_post else request.args
     form = {
-        "max_budget": fields.get("max_budget", "" if is_post else "40"),
+        "max_budget": fields.get("max_budget", "" if is_post else "65"),
         "required_certification": fields.get("required_certification", ""),
         "workload_notes": fields.get("workload_notes", "") if is_post else "",
         "scenario": fields.get("scenario", "custom"),
@@ -115,20 +116,29 @@ def scenario(key: str):
     return render_results(form, alternatives, run_decision(form, alternatives), fingerprints, spec)
 
 
+def screening_for(decision: dict) -> dict | None:
+    catalog = load_catalog()
+    judgement = load_judgement({item["id"]: item["provider"] for item in catalog["alternatives"]})
+    return screen(decision, judgement)
+
+
 def render_results(form, alternatives, decision, fingerprints, scenario_meta=None):
     record = evaluation_record(decision, fingerprints=fingerprints)
+    allowances = allowance_study(form, alternatives, decision)
     return render_template(
         "results.html", form=form, decision=decision, scenario_meta=scenario_meta,
         sensitivity=record["sensitivity"], evaluation_digest=digest(canonical_json(record)),
+        screening=screening_for(decision),
+        screening_exhausted=screening_for(allowances[1]["decision"]) if allowances else None,
         candidate_sets=candidate_set_study(decision),
-        allowances=allowance_study(form, alternatives, decision),
+        allowances=allowances,
     )
 
 
 @app.route("/evaluation")
 def evaluation():
-    return render_template("evaluation.html", scenarios=run_all_scenarios(WORKLOAD_SCENARIOS),
-                           historical=run_all_scenarios(SCENARIOS))
+    scenarios = [{**item, "screening": screening_for(item["decision"])} for item in run_all_scenarios(WORKLOAD_SCENARIOS)]
+    return render_template("evaluation.html", scenarios=scenarios, historical=run_all_scenarios(SCENARIOS))
 
 
 @app.errorhandler(404)

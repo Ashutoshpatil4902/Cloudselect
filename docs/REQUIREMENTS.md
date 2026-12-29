@@ -173,9 +173,9 @@ price verification and separate approval for the SKU and score mapping.
 - **Budget.** Amounts are calculated with decimal arithmetic before rounding totals and subtotals once to cents (half up). Complete scoped estimates may evaluate the cap, including equality. A partial subtotal can prove the cap is exceeded under the documented scope. At or below the cap it leaves budget fit unknown. Missing required prices are never zero. A zero-use egress component is explicitly shown as no usage. Certification and capacity are evaluated separately.
 
 For the baseline of 730 hours, 100 GB data storage, a 32 GiB boot disk, and 200 GB of
-internet egress, the model yields an AWS **USD 41.05 partial subtotal**, an Azure
+internet egress, the model yields an AWS **USD 52.14 complete scoped estimate**, an Azure
 **USD 55.74 partial subtotal**, and a Google Cloud **USD 61.86 complete scoped estimate**.
-At the default USD 40 cap all three fail the modeled budget gate. These amounts are
+The earlier default cap of USD 40 excluded all three. The form now starts at USD 65. These amounts are
 workload estimates. Actual invoices depend on metered use, allocation, account terms,
 deployment topology, and charges outside this scope. The MCDA weights, illustrative scores,
 and provisional selection rules are unchanged.

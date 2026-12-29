@@ -161,7 +161,7 @@ def test_new_realistic_scenarios_keep_unresolved_evidence_and_distinct_inputs():
 def test_live_ui_shows_all_dimensions_and_evidence_limits():
     with app.test_client() as client:
         evaluation = client.get("/evaluation")
-        assert b"Phase 6 reference presets" in evaluation.data
+        assert "Earlier scenarios A–C".encode() in evaluation.data
         report = client.get("/scenario/E")
         assert report.status_code == 200 and b"No defensible recommendation" in report.data
         assert report.data.count(b"stability ranges</caption>") == 5

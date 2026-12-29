@@ -3,12 +3,19 @@
 ## Start an evaluation
 
 1. Install the application from the [README](../README.md#install-and-run) or a reviewed [standalone ZIP](STANDALONE_INSTALLATION.md). Start Flask on loopback with debug off and open [port 5088](http://127.0.0.1:5088).
-2. On **Requirements**, enter minimum vCPU and RAM, data storage capacity, estimated monthly internet outbound traffic, and monthly runtime. RAM is in GiB. Storage and traffic accept GB or GiB. Zero outbound traffic is valid. The estimation month uses 730 hours as a convention, distinct from a calendar month's duration.
+2. On **Requirements**, enter minimum vCPU and RAM, data storage capacity, estimated monthly internet outbound traffic, monthly runtime, and optional monthly disk operations. RAM is in GiB. Storage and traffic accept GB or GiB. Zero outbound traffic is valid. The estimation month uses 730 hours as a convention, distinct from a calendar month's duration.
 3. Enter a positive monthly budget cap or leave it blank. A certification is optional. When selected, the application requires deployment-level evidence where applicable. A generic provider certification listing cannot confirm your deployment.
 4. Allocate weights to cost, security fit, scalability, performance, and ease of management. The form accepts totals within 0.01 percentage points of 100%. The engine divides each weight by the accepted total. Zero weight removes that criterion's contribution.
 5. Submit the workload or open **Scenarios** to start with a preset. A–C are historical cases. D is an assumed part-time development workspace, E is an assumed PCI DSS workload, and F needs more capacity than the compared configurations. Use **Edit requirements** to adjust the workload. Notes are optional. Keep confidential data out of shared worksheets and demonstrations.
 
 ## Read the results
+
+Results show two separate decisions. The **screening recommendation** ranks every
+feasible option using the team's ratings of public provider documentation. Treat a
+close call as a shortlist. The **evidence decision** below it is stricter and ranks
+an option only when every weighted criterion has verified evidence. The JSON
+download covers the evidence decision only.
+[Ratings and rules](OPTION_A_TEAM_REVIEW.md)
 
 **Providers** shows the scoped AWS, Azure, and Google Cloud alternatives and
 their sources. **Results** shows capacity checks, monthly line items,
