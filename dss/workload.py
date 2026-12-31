@@ -1,6 +1,9 @@
 """Structured, validated requirements used by every alternative."""
 
+from __future__ import annotations
+
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 from typing import Literal, Mapping
 
 from dss.validation import parse_number
@@ -67,8 +70,14 @@ def parse_workload(form: Mapping[str, object]) -> Workload:
         value = parse_number(raw_value, field.label)
         if not field.minimum <= value <= field.maximum:
             raise ValueError(f"{field.label} must be between {field.minimum:g} and {field.maximum:g}.")
-        if field.step == "1" and not value.is_integer():
-            raise ValueError(f"{field.label} must be a whole number.")
+        if field.step == "1":
+            # A float can round a fractional count into a valid integer.
+            try:
+                exact = Decimal(str(raw_value).strip())
+            except InvalidOperation as error:
+                raise ValueError(f"{field.label} must be a whole number.") from error
+            if exact != int(value):
+                raise ValueError(f"{field.label} must be a whole number.")
         quantities[field.name] = int(value) if field.step == "1" else value
         if field.unit_field:
             unit = form.get(field.unit_field, "")

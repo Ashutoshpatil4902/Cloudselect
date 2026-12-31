@@ -49,7 +49,7 @@ Use Python **3.12**, a terminal and a browser. Git is needed for a clone.
 Alternatively extract an approved [standalone ZIP](docs/STANDALONE_INSTALLATION.md)
 and start at the virtual environment step. macOS ARM64 with Python 3.12.16
 was tested from a clean ZIP and wheelhouse. Hosted Ubuntu 24.04 CI tests
-Python 3.12. Python 3.9.6 also passed the historical local suite. The Windows
+Python 3.12. Python 3.9.6 also passed the screening regression suite. The Windows
 commands are documented and remain unverified on Windows.
 
 ### macOS and Linux
@@ -112,7 +112,11 @@ version, then install from the [offline wheelhouse](docs/STANDALONE_INSTALLATION
 Ordinary evaluations use local data. The optional Google Fonts stylesheet falls
 back to system fonts offline.
 
-Download evaluation JSON from Results and run
+On Results, **Download screening JSON** saves the draft shortlist and its
+[method and assumptions](docs/SCREENING_METHOD.md). Unknown mandatory capacity
+prevents a rank. Verify with
+`python -m scripts.verify_screening path/to/cloudselect-screening-v1.json`.
+For the strict decision alone, choose **Download evaluation JSON** and run
 `python -m scripts.verify_evaluation path/to/cloudselect-evaluation-v1.json`.
 Matching current ZIP exports replay without Git metadata. Historical replay may
 need the matching approved Git objects. Restart Flask after source changes so

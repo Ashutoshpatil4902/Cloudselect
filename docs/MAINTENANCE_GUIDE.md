@@ -18,6 +18,7 @@ Flask session or signing key.
 | `GET /evaluation`, `GET /scenario/<key>` | List and execute preset evaluations |
 | `GET/POST /results` | Validate input, evaluate, and display decision and sensitivity |
 | `POST /evaluation/export` | Return canonical JSON, or 409 when a supplied displayed-decision digest is stale |
+| `POST /screening/export` | Return cloudselect.screening/1 after checking the required displayed digest. Missing or stale digest returns 409. |
 | Unknown route | Render the 404 template |
 
 | Modules | Responsibility |
@@ -27,6 +28,7 @@ Flask session or signing key.
 | `costing.py`, `eligibility.py` | Decimal line items, complete totals and partial subtotals, mandatory capacity, certification and budget checks |
 | `engine.py`, `mcda.py`, `rubrics.py`, `ranking.py` | Evidence-aware ratings, aggregation, rank and exact competition ties |
 | `scenarios.py`, `sensitivity.py`, `cost_sensitivity.py` | Frozen presets, exact one-way intervals, candidate-set and allowance effects |
+| `screening.py`, `screening_export.py`, `scripts/verify_screening.py` | Draft documentation screen and canonical recomputation from validated embedded inputs. Preserve the exact judgement JSON, catalog, pricing and software together. Restart after changes. |
 | `export.py`, `export_validation.py` | Canonical v1 encoding, fingerprints, nested validation and cross-field consistency |
 | `scripts/verify_evaluation.py` | Independent replay from matching local software/data or approved historical source |
 | `scripts/academic_evaluation.py`, `scripts/academic_figures.py`, `scripts/latency_analysis.py` | Historical comparisons, reproducible figures and analysis of recorded local timings |

@@ -51,9 +51,9 @@ CHECKS = {
 }
 
 
-def load_judgement(providers: dict[str, str], path: Path = JUDGEMENT_FILE) -> dict:
+def load_judgement(providers: dict[str, str], path: Path = JUDGEMENT_FILE, *, content: bytes | None = None) -> dict:
     """Load ratings for the given alternative ids and check every source."""
-    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    data = json.loads(path.read_bytes() if content is None else content, object_pairs_hook=unique_object)
     check_fields(data, "judgement", {"schema_version", "judgement_version", "status", "azure_operations", "alternatives"})
     require(data["schema_version"] == 1, "judgement.schema_version", "unsupported schema version")
     check_date(data["judgement_version"].rpartition(".")[0], "judgement.judgement_version")
@@ -106,7 +106,16 @@ def rate_checks(entry: dict, workload) -> dict[str, list[dict]]:
             met = check["met"]
             if name == "sustained_cpu":
                 met = Fraction(entry["sustained_vcpu"]) >= SUSTAINED_SHARE * workload.min_vcpu
-            rated[criterion].append({**check, "name": name, "description": description, "met": met})
+            # A documentation point is distinct from measured capability.
+            finding_status = "documented" if met else "not_met"
+            if name == "network_bandwidth" and not met:
+                finding_status = "unpublished"
+            if name == "monitoring":
+                finding_status = "verify_guest_metrics"
+            if name == "size_lifecycle" and met:
+                finding_status = "no_notice_found"
+            rated[criterion].append({**check, "name": name, "description": description,
+                                     "met": met, "finding_status": finding_status})
     return rated
 
 
@@ -116,8 +125,9 @@ def winner_ranges(ranges: list[dict]) -> list[dict]:
     for row in ranges:
         if joined and joined[-1]["label"] == row["label"]:
             joined[-1]["upper"] = row["upper"]
+            joined[-1]["closed_end"] = row["closed_end"]
         else:
-            joined.append({key: row[key] for key in ("lower", "upper", "label")})
+            joined.append({key: row[key] for key in ("lower", "upper", "closed_start", "closed_end", "label")})
     return joined
 
 
@@ -136,8 +146,22 @@ def screen(decision: dict, judgement: dict, *, average_iops: int | None = None) 
         failures = list(item["failures"])
         if not failures and cost is not None and cap is not None and cost > Decimal(str(cap)):
             failures.append(f"Estimate of ${cost:.2f} with assumed disk operations exceeds the ${cap:.2f} budget.")
+        # A known failure takes precedence over any missing evidence.
+        checks = {c["unit"]: c for c in item.get("capacity_checks", [])}
+        unresolved = []
+        for unit in ("vCPU", "GiB RAM", "GiB storage"):
+            check = checks.get(unit)
+            if (not check or check.get("status") not in {"met", "unmet"} or check.get("available") is None
+                    or check.get("evidence") != "verified"):
+                unresolved.append(f"Missing verified capacity evidence for {unit}.")
+            elif check["status"] == "unmet" and not failures:
+                failures.append(f"Insufficient verified capacity for {unit}.")
+        if cost is None and not failures:
+            unresolved.append("The monthly screening cost cannot be estimated.")
+        eligible = False if failures else None if unresolved else True
         rows.append({"id": item["id"], "name": item["name"], "cost": cost, "assumed_operations": assumed,
-                     "failures": failures, "eligible": not failures and cost is not None,
+                     "failures": failures, "eligible": eligible, "unresolved": unresolved,
+                     "status": "excluded" if failures else "unresolved" if unresolved else "screened",
                      "checks": rate_checks(judgement["alternatives"][item["id"]], workload)})
 
     feasible = [row for row in rows if row["eligible"]]
@@ -159,13 +183,19 @@ def screen(decision: dict, judgement: dict, *, average_iops: int | None = None) 
         row["rank"] = 1 + sum(other["total"] > row["total"] for other in feasible) if row["eligible"] else None
     leaders = [row for row in feasible if row["rank"] == 1]
     close = [row for row in rows if row["eligible"] and row["rank"] != 1 and leaders[0]["total"] - row["total"] < CLOSE_CALL]
-    outcome = "excluded" if not leaders else "tie" if len(leaders) > 1 else "close" if close else "clear"
+    pending = [row for row in rows if row["eligible"] is None]
+    if not leaders:
+        outcome = "unresolved" if pending else "excluded"
+    else:
+        outcome = "tie" if len(leaders) > 1 else "close" if close else "clear"
+    gap = rows[0]["total"] - rows[1]["total"] if len(feasible) > 1 else None
     warnings = [
         {"name": row["name"], "finding": check["finding"], "url": check["source"]["url"]}
         for row in leaders + close for check in row["checks"]["scalability"]
         if check["name"] == "size_lifecycle" and not check["met"]
     ]
-    result = {"results": rows, "lifecycle_warnings": warnings, "weight_fractions": weights, "outcome": outcome,
+    result = {"results": rows, "gap": gap, "pending_ids": [row["id"] for row in pending],
+              "lifecycle_warnings": warnings, "weight_fractions": weights, "outcome": outcome,
               "winner": leaders[0] if len(leaders) == 1 else None, "leaders": leaders, "close": close,
               "certification": inputs["required_certification"], "average_iops": average_iops,
               "version": judgement["judgement_version"], "status": judgement["status"]}

@@ -34,9 +34,9 @@
       </ul>
 
       {% if item.screening %}
-      <p><strong>Screening:</strong>
+      <p><strong>Draft screening:</strong>
         {% if item.screening.winner %}{{ item.screening.winner.name }} {{ item.screening.winner.total_display }}{% if item.screening.outcome == "close" %} (close call){% endif %}
-        {% elif item.screening.outcome == "tie" %}exact tie{% else %}no feasible option{% endif %}
+        {% elif item.screening.outcome == "tie" %}exact tie{% elif item.screening.outcome == "unresolved" %}missing evidence{% else %}no feasible option{% endif %}
       </p>
       {% endif %}
       <a class="btn ghost" href="{{ url_for('scenario', key=item.key) }}">See full result</a>

@@ -1,5 +1,9 @@
 # CloudSelect V2.0 requirements
 
+## Screening validation addendum
+
+Require verified sufficient vCPU, RAM and storage to screen. Keep unknown separate from insufficient. Enforce exact whole counts. Preserve strict evaluation/1 and offer separate screening/1 with reproducible inputs, software and dataset fingerprints, draft status, sources, USD assumptions, rankings and sensitivity. Reject stale downloads and altered records. See [acceptance tests](../tests/test_screening_validation.py) and [method](SCREENING_METHOD.md).
+
 ## Approved proposal requirements
 
 These are the proposal requirements supplied for Phase 1.5. They describe the target system. Implementation remains subject to each phase's approval.

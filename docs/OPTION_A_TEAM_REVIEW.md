@@ -6,12 +6,14 @@ The original evidence decision is unchanged. The screening is a second, separate
 result. It rates the four non-cost criteria from public documentation, so the
 tool can rank options while showing which parts are judgement.
 
+See the [technical review](SCREENING_METHOD.md) and [check-by-check evidence qualifications](SCREENING_CHECKS.csv). A draft No for absent publication means no point, with capability unknown.
+
 ## Rules
 
 - **Non-cost rating** = 1 + the number of checks met, out of four.
 - **Cost rating** = 5 × lowest feasible cost ÷ this cost, with a minimum of 1.
 - **Azure disk operations** assume 10 per second on average while the VM runs. This is a planning assumption, not a measurement. It is used only when the disk operations field is blank.
-- **Close call** means another option scored within 0.10 points of first place.
+- **Close call** means another option scored strictly less than 0.10 points of first place.
 - **Sustained CPU** uses the 80% threshold already in `dss/rubrics.py`, applied to the requested vCPU count.
 - **Certification** stays a condition to verify. The screening never confirms it.
 
