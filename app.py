@@ -12,6 +12,7 @@ from dss.scenarios import ALL_SCENARIOS, SCENARIOS, WORKLOAD_SCENARIOS, run_all_
 from dss.cost_sensitivity import allowance_study, candidate_set_study
 from dss.pricing import load_priced_alternatives
 from dss.screening import load_judgement, screen
+from dss.screening_export import screening_bundle
 from dss.scoring import WEIGHT_TOTAL, WEIGHT_TOTAL_TOLERANCE
 from dss.workload import DEFAULT_WORKLOAD_FORM, ESTIMATION_MONTH_HOURS, UNIT_BYTES, WORKLOAD_FIELDS
 
@@ -80,26 +81,41 @@ def results():
     except ValueError as error:
         # Re-render the form with the user's input intact instead of losing it.
         return render_requirements(form, error=str(error), status=400)
-    return render_results(form, alternatives, decision, fingerprints)
+    return render_results(form, alternatives, decision, fingerprints, catalog)
 
 
 @app.post("/evaluation/export")
 def export_evaluation():
+    return download_record("evaluation")
+
+
+@app.post("/screening/export")
+def export_screening():
+    return download_record("screening")
+
+
+def download_record(kind):
     form = form_from_request()
     form.pop("workload_notes")
     form.pop("scenario")
     try:
         catalog, book, fingerprints = snapshot_files()
-        decision = run_decision(form, load_priced_alternatives(catalog, book))
-        content = canonical_json(evaluation_record(decision, fingerprints=fingerprints))
+        alternatives = load_priced_alternatives(catalog, book)
+        decision = run_decision(form, alternatives)
+        record = evaluation_record(decision, fingerprints=fingerprints)
+        if kind == "screening":
+            _, _, record = screening_bundle(catalog, decision, record, allowance_study(form, alternatives, decision))
+            if record is None:
+                raise ValueError("No matching screening judgments.")
+        content = canonical_json(record)
     except ValueError:
         return Response("Invalid evaluation inputs. Check the workload and weights.", status=400,
                         mimetype="text/plain", headers={"Cache-Control": "no-store"})
-    expected = request.form.get("evaluation_digest")
-    if expected is not None and not matches_digest(expected, content):
+    expected = request.form.get(f"{kind}_digest")
+    if (kind == "screening" or expected is not None) and not matches_digest(expected or "", content):
         return render_template("export_conflict.html", form=form), 409, {"Cache-Control": "no-store"}
     return Response(content, mimetype="application/json", headers={
-        "Content-Disposition": 'attachment; filename="cloudselect-evaluation-v1.json"',
+        "Content-Disposition": f'attachment; filename="cloudselect-{kind}-v1.json"',
         "Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff",
     })
@@ -113,7 +129,7 @@ def scenario(key: str):
     catalog, book, fingerprints = snapshot_files()
     alternatives = load_priced_alternatives(catalog, book)
     form = spec["form"]
-    return render_results(form, alternatives, run_decision(form, alternatives), fingerprints, spec)
+    return render_results(form, alternatives, run_decision(form, alternatives), fingerprints, catalog, spec)
 
 
 def screening_for(decision: dict) -> dict | None:
@@ -122,14 +138,15 @@ def screening_for(decision: dict) -> dict | None:
     return screen(decision, judgement)
 
 
-def render_results(form, alternatives, decision, fingerprints, scenario_meta=None):
+def render_results(form, alternatives, decision, fingerprints, catalog, scenario_meta=None):
     record = evaluation_record(decision, fingerprints=fingerprints)
     allowances = allowance_study(form, alternatives, decision)
+    current, exhausted, companion = screening_bundle(catalog, decision, record, allowances)
     return render_template(
         "results.html", form=form, decision=decision, scenario_meta=scenario_meta,
         sensitivity=record["sensitivity"], evaluation_digest=digest(canonical_json(record)),
-        screening=screening_for(decision),
-        screening_exhausted=screening_for(allowances[1]["decision"]) if allowances else None,
+        screening=current, screening_exhausted=exhausted,
+        screening_digest=digest(canonical_json(companion)) if companion else None,
         candidate_sets=candidate_set_study(decision),
         allowances=allowances,
     )

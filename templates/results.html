@@ -16,10 +16,19 @@
     <input type="hidden" name="{{ name }}" value="{{ value }}">
   {% endfor %}
 </form>
+{% if screening %}
+<form id="export-screening" method="post" action="{{ url_for('export_screening') }}">
+  <input type="hidden" name="screening_digest" value="{{ screening_digest }}">
+  {% for name, value in form.items() if name not in ("workload_notes", "scenario") %}
+    <input type="hidden" name="{{ name }}" value="{{ value }}">
+  {% endfor %}
+</form>
+{% endif %}
 <div class="page-head">
   <div class="result-actions">
     <button class="back" type="submit" form="edit-requirements">Edit requirements</button>
     <button class="btn ghost" type="submit" form="export-evaluation">Download evaluation JSON</button>
+    {% if screening %}<button class="btn ghost" type="submit" form="export-screening">Download screening JSON</button>{% endif %}
   </div>
   <h1>{% if scenario_meta %}{{ scenario_meta.label.split('. ', 1)[1] }}{% else %}Your results{% endif %}</h1>
   {% if scenario_meta and scenario_meta.budget_basis %}<p class="hint">Scenario assumptions. {{ scenario_meta.budget_basis }}</p>{% endif %}
@@ -39,7 +48,7 @@
 {% if screening %}{% include "screening.html" %}{% endif %}
 
 <h2>Evidence decision</h2>
-<p class="hint">This stricter decision ranks an option only when every weighted criterion has verified evidence. The JSON download covers this decision, not the screening.</p>
+<p class="hint">This stricter decision ranks an option only when every weighted criterion has verified evidence. The evaluation JSON covers only this decision. The separate screening JSON also records the draft comparison.</p>
 {% if decision.outcome == "confirmed" %}
   <section class="verdict">
     <div>

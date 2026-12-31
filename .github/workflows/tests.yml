@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - development-v2
+      - review/v2-screening-validation
       - docs/standalone-handover
       - 'phase-2/**'
       - 'phase-3/**'

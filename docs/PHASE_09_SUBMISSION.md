@@ -1,5 +1,15 @@
 # Academic submission source material
 
+## Candidate handoff checklist
+
+- [x] Preserve the historical exhibits. Keep screening records separately versioned.
+- [x] Compare [both methods and results](SCREENING_METHOD.md) and [local verification](TEST_RESULTS.md).
+- [ ] Obtain human decisions on the [draft checks](SCREENING_CHECKS.csv), assumptions and appropriate disclosures.
+- [ ] Obtain independent technical review and owner approval before integration.
+- [ ] After acceptance, refresh Appendix B and C, confirm references, rehearse D, E and F offline on the presentation machine and leave time for questions.
+
+The following material records the earlier strict evaluation phase.
+
 > Update, 29 December 2026: The course guidelines (Group Project Guidelines, 14 October 2026) contain Appendices A, B and C. Statements below that they are unavailable are out of date.
 
 This document provides material for the report and presentation. Official

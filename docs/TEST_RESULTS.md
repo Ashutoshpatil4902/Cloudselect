@@ -1,5 +1,11 @@
 # Test results
 
+## Screening review candidate
+
+The reviewed baseline passed 285 tests on Python 3.12.16. Python 3.9.6 failed during import on runtime union annotation evaluation. Postponed annotations restore compatibility. Local Python 3.9.6 and 3.12.16 each passed 304 tests (285 existing plus 19 new) and pip check. Prefer 3.12. The [added suite](../tests/test_screening_validation.py) covers missing capacity, integer rounding, both outputs, stale downloads, altered records, ties and scenario scores.
+
+All eight accepted evaluations replayed from Git. All 18 original artifact hashes matched the accepted manifest. Default and A–F generated 14 matching downloads and command-line replays. The in-app browser displayed the default and D–F, provider and preset pages. The default screening download replayed. No cross-browser, accessibility, provider measurement or user-effectiveness certification follows from these checks. See [sensitivity results](SCREENING_METHOD.md).
+
 | Scope | Command or check | Observed result |
 | --- | --- | --- |
 | Phase 1 baseline | `python -m pytest -q -p no:cacheprovider` in a fresh Python 3.9.6 environment | 19 passed in 0.49 seconds. |

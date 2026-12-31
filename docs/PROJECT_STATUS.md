@@ -1,5 +1,9 @@
 # CloudSelect project status
 
+## Screening validation candidate
+
+PRs #5 and #6 merged through `24baa1876d2a293bc8386b509841c7b2aea65c6d`. The [targeted review](SCREENING_METHOD.md) preserves strict semantics, historical evidence and draft answers. Feature freeze remains active. Independent review, owner integration and team judgement approval are pending. Earlier milestones below describe their respective revisions.
+
 | Item | Status |
 | --- | --- |
 | Repository | [Ashutoshpatil4902/Cloudselect](https://github.com/Ashutoshpatil4902/Cloudselect) |

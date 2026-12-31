@@ -13,8 +13,12 @@
 Results show two separate decisions. The **screening recommendation** ranks every
 feasible option using the team's ratings of public provider documentation. Treat a
 close call as a shortlist. The **evidence decision** below it is stricter and ranks
-an option only when every weighted criterion has verified evidence. The JSON
-download covers the evidence decision only.
+an option only when every weighted criterion has verified evidence. Missing verified capacity leaves the option unresolved in screening. A verified shortfall excludes it. In E the 0.0058-point lead is too small to justify choosing Azure without further investigation. Confirm PCI DSS independently.
+
+Choose **Download screening JSON** to preserve the draft ratings, assumptions, sources, exact sensitivity ranges and strict decision. Run
+`python -m scripts.verify_screening path/to/cloudselect-screening-v1.json`
+from the matching installation. A conflict means you should evaluate again and review the new result. Both downloads omit notes but still disclose workload quantities. **Download evaluation JSON** remains strict-only.
+[Worked comparison](SCREENING_METHOD.md) ·
 [Ratings and rules](OPTION_A_TEAM_REVIEW.md)
 
 **Providers** shows the scoped AWS, Azure, and Google Cloud alternatives and
